@@ -1,0 +1,21 @@
+run:
+  name: lpbig_mittelmann0_pdlp_1e-5_p2
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann0
+    include:
+    - bdry2
+    - supportcase19
+solvers:
+- id: pdlp_1e-5
+  solver: pdlp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    solver_time_limit_sec: 1800.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

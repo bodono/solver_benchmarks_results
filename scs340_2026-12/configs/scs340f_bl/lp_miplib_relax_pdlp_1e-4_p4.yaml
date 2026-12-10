@@ -1,0 +1,66 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-4_p4
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - app1-1
+    - assign1-5-8
+    - bab6
+    - brazil3
+    - chromaticindex512-7
+    - fastxgemm-n2r6s0t2
+    - fhnw-binpack4-4
+    - gen-ip002
+    - h80x6320d
+    - ic97_potential
+    - irish-electricity
+    - istanbul-no-cutoff
+    - n9-3
+    - neos-3656078-kumeu
+    - neos-3988577-wolgan
+    - neos-4338804-snowy
+    - neos-4738912-atrato
+    - neos-5093327-huahum
+    - neos-5104907-jarama
+    - neos-5188808-nattai
+    - neos-631710
+    - neos-957323
+    - neos17
+    - ns1760995
+    - ns1830653
+    - nu25-pr12
+    - nursesched-medium-hint03
+    - nursesched-sprint02
+    - peg-solitaire-a3
+    - pg5_34
+    - qap10
+    - rail01
+    - s250r10
+    - satellites2-60-fs
+    - sct2
+    - seymour1
+    - sing44
+    - sp97ar
+    - supportcase18
+    - supportcase40
+    - supportcase7
+    - swath1
+    - swath3
+    - tbfp-network
+    - thor50dday
+    - traininstance6
+    - wachplan
+solvers:
+- id: pdlp_1e-4
+  solver: pdlp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

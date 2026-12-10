@@ -1,0 +1,68 @@
+run:
+  name: lp_netlib_pdlp_1e-6_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: netlib
+    id: netlib
+    dataset_options:
+      subset: feasible
+    include:
+    - afiro
+    - agg2
+    - agg3
+    - bandm
+    - blend
+    - bnl2
+    - boeing1
+    - boeing2
+    - bore3d
+    - capri
+    - d6cube
+    - degen2
+    - e226
+    - etamacro
+    - fit1d
+    - fit1p
+    - fit2d
+    - forplan
+    - gfrd-pnc
+    - greenbeb
+    - grow7
+    - israel
+    - lotfi
+    - maros
+    - nesm
+    - perold
+    - pilot.ja
+    - pilot87
+    - pilotnov
+    - sc105
+    - sc50b
+    - scagr25
+    - scagr7
+    - scfxm1
+    - scfxm2
+    - scsd8
+    - sctap2
+    - share2b
+    - shell
+    - ship04l
+    - ship08s
+    - stair
+    - standgub
+    - stocfor2
+    - tuff
+    - wood1p
+    - woodw
+solvers:
+- id: pdlp_1e-6
+  solver: pdlp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

@@ -1,0 +1,49 @@
+run:
+  name: lp_miplib_relax_osqp_1e-5_p2
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - app1-2
+    - buildingenergy
+    - cryptanalysiskb128n5obj14
+    - csched007
+    - enlight_hard
+    - mushroom-best
+    - mzzv42z
+    - n2seq36q
+    - n5-3
+    - neos-2657525-crna
+    - neos-3988577-wolgan
+    - neos-4300652-rahue
+    - neos-4763324-toguru
+    - neos-4954672-berkel
+    - neos17
+    - ns1208400
+    - ns1644855
+    - ns1760995
+    - p200x1188c
+    - pg
+    - rail01
+    - reblock115
+    - rococoC11-011100
+    - satellites2-60-fs
+    - sing44
+    - supportcase40
+    - supportcase7
+    - timtab1
+    - toll-like
+solvers:
+- id: osqp_1e-5
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

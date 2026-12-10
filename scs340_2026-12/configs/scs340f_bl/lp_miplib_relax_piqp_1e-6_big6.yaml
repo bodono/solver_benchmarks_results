@@ -1,0 +1,27 @@
+run:
+  name: lp_miplib_relax_piqp_1e-6_big6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - neos-2075418-temuka
+    - neos-3402454-bohle
+    - neos-5114902-kasavu
+    - square41
+    - square47
+    - supportcase19
+solvers:
+- id: piqp_1e-6
+  solver: piqp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iter: 1000000
+    time_limit: 300.0
+    threads: 4
+    eps_primal_inf: 1.0e-06
+    eps_dual_inf: 1.0e-06

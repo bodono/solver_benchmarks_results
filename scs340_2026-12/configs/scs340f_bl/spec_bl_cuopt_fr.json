@@ -1,0 +1,686 @@
+[
+ {
+  "name": "qp_qplib_cuopt_1e-4_fr",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "cuopt_1e-4",
+  "tol": 0.0001,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_qplib_cuopt_1e-4_fr.yaml",
+  "problems": 4,
+  "est_hours": 0.0113,
+  "est_usd": 0.069,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_fr",
+  "series": "free_row_rerun",
+  "estimate_from": "qp_qplib_cuopt_1e-4: 502 container s for 19 rows, solves 403.8 s -> 5.17 s per row besides the solve; + 5.0 s solve per re-run row",
+  "group": "qp_qplib_cuopt_1e-4_fr",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_qplib_cuopt_1e-4",
+  "cert_rows": [
+   [
+    "qplib",
+    "8515"
+   ],
+   [
+    "qplib",
+    "8616"
+   ],
+   [
+    "qplib",
+    "8790"
+   ],
+   [
+    "qplib",
+    "8938"
+   ]
+  ]
+ },
+ {
+  "name": "qp_qplib_cuopt_1e-5_fr",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "cuopt_1e-5",
+  "tol": 1e-05,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_qplib_cuopt_1e-5_fr.yaml",
+  "problems": 4,
+  "est_hours": 0.0118,
+  "est_usd": 0.073,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_fr",
+  "series": "free_row_rerun",
+  "estimate_from": "qp_qplib_cuopt_1e-5: 475 container s for 19 rows, solves 368.2 s -> 5.62 s per row besides the solve; + 5.0 s solve per re-run row",
+  "group": "qp_qplib_cuopt_1e-5_fr",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_qplib_cuopt_1e-5",
+  "cert_rows": [
+   [
+    "qplib",
+    "8515"
+   ],
+   [
+    "qplib",
+    "8616"
+   ],
+   [
+    "qplib",
+    "8790"
+   ],
+   [
+    "qplib",
+    "8938"
+   ]
+  ]
+ },
+ {
+  "name": "qp_qplib_cuopt_1e-6_fr",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "cuopt_1e-6",
+  "tol": 1e-06,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_qplib_cuopt_1e-6_fr.yaml",
+  "problems": 4,
+  "est_hours": 0.0112,
+  "est_usd": 0.069,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_fr",
+  "series": "free_row_rerun",
+  "estimate_from": "qp_qplib_cuopt_1e-6: 756 container s for 19 rows, solves 659.9 s -> 5.06 s per row besides the solve; + 5.0 s solve per re-run row",
+  "group": "qp_qplib_cuopt_1e-6_fr",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_qplib_cuopt_1e-6",
+  "cert_rows": [
+   [
+    "qplib",
+    "8515"
+   ],
+   [
+    "qplib",
+    "8616"
+   ],
+   [
+    "qplib",
+    "8790"
+   ],
+   [
+    "qplib",
+    "8938"
+   ]
+  ]
+ },
+ {
+  "name": "qp_maros_meszaros_cuopt_1e-4_fr",
+  "family": "qp",
+  "dataset": "maros_meszaros",
+  "solver_id": "cuopt_1e-4",
+  "tol": 0.0001,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_maros_meszaros_cuopt_1e-4_fr.yaml",
+  "problems": 42,
+  "est_hours": 0.0402,
+  "est_usd": 0.247,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_fr",
+  "series": "free_row_rerun",
+  "estimate_from": "qp_maros_meszaros_cuopt_1e-4: 441 container s for 138 rows, solves 34.2 s -> 2.95 s per row besides the solve; + 0.5 s solve per re-run row",
+  "group": "qp_maros_meszaros_cuopt_1e-4_fr",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_maros_meszaros_cuopt_1e-4",
+  "cert_rows": [
+   [
+    "maros_meszaros",
+    "AUG2D"
+   ],
+   [
+    "maros_meszaros",
+    "AUG2DC"
+   ],
+   [
+    "maros_meszaros",
+    "AUG3D"
+   ],
+   [
+    "maros_meszaros",
+    "AUG3DC"
+   ],
+   [
+    "maros_meszaros",
+    "DPKLO1"
+   ],
+   [
+    "maros_meszaros",
+    "DTOC3"
+   ],
+   [
+    "maros_meszaros",
+    "GENHS28"
+   ],
+   [
+    "maros_meszaros",
+    "HS268"
+   ],
+   [
+    "maros_meszaros",
+    "HS51"
+   ],
+   [
+    "maros_meszaros",
+    "HS52"
+   ],
+   [
+    "maros_meszaros",
+    "KSIP"
+   ],
+   [
+    "maros_meszaros",
+    "LASER"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET1"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET10"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET11"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET12"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET2"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET3"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET4"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET5"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET6"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET7"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET8"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET9"
+   ],
+   [
+    "maros_meszaros",
+    "POWELL20"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL1"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL2"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL3"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL4"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC1"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC2"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC5"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC8"
+   ],
+   [
+    "maros_meszaros",
+    "QCAPRI"
+   ],
+   [
+    "maros_meszaros",
+    "QPCSTAIR"
+   ],
+   [
+    "maros_meszaros",
+    "QSTAIR"
+   ],
+   [
+    "maros_meszaros",
+    "S268"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT1"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT2"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT3"
+   ],
+   [
+    "maros_meszaros",
+    "UBH1"
+   ],
+   [
+    "maros_meszaros",
+    "YAO"
+   ]
+  ]
+ },
+ {
+  "name": "qp_maros_meszaros_cuopt_1e-5_fr",
+  "family": "qp",
+  "dataset": "maros_meszaros",
+  "solver_id": "cuopt_1e-5",
+  "tol": 1e-05,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_maros_meszaros_cuopt_1e-5_fr.yaml",
+  "problems": 42,
+  "est_hours": 0.0395,
+  "est_usd": 0.243,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_fr",
+  "series": "free_row_rerun",
+  "estimate_from": "qp_maros_meszaros_cuopt_1e-5: 431 container s for 138 rows, solves 32.4 s -> 2.89 s per row besides the solve; + 0.5 s solve per re-run row",
+  "group": "qp_maros_meszaros_cuopt_1e-5_fr",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_maros_meszaros_cuopt_1e-5",
+  "cert_rows": [
+   [
+    "maros_meszaros",
+    "AUG2D"
+   ],
+   [
+    "maros_meszaros",
+    "AUG2DC"
+   ],
+   [
+    "maros_meszaros",
+    "AUG3D"
+   ],
+   [
+    "maros_meszaros",
+    "AUG3DC"
+   ],
+   [
+    "maros_meszaros",
+    "DPKLO1"
+   ],
+   [
+    "maros_meszaros",
+    "DTOC3"
+   ],
+   [
+    "maros_meszaros",
+    "GENHS28"
+   ],
+   [
+    "maros_meszaros",
+    "HS268"
+   ],
+   [
+    "maros_meszaros",
+    "HS51"
+   ],
+   [
+    "maros_meszaros",
+    "HS52"
+   ],
+   [
+    "maros_meszaros",
+    "KSIP"
+   ],
+   [
+    "maros_meszaros",
+    "LASER"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET1"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET10"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET11"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET12"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET2"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET3"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET4"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET5"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET6"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET7"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET8"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET9"
+   ],
+   [
+    "maros_meszaros",
+    "POWELL20"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL1"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL2"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL3"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL4"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC1"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC2"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC5"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC8"
+   ],
+   [
+    "maros_meszaros",
+    "QCAPRI"
+   ],
+   [
+    "maros_meszaros",
+    "QPCSTAIR"
+   ],
+   [
+    "maros_meszaros",
+    "QSTAIR"
+   ],
+   [
+    "maros_meszaros",
+    "S268"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT1"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT2"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT3"
+   ],
+   [
+    "maros_meszaros",
+    "UBH1"
+   ],
+   [
+    "maros_meszaros",
+    "YAO"
+   ]
+  ]
+ },
+ {
+  "name": "qp_maros_meszaros_cuopt_1e-6_fr",
+  "family": "qp",
+  "dataset": "maros_meszaros",
+  "solver_id": "cuopt_1e-6",
+  "tol": 1e-06,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_maros_meszaros_cuopt_1e-6_fr.yaml",
+  "problems": 42,
+  "est_hours": 0.0416,
+  "est_usd": 0.256,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_fr",
+  "series": "free_row_rerun",
+  "estimate_from": "qp_maros_meszaros_cuopt_1e-6: 455 container s for 138 rows, solves 31.8 s -> 3.07 s per row besides the solve; + 0.5 s solve per re-run row",
+  "group": "qp_maros_meszaros_cuopt_1e-6_fr",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_maros_meszaros_cuopt_1e-6",
+  "cert_rows": [
+   [
+    "maros_meszaros",
+    "AUG2D"
+   ],
+   [
+    "maros_meszaros",
+    "AUG2DC"
+   ],
+   [
+    "maros_meszaros",
+    "AUG3D"
+   ],
+   [
+    "maros_meszaros",
+    "AUG3DC"
+   ],
+   [
+    "maros_meszaros",
+    "DPKLO1"
+   ],
+   [
+    "maros_meszaros",
+    "DTOC3"
+   ],
+   [
+    "maros_meszaros",
+    "GENHS28"
+   ],
+   [
+    "maros_meszaros",
+    "HS268"
+   ],
+   [
+    "maros_meszaros",
+    "HS51"
+   ],
+   [
+    "maros_meszaros",
+    "HS52"
+   ],
+   [
+    "maros_meszaros",
+    "KSIP"
+   ],
+   [
+    "maros_meszaros",
+    "LASER"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET1"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET10"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET11"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET12"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET2"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET3"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET4"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET5"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET6"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET7"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET8"
+   ],
+   [
+    "maros_meszaros",
+    "LISWET9"
+   ],
+   [
+    "maros_meszaros",
+    "POWELL20"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL1"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL2"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL3"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMAL4"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC1"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC2"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC5"
+   ],
+   [
+    "maros_meszaros",
+    "PRIMALC8"
+   ],
+   [
+    "maros_meszaros",
+    "QCAPRI"
+   ],
+   [
+    "maros_meszaros",
+    "QPCSTAIR"
+   ],
+   [
+    "maros_meszaros",
+    "QSTAIR"
+   ],
+   [
+    "maros_meszaros",
+    "S268"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT1"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT2"
+   ],
+   [
+    "maros_meszaros",
+    "STADAT3"
+   ],
+   [
+    "maros_meszaros",
+    "UBH1"
+   ],
+   [
+    "maros_meszaros",
+    "YAO"
+   ]
+  ]
+ }
+]

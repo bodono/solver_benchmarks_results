@@ -1,0 +1,50 @@
+run:
+  name: lp_miplib_relax_osqp_1e-5_p4
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - blp-ic98
+    - bnatt400
+    - cryptanalysiskb128n5obj16
+    - cvs16r128-89
+    - gen-ip002
+    - lotsize
+    - map16715-04
+    - mas74
+    - mc11
+    - neos-1122047
+    - neos-1171737
+    - neos-3381206-awhea
+    - neos-4647030-tutaki
+    - neos-5093327-huahum
+    - neos-787933
+    - neos-860300
+    - neos-933966
+    - net12
+    - pk1
+    - qap10
+    - radiationm18-12-05
+    - rocI-4-11
+    - s250r10
+    - sct2
+    - sp150x300d
+    - sp98ar
+    - supportcase22
+    - swath3
+    - thor50dday
+    - unitcal_7
+solvers:
+- id: osqp_1e-5
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

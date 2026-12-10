@@ -1,0 +1,1668 @@
+[
+ {
+  "name": "lpbig_mittelmann0_pdlp_1e-5_p0_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann0",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann0_pdlp_1e-5_p0_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.584,
+  "est_usd": 1.46,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann0_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann0_pdlp_1e-5_p0",
+  "cert_rows": [
+   [
+    "mittelmann0",
+    "thk_48"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann1_pdlp_1e-5_p0_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann1",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann1_pdlp_1e-5_p0_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.584,
+  "est_usd": 1.46,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann1_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann1_pdlp_1e-5_p0",
+  "cert_rows": [
+   [
+    "mittelmann1",
+    "dlr1"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann1_pdlp_1e-5_p1_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann1",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann1_pdlp_1e-5_p1_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.584,
+  "est_usd": 1.46,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann1_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann1_pdlp_1e-5_p1",
+  "cert_rows": [
+   [
+    "mittelmann1",
+    "thk_63"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann0_pdlp_1e-5_p2_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann0",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann0_pdlp_1e-5_p2_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.564,
+  "est_usd": 1.41,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann0_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann0_pdlp_1e-5_p2",
+  "cert_rows": [
+   [
+    "mittelmann0",
+    "supportcase19"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann1_pdlp_1e-5_p3_cert_p0",
+  "family": "lpbig",
+  "dataset": "mittelmann1",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann1_pdlp_1e-5_p3_cert_p0.yaml",
+  "problems": 1,
+  "est_hours": 0.564,
+  "est_usd": 1.41,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann1_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann1_pdlp_1e-5_p3",
+  "cert_rows": [
+   [
+    "mittelmann1",
+    "irish-electricity"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann1_pdlp_1e-5_p3_cert_p1",
+  "family": "lpbig",
+  "dataset": "mittelmann1",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann1_pdlp_1e-5_p3_cert_p1.yaml",
+  "problems": 1,
+  "est_hours": 0.564,
+  "est_usd": 1.41,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann1_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann1_pdlp_1e-5_p3",
+  "cert_rows": [
+   [
+    "mittelmann1",
+    "tpl-tub-ws1617"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann1_pdlp_1e-5_p4_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann1",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann1_pdlp_1e-5_p4_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.564,
+  "est_usd": 1.41,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann1_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann1_pdlp_1e-5_p4",
+  "cert_rows": [
+   [
+    "mittelmann1",
+    "physiciansched3-3"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann2_pdlp_1e-5_p0_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann2",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann2_pdlp_1e-5_p0_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.564,
+  "est_usd": 1.41,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann2_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann2_pdlp_1e-5_p0",
+  "cert_rows": [
+   [
+    "mittelmann2",
+    "s82"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-4_p0_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-4_p0_cert.yaml",
+  "problems": 13,
+  "est_hours": 0.543,
+  "est_usd": 1.36,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_miplib_relax_pdlp_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-4_p0",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "air05"
+   ],
+   [
+    "miplib_relax",
+    "bab2"
+   ],
+   [
+    "miplib_relax",
+    "binkar10_1"
+   ],
+   [
+    "miplib_relax",
+    "cmflsp50-24-8-8"
+   ],
+   [
+    "miplib_relax",
+    "irp"
+   ],
+   [
+    "miplib_relax",
+    "leo2"
+   ],
+   [
+    "miplib_relax",
+    "mas76"
+   ],
+   [
+    "miplib_relax",
+    "n3div36"
+   ],
+   [
+    "miplib_relax",
+    "neos-3754224-navua"
+   ],
+   [
+    "miplib_relax",
+    "neos-4722843-widden"
+   ],
+   [
+    "miplib_relax",
+    "physiciansched3-3"
+   ],
+   [
+    "miplib_relax",
+    "sing326"
+   ],
+   [
+    "miplib_relax",
+    "traininstance2"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-4_p3_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-4_p3_cert.yaml",
+  "problems": 15,
+  "est_hours": 0.496,
+  "est_usd": 1.24,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_miplib_relax_pdlp_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-4_p3",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "drayage-25-23"
+   ],
+   [
+    "miplib_relax",
+    "eil33-2"
+   ],
+   [
+    "miplib_relax",
+    "germanrr"
+   ],
+   [
+    "miplib_relax",
+    "gmu-35-40"
+   ],
+   [
+    "miplib_relax",
+    "leo1"
+   ],
+   [
+    "miplib_relax",
+    "mas74"
+   ],
+   [
+    "miplib_relax",
+    "neos-1122047"
+   ],
+   [
+    "miplib_relax",
+    "neos-662469"
+   ],
+   [
+    "miplib_relax",
+    "neos-848589"
+   ],
+   [
+    "miplib_relax",
+    "netdiversion"
+   ],
+   [
+    "miplib_relax",
+    "piperout-08"
+   ],
+   [
+    "miplib_relax",
+    "radiationm18-12-05"
+   ],
+   [
+    "miplib_relax",
+    "satellites2-40"
+   ],
+   [
+    "miplib_relax",
+    "supportcase6"
+   ],
+   [
+    "miplib_relax",
+    "trento1"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-4_p1_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-4_p1_cert.yaml",
+  "problems": 15,
+  "est_hours": 0.452,
+  "est_usd": 1.13,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_miplib_relax_pdlp_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-4_p1",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "CMS750_4"
+   ],
+   [
+    "miplib_relax",
+    "cbs-cta"
+   ],
+   [
+    "miplib_relax",
+    "drayage-100-23"
+   ],
+   [
+    "miplib_relax",
+    "eilA101-2"
+   ],
+   [
+    "miplib_relax",
+    "mik-250-20-75-4"
+   ],
+   [
+    "miplib_relax",
+    "neos-1445765"
+   ],
+   [
+    "miplib_relax",
+    "neos-3216931-puriri"
+   ],
+   [
+    "miplib_relax",
+    "neos-3627168-kasai"
+   ],
+   [
+    "miplib_relax",
+    "neos-4413714-turia"
+   ],
+   [
+    "miplib_relax",
+    "neos-4647030-tutaki"
+   ],
+   [
+    "miplib_relax",
+    "nw04"
+   ],
+   [
+    "miplib_relax",
+    "physiciansched6-2"
+   ],
+   [
+    "miplib_relax",
+    "snp-02-004-104"
+   ],
+   [
+    "miplib_relax",
+    "sp98ar"
+   ],
+   [
+    "miplib_relax",
+    "unitcal_7"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-5_p5_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-5_p5_cert.yaml",
+  "problems": 6,
+  "est_hours": 0.408,
+  "est_usd": 1.02,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_miplib_relax_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-5_p5",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "cbs-cta"
+   ],
+   [
+    "miplib_relax",
+    "leo1"
+   ],
+   [
+    "miplib_relax",
+    "mcsched"
+   ],
+   [
+    "miplib_relax",
+    "neos-4413714-turia"
+   ],
+   [
+    "miplib_relax",
+    "nw04"
+   ],
+   [
+    "miplib_relax",
+    "physiciansched3-3"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-4_p2_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-4_p2_cert.yaml",
+  "problems": 9,
+  "est_hours": 0.405,
+  "est_usd": 1.01,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_miplib_relax_pdlp_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-4_p2",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "co-100"
+   ],
+   [
+    "miplib_relax",
+    "glass4"
+   ],
+   [
+    "miplib_relax",
+    "gmu-35-50"
+   ],
+   [
+    "miplib_relax",
+    "mcsched"
+   ],
+   [
+    "miplib_relax",
+    "n2seq36q"
+   ],
+   [
+    "miplib_relax",
+    "neos-3083819-nubu"
+   ],
+   [
+    "miplib_relax",
+    "neos-933966"
+   ],
+   [
+    "miplib_relax",
+    "roll3000"
+   ],
+   [
+    "miplib_relax",
+    "var-smallemery-m6j6"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-4_p4_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-4_p4_cert.yaml",
+  "problems": 10,
+  "est_hours": 0.303,
+  "est_usd": 0.76,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_miplib_relax_pdlp_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-4_p4",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "bab6"
+   ],
+   [
+    "miplib_relax",
+    "irish-electricity"
+   ],
+   [
+    "miplib_relax",
+    "neos-3656078-kumeu"
+   ],
+   [
+    "miplib_relax",
+    "neos-4738912-atrato"
+   ],
+   [
+    "miplib_relax",
+    "ns1830653"
+   ],
+   [
+    "miplib_relax",
+    "satellites2-60-fs"
+   ],
+   [
+    "miplib_relax",
+    "sp97ar"
+   ],
+   [
+    "miplib_relax",
+    "supportcase40"
+   ],
+   [
+    "miplib_relax",
+    "thor50dday"
+   ],
+   [
+    "miplib_relax",
+    "traininstance6"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-5_p3_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-5_p3_cert.yaml",
+  "problems": 7,
+  "est_hours": 0.295,
+  "est_usd": 0.74,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_miplib_relax_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-5_p3",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "CMS750_4"
+   ],
+   [
+    "miplib_relax",
+    "neos-3083819-nubu"
+   ],
+   [
+    "miplib_relax",
+    "neos-662469"
+   ],
+   [
+    "miplib_relax",
+    "neos-848589"
+   ],
+   [
+    "miplib_relax",
+    "netdiversion"
+   ],
+   [
+    "miplib_relax",
+    "snp-02-004-104"
+   ],
+   [
+    "miplib_relax",
+    "sp98ar"
+   ]
+  ]
+ },
+ {
+  "name": "lp_netlib_pdlp_1e-4_cert",
+  "family": "lp",
+  "dataset": "netlib",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_netlib_pdlp_1e-4_cert.yaml",
+  "problems": 22,
+  "est_hours": 0.266,
+  "est_usd": 0.66,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_netlib_pdlp_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_netlib_pdlp_1e-4",
+  "cert_rows": [
+   [
+    "netlib",
+    "agg"
+   ],
+   [
+    "netlib",
+    "agg3"
+   ],
+   [
+    "netlib",
+    "czprob"
+   ],
+   [
+    "netlib",
+    "d2q06c"
+   ],
+   [
+    "netlib",
+    "dfl001"
+   ],
+   [
+    "netlib",
+    "fffff800"
+   ],
+   [
+    "netlib",
+    "fit2d"
+   ],
+   [
+    "netlib",
+    "ganges"
+   ],
+   [
+    "netlib",
+    "greenbea"
+   ],
+   [
+    "netlib",
+    "maros-r7"
+   ],
+   [
+    "netlib",
+    "modszk1"
+   ],
+   [
+    "netlib",
+    "nesm"
+   ],
+   [
+    "netlib",
+    "perold"
+   ],
+   [
+    "netlib",
+    "scagr25"
+   ],
+   [
+    "netlib",
+    "scfxm2"
+   ],
+   [
+    "netlib",
+    "scfxm3"
+   ],
+   [
+    "netlib",
+    "shell"
+   ],
+   [
+    "netlib",
+    "ship04l"
+   ],
+   [
+    "netlib",
+    "ship04s"
+   ],
+   [
+    "netlib",
+    "ship08l"
+   ],
+   [
+    "netlib",
+    "sierra"
+   ],
+   [
+    "netlib",
+    "vtp.base"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-5_p1_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-5_p1_cert.yaml",
+  "problems": 5,
+  "est_hours": 0.248,
+  "est_usd": 0.62,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_miplib_relax_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-5_p1",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "glass4"
+   ],
+   [
+    "miplib_relax",
+    "gmu-35-50"
+   ],
+   [
+    "miplib_relax",
+    "irish-electricity"
+   ],
+   [
+    "miplib_relax",
+    "traininstance2"
+   ],
+   [
+    "miplib_relax",
+    "unitcal_7"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-4_big6_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-4_big6_cert.yaml",
+  "problems": 2,
+  "est_hours": 0.228,
+  "est_usd": 0.57,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_miplib_relax_pdlp_1e-4_big6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-4_big6",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "neos-2075418-temuka"
+   ],
+   [
+    "miplib_relax",
+    "supportcase19"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-5_big6_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-5_big6_cert.yaml",
+  "problems": 2,
+  "est_hours": 0.228,
+  "est_usd": 0.57,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_miplib_relax_pdlp_1e-5_big6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-5_big6",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "neos-2075418-temuka"
+   ],
+   [
+    "miplib_relax",
+    "supportcase19"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-6_p1_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-6_p1_cert.yaml",
+  "problems": 2,
+  "est_hours": 0.228,
+  "est_usd": 0.57,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_miplib_relax_pdlp_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-6_p1",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "irish-electricity"
+   ],
+   [
+    "miplib_relax",
+    "nw04"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann0_clarabel_1e-6_p1_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann0",
+  "solver_id": "clarabel_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann0_clarabel_1e-6_p1_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.22,
+  "est_usd": 0.55,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "clarabel_1e-6",
+  "group": "lpbig_mittelmann0_clarabel_1e-6",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann0_clarabel_1e-6_p1",
+  "cert_rows": [
+   [
+    "mittelmann0",
+    "Dual2_5000"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-5_p2_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-5_p2_cert.yaml",
+  "problems": 5,
+  "est_hours": 0.192,
+  "est_usd": 0.48,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_miplib_relax_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-5_p2",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "cmflsp50-24-8-8"
+   ],
+   [
+    "miplib_relax",
+    "n3div36"
+   ],
+   [
+    "miplib_relax",
+    "satellites2-40"
+   ],
+   [
+    "miplib_relax",
+    "satellites2-60-fs"
+   ],
+   [
+    "miplib_relax",
+    "traininstance6"
+   ]
+  ]
+ },
+ {
+  "name": "lp_netlib_pdlp_1e-5_cert",
+  "family": "lp",
+  "dataset": "netlib",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_netlib_pdlp_1e-5_cert.yaml",
+  "problems": 10,
+  "est_hours": 0.171,
+  "est_usd": 0.43,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_netlib_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_netlib_pdlp_1e-5",
+  "cert_rows": [
+   [
+    "netlib",
+    "agg"
+   ],
+   [
+    "netlib",
+    "agg3"
+   ],
+   [
+    "netlib",
+    "dfl001"
+   ],
+   [
+    "netlib",
+    "fffff800"
+   ],
+   [
+    "netlib",
+    "ganges"
+   ],
+   [
+    "netlib",
+    "greenbea"
+   ],
+   [
+    "netlib",
+    "maros-r7"
+   ],
+   [
+    "netlib",
+    "modszk1"
+   ],
+   [
+    "netlib",
+    "shell"
+   ],
+   [
+    "netlib",
+    "vtp.base"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-6_p0_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-6_p0_cert.yaml",
+  "problems": 4,
+  "est_hours": 0.163,
+  "est_usd": 0.41,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_miplib_relax_pdlp_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-6_p0",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "germanrr"
+   ],
+   [
+    "miplib_relax",
+    "gmu-35-50"
+   ],
+   [
+    "miplib_relax",
+    "neos-3083819-nubu"
+   ],
+   [
+    "miplib_relax",
+    "neos-4738912-atrato"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-6_p4_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-6_p4_cert.yaml",
+  "problems": 3,
+  "est_hours": 0.155,
+  "est_usd": 0.39,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_miplib_relax_pdlp_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-6_p4",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "binkar10_1"
+   ],
+   [
+    "miplib_relax",
+    "leo1"
+   ],
+   [
+    "miplib_relax",
+    "traininstance2"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-5_p0_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-5_p0_cert.yaml",
+  "problems": 3,
+  "est_hours": 0.153,
+  "est_usd": 0.38,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_miplib_relax_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-5_p0",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "binkar10_1"
+   ],
+   [
+    "miplib_relax",
+    "germanrr"
+   ],
+   [
+    "miplib_relax",
+    "neos-4722843-widden"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-6_p2_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-6_p2_cert.yaml",
+  "problems": 4,
+  "est_hours": 0.146,
+  "est_usd": 0.36,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_miplib_relax_pdlp_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-6_p2",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "cmflsp50-24-8-8"
+   ],
+   [
+    "miplib_relax",
+    "gmu-35-40"
+   ],
+   [
+    "miplib_relax",
+    "sp97ar"
+   ],
+   [
+    "miplib_relax",
+    "sp98ar"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-6_big6_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-6_big6_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.143,
+  "est_usd": 0.36,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_miplib_relax_pdlp_1e-6_big6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-6_big6",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "supportcase19"
+   ]
+  ]
+ },
+ {
+  "name": "lp_kennington_pdlp_1e-6_cert",
+  "family": "lp",
+  "dataset": "kennington",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_kennington_pdlp_1e-6_cert.yaml",
+  "problems": 3,
+  "est_hours": 0.132,
+  "est_usd": 0.33,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_kennington_pdlp_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_kennington_pdlp_1e-6",
+  "cert_rows": [
+   [
+    "kennington",
+    "ken-13"
+   ],
+   [
+    "kennington",
+    "ken-18"
+   ],
+   [
+    "kennington",
+    "pds-20"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-5_p4_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-5_p4_cert.yaml",
+  "problems": 5,
+  "est_hours": 0.104,
+  "est_usd": 0.26,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_miplib_relax_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-5_p4",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "gmu-35-40"
+   ],
+   [
+    "miplib_relax",
+    "leo2"
+   ],
+   [
+    "miplib_relax",
+    "neos-3627168-kasai"
+   ],
+   [
+    "miplib_relax",
+    "neos-4738912-atrato"
+   ],
+   [
+    "miplib_relax",
+    "sp97ar"
+   ]
+  ]
+ },
+ {
+  "name": "lp_kennington_pdlp_1e-5_cert",
+  "family": "lp",
+  "dataset": "kennington",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_kennington_pdlp_1e-5_cert.yaml",
+  "problems": 7,
+  "est_hours": 0.102,
+  "est_usd": 0.26,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lp_kennington_pdlp_1e-5",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_kennington_pdlp_1e-5",
+  "cert_rows": [
+   [
+    "kennington",
+    "ken-11"
+   ],
+   [
+    "kennington",
+    "ken-13"
+   ],
+   [
+    "kennington",
+    "ken-18"
+   ],
+   [
+    "kennington",
+    "pds-02"
+   ],
+   [
+    "kennington",
+    "pds-06"
+   ],
+   [
+    "kennington",
+    "pds-10"
+   ],
+   [
+    "kennington",
+    "pds-20"
+   ]
+  ]
+ },
+ {
+  "name": "lp_kennington_pdlp_1e-4_cert",
+  "family": "lp",
+  "dataset": "kennington",
+  "solver_id": "pdlp_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_kennington_pdlp_1e-4_cert.yaml",
+  "problems": 10,
+  "est_hours": 0.094,
+  "est_usd": 0.23,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-4",
+  "group": "lp_kennington_pdlp_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_kennington_pdlp_1e-4",
+  "cert_rows": [
+   [
+    "kennington",
+    "cre-a"
+   ],
+   [
+    "kennington",
+    "cre-d"
+   ],
+   [
+    "kennington",
+    "ken-07"
+   ],
+   [
+    "kennington",
+    "ken-11"
+   ],
+   [
+    "kennington",
+    "ken-13"
+   ],
+   [
+    "kennington",
+    "ken-18"
+   ],
+   [
+    "kennington",
+    "pds-02"
+   ],
+   [
+    "kennington",
+    "pds-06"
+   ],
+   [
+    "kennington",
+    "pds-10"
+   ],
+   [
+    "kennington",
+    "pds-20"
+   ]
+  ]
+ },
+ {
+  "name": "lp_miplib_relax_pdlp_1e-6_p5_cert",
+  "family": "lp",
+  "dataset": "miplib_relax",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_miplib_relax_pdlp_1e-6_p5_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.085,
+  "est_usd": 0.21,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_miplib_relax_pdlp_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_miplib_relax_pdlp_1e-6_p5",
+  "cert_rows": [
+   [
+    "miplib_relax",
+    "leo2"
+   ]
+  ]
+ },
+ {
+  "name": "lpbig_mittelmann2_pdlp_1e-5_p1_cert",
+  "family": "lpbig",
+  "dataset": "mittelmann2",
+  "solver_id": "pdlp_1e-5",
+  "tol": 1e-05,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lpbig_mittelmann2_pdlp_1e-5_p1_cert.yaml",
+  "problems": 2,
+  "est_hours": 0.084,
+  "est_usd": 0.21,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-5",
+  "group": "lpbig_mittelmann2_pdlp_1e-5",
+  "time_limit_secs": 1800.0,
+  "supersedes": "lpbig_mittelmann2_pdlp_1e-5_p1",
+  "cert_rows": [
+   [
+    "mittelmann2",
+    "L2CTA3D"
+   ],
+   [
+    "mittelmann2",
+    "set-cover-model"
+   ]
+  ]
+ },
+ {
+  "name": "lp_netlib_pdlp_1e-6_p0_cert",
+  "family": "lp",
+  "dataset": "netlib",
+  "solver_id": "pdlp_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "pdlp",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_netlib_pdlp_1e-6_p0_cert.yaml",
+  "problems": 3,
+  "est_hours": 0.074,
+  "est_usd": 0.19,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "pdlp_1e-6",
+  "group": "lp_netlib_pdlp_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_netlib_pdlp_1e-6_p0",
+  "cert_rows": [
+   [
+    "netlib",
+    "dfl001"
+   ],
+   [
+    "netlib",
+    "ganges"
+   ],
+   [
+    "netlib",
+    "maros-r7"
+   ]
+  ]
+ },
+ {
+  "name": "qp_maros_meszaros_clarabel_1e-4_cert",
+  "family": "qp",
+  "dataset": "maros_meszaros",
+  "solver_id": "clarabel_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_maros_meszaros_clarabel_1e-4_cert.yaml",
+  "problems": 5,
+  "est_hours": 0.063,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "clarabel_1e-4",
+  "group": "qp_maros_meszaros_clarabel_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_maros_meszaros_clarabel_1e-4",
+  "cert_rows": [
+   [
+    "maros_meszaros",
+    "POWELL20"
+   ],
+   [
+    "maros_meszaros",
+    "QFORPLAN"
+   ],
+   [
+    "maros_meszaros",
+    "QGROW15"
+   ],
+   [
+    "maros_meszaros",
+    "QGROW22"
+   ],
+   [
+    "maros_meszaros",
+    "QGROW7"
+   ]
+  ]
+ },
+ {
+  "name": "qp_maros_meszaros_clarabel_1e-6_cert",
+  "family": "qp",
+  "dataset": "maros_meszaros",
+  "solver_id": "clarabel_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_maros_meszaros_clarabel_1e-6_cert.yaml",
+  "problems": 4,
+  "est_hours": 0.062,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "clarabel_1e-6",
+  "group": "qp_maros_meszaros_clarabel_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "qp_maros_meszaros_clarabel_1e-6",
+  "cert_rows": [
+   [
+    "maros_meszaros",
+    "POWELL20"
+   ],
+   [
+    "maros_meszaros",
+    "QGROW15"
+   ],
+   [
+    "maros_meszaros",
+    "QGROW22"
+   ],
+   [
+    "maros_meszaros",
+    "QGROW7"
+   ]
+  ]
+ },
+ {
+  "name": "lp_kennington_clarabel_1e-4_cert",
+  "family": "lp",
+  "dataset": "kennington",
+  "solver_id": "clarabel_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_kennington_clarabel_1e-4_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.06,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "clarabel_1e-4",
+  "group": "lp_kennington_clarabel_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_kennington_clarabel_1e-4",
+  "cert_rows": [
+   [
+    "kennington",
+    "ken-18"
+   ]
+  ]
+ },
+ {
+  "name": "lp_kennington_clarabel_1e-6_cert",
+  "family": "lp",
+  "dataset": "kennington",
+  "solver_id": "clarabel_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_kennington_clarabel_1e-6_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.06,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "clarabel_1e-6",
+  "group": "lp_kennington_clarabel_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_kennington_clarabel_1e-6",
+  "cert_rows": [
+   [
+    "kennington",
+    "ken-18"
+   ]
+  ]
+ },
+ {
+  "name": "lp_netlib_clarabel_1e-4_cert",
+  "family": "lp",
+  "dataset": "netlib",
+  "solver_id": "clarabel_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_netlib_clarabel_1e-4_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.059,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "clarabel_1e-4",
+  "group": "lp_netlib_clarabel_1e-4",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_netlib_clarabel_1e-4",
+  "cert_rows": [
+   [
+    "netlib",
+    "dfl001"
+   ]
+  ]
+ },
+ {
+  "name": "lp_netlib_clarabel_1e-6_cert",
+  "family": "lp",
+  "dataset": "netlib",
+  "solver_id": "clarabel_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/lp_netlib_clarabel_1e-6_cert.yaml",
+  "problems": 1,
+  "est_hours": 0.059,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cert",
+  "series": "cert_rerun",
+  "estimate_from": "clarabel_1e-6",
+  "group": "lp_netlib_clarabel_1e-6",
+  "time_limit_secs": 300.0,
+  "supersedes": "lp_netlib_clarabel_1e-6",
+  "cert_rows": [
+   [
+    "netlib",
+    "dfl001"
+   ]
+  ]
+ }
+]

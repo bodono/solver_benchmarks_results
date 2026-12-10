@@ -1,0 +1,30 @@
+run:
+  name: qp_qplib_osqp_1e-5_d60
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: qplib
+    id: qplib
+    dataset_options:
+      subset: all
+    include:
+    - '8515'
+    - '8559'
+    - '8567'
+    - '8790'
+    - '8792'
+    - '8845'
+    - '8906'
+    - '8991'
+solvers:
+- id: osqp_1e-5
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

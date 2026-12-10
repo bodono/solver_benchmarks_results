@@ -1,0 +1,129 @@
+diff --git a/solver_benchmarks/solvers/cuopt_adapter.py b/solver_benchmarks/solvers/cuopt_adapter.py
+index 1f6239b..06bbe0e 100644
+--- a/solver_benchmarks/solvers/cuopt_adapter.py
++++ b/solver_benchmarks/solvers/cuopt_adapter.py
+@@ -5,6 +5,19 @@ cuOpt solves ``min c'x + (1/2) x'(Q + Q')x`` subject to
+ ``min (1/2) x'P x + q'x, l <= A x <= u`` maps onto it with ``Q = P / 2``
+ and free variables, so the objective is identical.
+ 
++Rows with no finite bound on either side (``qp_split.free_row_mask``) are
++left out, as the HiGHS, Gurobi, OSQP, PDLP, PIQP and ProxQP adapters do, and
++get a zero dual when the KKT residuals are computed on the full problem;
++``info["free_rows_dropped"]`` counts them. With them, cuOpt 26.10.1's barrier
++stopped with NumericalError at a NaN first iterate, on an A100, on all 42
++Maros-Meszaros problems that have such a row (none of the 96 without one
++did) and on QPLIB 8515, 8616, 8790 and 8938 (free rows counted on 8938
++only). Six of them given to cuOpt without those rows (HS51, HS268, GENHS28,
++DPKLO1, LISWET1, QPLIB 8938) solved and passed the harness's check at the
++1e-4 tag. Nothing changes for a problem with no free row: QPLIB 9002, which
++has none, still ends in NumericalError. A problem whose every row is free
++reaches cuOpt with no rows, which has not been tried.
++
+ Nothing is checked at run time. cuOpt's duals have the opposite sign to the
+ harness convention (checked numerically on an active-bound LP), hence the
+ default ``dual_sign: -1``; the setting overrides it if a release flips it,
+@@ -63,7 +76,7 @@ from .base import (
+     settings_with_defaults,
+     solver_import_failed,
+ )
+-from .qp_split import normalize_qp_bounds
++from .qp_split import free_row_mask, normalize_qp_bounds, scatter_rows
+ 
+ # What _import_cuopt imports, the modules every cuOpt solve goes through.
+ CUOPT_MODULES = (
+@@ -214,14 +227,20 @@ class CuOptSolverAdapter(SolverAdapter):
+         a = sp.csr_matrix(qp["A"])
+         q = np.asarray(qp["q"], dtype=np.float64)
+         l, u = normalize_qp_bounds(qp["l"], qp["u"])
+-        n = a.shape[1]
++        m, n = a.shape
++        # Free rows are left out (see the module docstring); their duals are
++        # zero when the residuals are computed on the full problem.
++        kept = ~free_row_mask(l, u)
++        a_kept = a if kept.all() else a[np.flatnonzero(kept), :]
+ 
+         model = data_model.DataModel()
+         model.set_csr_constraint_matrix(
+-            a.data.astype(np.float64), a.indices.astype(np.int32), a.indptr.astype(np.int32)
++            a_kept.data.astype(np.float64),
++            a_kept.indices.astype(np.int32),
++            a_kept.indptr.astype(np.int32),
+         )
+-        model.set_constraint_lower_bounds(l)
+-        model.set_constraint_upper_bounds(u)
++        model.set_constraint_lower_bounds(l[kept])
++        model.set_constraint_upper_bounds(u[kept])
+         model.set_objective_coefficients(q)
+         model.set_variable_lower_bounds(np.full(n, -np.inf))
+         model.set_variable_upper_bounds(np.full(n, np.inf))
+@@ -283,6 +302,7 @@ class CuOptSolverAdapter(SolverAdapter):
+             # GPU solver: ``threads`` sets only its CPU-side num_cpu_threads.
+             "threads": threads,
+             "infeasibility_detection": settings["infeasibility_detection"],
++            "free_rows_dropped": int(m - a_kept.shape[0]),
+             "solve_time": _maybe_float(solution.get_solve_time()),
+             "primal_objective": _maybe_float(solution.get_primal_objective()),
+             "dual_objective": _maybe_float(solution.get_dual_objective()),
+@@ -298,8 +318,9 @@ class CuOptSolverAdapter(SolverAdapter):
+         if mapped in status.ANY_FEASIBLE:
+             x = np.asarray(solution.get_primal_solution(), dtype=np.float64)
+             y = np.asarray(solution.get_dual_solution(), dtype=np.float64)
+-            if x.size == n and y.size == a.shape[0] and finite_point(x, y):
+-                kkt_dict = kkt.qp_residuals(p, q, sp.csc_matrix(a), l, u, x, dual_sign * y)
++            if x.size == n and y.size == a_kept.shape[0] and finite_point(x, y):
++                y_full = scatter_rows(m, kept, dual_sign * y)
++                kkt_dict = kkt.qp_residuals(p, q, sp.csc_matrix(a), l, u, x, y_full)
+         iterations = None
+         stats = info.get("lp_stats") or {}
+         for key in ("nb_iterations", "num_iterations", "iterations"):
+diff --git a/tests/test_cuopt_adapter.py b/tests/test_cuopt_adapter.py
+index 43741dd..2217ed9 100644
+--- a/tests/test_cuopt_adapter.py
++++ b/tests/test_cuopt_adapter.py
+@@ -172,3 +172,46 @@ def test_docstring_points_at_the_real_convention_check():
+     doc = cuopt_adapter.__doc__
+     assert "``_probe``" not in doc
+     assert "probe_cuopt" in doc
++
++
++def test_free_rows_are_left_out_and_get_a_zero_dual(fake_cuopt, tmp_path: Path):
++    # min x1^2 + x2^2 s.t. x1 + x2 = 1 (row 1), between two rows that bound
++    # nothing (one spelled with infinities, one with the 1e20 a loader may
++    # use): x = (0.5, 0.5) and, in the harness convention, y = -1 on row 1.
++    # cuOpt sees only that row and reports its dual with the opposite sign; a
++    # dual put back on the wrong row would leave a dual residual.
++    A = np.array([[1.0, 0.0], [1.0, 1.0], [0.0, 1.0]])
++    problem = _problem(2 * np.eye(2), [0.0, 0.0], A, [-np.inf, 1.0, -1e20], [np.inf, 1.0, 1e20])
++    fake = fake_cuopt.returns("Optimal", x=[0.5, 0.5], y=[1.0], objective=0.5)
++
++    result = CuOptSolverAdapter({"verbose": False}).solve(problem, tmp_path)
++
++    data, indices, indptr = fake.model_calls["set_csr_constraint_matrix"]
++    sent = sp.csr_matrix((data, indices, indptr), shape=(1, 2)).toarray()
++    np.testing.assert_allclose(sent, [[1.0, 1.0]])
++    np.testing.assert_allclose(fake.model_calls["set_constraint_lower_bounds"][0], [1.0])
++    np.testing.assert_allclose(fake.model_calls["set_constraint_upper_bounds"][0], [1.0])
++    assert result.info["free_rows_dropped"] == 2
++    assert result.status == status.OPTIMAL
++    # The residuals are on the full problem, with zero duals on the free rows.
++    assert result.kkt["dual_res_rel"] == pytest.approx(0.0, abs=1e-12)
++    assert result.kkt["primal_res_rel"] == pytest.approx(0.0, abs=1e-12)
++
++
++def test_a_problem_without_free_rows_reaches_cuopt_unchanged(fake_cuopt, tmp_path: Path):
++    A = sp.csr_matrix(np.array([[1.0, 2.0], [0.0, 3.0], [4.0, 0.0]]))
++    l = np.array([-1.0, -np.inf, 0.0])
++    u = np.array([np.inf, 5.0, 0.0])
++    problem = _problem(np.zeros((2, 2)), [1.0, 1.0], A, l, u)
++    fake = fake_cuopt.returns("Optimal", x=[0.0, 0.0], y=[0.0, 0.0, 0.0], objective=0.0)
++
++    result = CuOptSolverAdapter({"verbose": False}).solve(problem, tmp_path)
++
++    data, indices, indptr = fake.model_calls["set_csr_constraint_matrix"]
++    np.testing.assert_array_equal(data, A.data)
++    np.testing.assert_array_equal(indices, A.indices)
++    np.testing.assert_array_equal(indptr, A.indptr)
++    np.testing.assert_array_equal(fake.model_calls["set_constraint_lower_bounds"][0], l)
++    np.testing.assert_array_equal(fake.model_calls["set_constraint_upper_bounds"][0], u)
++    assert result.info["free_rows_dropped"] == 0
++    assert result.kkt is not None

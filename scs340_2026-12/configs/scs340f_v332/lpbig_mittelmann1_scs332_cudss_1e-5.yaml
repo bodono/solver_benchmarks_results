@@ -1,0 +1,27 @@
+run:
+  name: lpbig_mittelmann1_scs332_cudss_1e-5
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - id: mittelmann1
+    name: mittelmann
+    include:
+    - Primal2_1000
+    - datt256_lp
+    - irish-electricity
+    - neos-5052403-cygnet
+    - s100
+    - supportcase10
+    - tpl-tub-ws1617
+solvers:
+- id: scs332_cudss_1e-5
+  solver: scs
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    linear_solver: cudss
+    max_iters: 1000000
+    time_limit_secs: 1800.0
+    eps_infeas: 1.0e-07

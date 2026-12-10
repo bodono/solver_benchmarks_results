@@ -1,0 +1,23 @@
+run:
+  name: sdp_sdplib_scs332_cpu_1e-6_rem_p6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - id: sdplib
+    name: sdplib
+    include:
+    - control5
+    - control8
+    - gpp250-3
+    - maxG51
+solvers:
+- id: scs332_cpu_1e-6
+  solver: scs
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iters: 1000000
+    time_limit_secs: 900.0
+    eps_infeas: 1.0e-07

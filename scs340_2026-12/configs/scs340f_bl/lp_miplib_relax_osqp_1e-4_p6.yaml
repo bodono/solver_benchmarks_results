@@ -1,0 +1,54 @@
+run:
+  name: lp_miplib_relax_osqp_1e-4_p6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - academictimetablesmall
+    - atlanta-ip
+    - bab2
+    - blp-ar98
+    - brazil3
+    - comp21-2idx
+    - csched007
+    - exp-1-500-5-5
+    - fhnw-binpack4-48
+    - gen-ip002
+    - graph20-20-1rand
+    - icir97_tension
+    - mushroom-best
+    - mzzv11
+    - neos-1171737
+    - neos-3083819-nubu
+    - neos-4738912-atrato
+    - neos-4954672-berkel
+    - neos-5052403-cygnet
+    - neos-5188808-nattai
+    - neos-933966
+    - nexp-150-20-8-5
+    - ns1830653
+    - nursesched-sprint02
+    - nw04
+    - opm2-z10-s4
+    - pk1
+    - rail02
+    - rmatr100-p10
+    - rmatr200-p5
+    - roi5alpha10n8
+    - sp150x300d
+    - splice1k1
+    - traininstance6
+solvers:
+- id: osqp_1e-4
+  solver: osqp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 0.0001
+    eps_dual_inf: 0.0001

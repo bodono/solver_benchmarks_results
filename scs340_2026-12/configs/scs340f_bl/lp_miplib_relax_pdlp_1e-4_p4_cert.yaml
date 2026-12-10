@@ -1,0 +1,29 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-4_p4_cert
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - bab6
+    - irish-electricity
+    - neos-3656078-kumeu
+    - neos-4738912-atrato
+    - ns1830653
+    - satellites2-60-fs
+    - sp97ar
+    - supportcase40
+    - thor50dday
+    - traininstance6
+solvers:
+- id: pdlp_1e-4
+  solver: pdlp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

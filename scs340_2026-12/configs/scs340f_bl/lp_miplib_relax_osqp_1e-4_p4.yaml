@@ -1,0 +1,53 @@
+run:
+  name: lp_miplib_relax_osqp_1e-4_p4
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - 50v-10
+    - b1c1s1
+    - bab6
+    - dws008-01
+    - eilA101-2
+    - gen-ip054
+    - glass-sc
+    - istanbul-no-cutoff
+    - mcsched
+    - milo-v12-6-r2-40-1
+    - n9-3
+    - neos-3216931-puriri
+    - neos-3555904-turama
+    - neos-3656078-kumeu
+    - neos-827175
+    - neos-860300
+    - neos-911970
+    - neos-960392
+    - net12
+    - p200x1188c
+    - peg-solitaire-a3
+    - pg
+    - piperout-08
+    - roll3000
+    - s100
+    - satellites2-40
+    - seymour
+    - sing44
+    - sp98ar
+    - supportcase12
+    - swath1
+    - triptim1
+    - uccase9
+solvers:
+- id: osqp_1e-4
+  solver: osqp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 0.0001
+    eps_dual_inf: 0.0001

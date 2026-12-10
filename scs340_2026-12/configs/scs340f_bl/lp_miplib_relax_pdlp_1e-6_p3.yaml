@@ -1,0 +1,59 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-6_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - academictimetablesmall
+    - blp-ar98
+    - buildingenergy
+    - cbs-cta
+    - cryptanalysiskb128n5obj14
+    - dano3_3
+    - dws008-01
+    - enlight_hard
+    - gen-ip002
+    - gfd-schedulen180f7d50m30k18
+    - icir97_tension
+    - istanbul-no-cutoff
+    - map16715-04
+    - markshare_4_0
+    - mc11
+    - mik-250-20-75-4
+    - neos-1122047
+    - neos-1171448
+    - neos-1171737
+    - neos-1582420
+    - neos-2746589-doon
+    - neos-3754480-nidda
+    - neos-4300652-rahue
+    - neos-4647030-tutaki
+    - neos-5104907-jarama
+    - neos-631710
+    - neos-911970
+    - netdiversion
+    - physiciansched6-2
+    - rail01
+    - s250r10
+    - satellites2-40
+    - sct2
+    - sp150x300d
+    - supportcase10
+    - supportcase26
+    - supportcase42
+    - supportcase7
+    - swath1
+    - uct-subprob
+solvers:
+- id: pdlp_1e-6
+  solver: pdlp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

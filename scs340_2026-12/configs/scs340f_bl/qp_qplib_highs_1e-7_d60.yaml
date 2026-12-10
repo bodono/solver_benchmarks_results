@@ -1,0 +1,28 @@
+run:
+  name: qp_qplib_highs_1e-7_d60
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: qplib
+    id: qplib
+    dataset_options:
+      subset: all
+    include:
+    - '8515'
+    - '8559'
+    - '8567'
+    - '8790'
+    - '8792'
+    - '8845'
+    - '8906'
+    - '8991'
+solvers:
+- id: highs_1e-7
+  solver: highs
+  settings:
+    primal_feasibility_tolerance: 1.0e-07
+    dual_feasibility_tolerance: 1.0e-07
+    time_limit: 300.0
+    threads: 4

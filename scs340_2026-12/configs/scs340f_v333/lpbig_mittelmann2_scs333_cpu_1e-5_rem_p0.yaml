@@ -1,0 +1,21 @@
+run:
+  name: lpbig_mittelmann2_scs333_cpu_1e-5_rem_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - id: mittelmann2
+    name: mittelmann
+    include:
+    - L1_sixm1000obs
+    - rmine15
+solvers:
+- id: scs333_cpu_1e-5
+  solver: scs
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iters: 1000000
+    time_limit_secs: 1800.0
+    eps_infeas: 1.0e-07

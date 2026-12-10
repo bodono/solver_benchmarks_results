@@ -1,0 +1,26 @@
+run:
+  name: qp_maros_meszaros_scs332_cudss_1e-6_rem
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: maros_meszaros
+    id: maros_meszaros
+    include:
+    - LISWET12
+    - LISWET9
+    - QETAMACR
+    - QGROW7
+    - QPCBOEI2
+    - YAO
+solvers:
+- id: scs332_cudss_1e-6
+  solver: scs
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iters: 1000000
+    time_limit_secs: 300.0
+    linear_solver: cudss
+    eps_infeas: 1.0e-07

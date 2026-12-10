@@ -1,0 +1,58 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-5_p5
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - bppc4-08
+    - cbs-cta
+    - cod105
+    - comp07-2idx
+    - cryptanalysiskb128n5obj14
+    - dws008-01
+    - eilA101-2
+    - enlight_hard
+    - ex10
+    - exp-1-500-5-5
+    - gfd-schedulen180f7d50m30k18
+    - k1mushroom
+    - leo1
+    - mcsched
+    - neos-2746589-doon
+    - neos-3754480-nidda
+    - neos-4413714-turia
+    - neos-4954672-berkel
+    - neos-5195221-niemur
+    - neos-787933
+    - neos-860300
+    - neos-911970
+    - neos-950242
+    - ns1116954
+    - ns1830653
+    - nw04
+    - pg5_34
+    - physiciansched3-3
+    - qap10
+    - radiationm40-10-02
+    - rail507
+    - rocII-5-11
+    - s100
+    - supportcase40
+    - supportcase42
+    - supportcase6
+    - swath1
+    - swath3
+    - tr12-30
+solvers:
+- id: pdlp_1e-5
+  solver: pdlp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

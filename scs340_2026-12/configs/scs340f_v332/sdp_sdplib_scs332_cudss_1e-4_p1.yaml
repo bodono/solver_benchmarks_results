@@ -1,0 +1,33 @@
+run:
+  name: sdp_sdplib_scs332_cudss_1e-4_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - id: sdplib
+    name: sdplib
+    include:
+    - arch4
+    - equalG51
+    - gpp124-1
+    - gpp250-2
+    - gpp250-4
+    - hinf13
+    - mcp124-3
+    - mcp500-3
+    - theta2
+    - theta5
+    - thetaG51
+    - truss1
+    - truss5
+solvers:
+- id: scs332_cudss_1e-4
+  solver: scs
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    linear_solver: cudss
+    max_iters: 1000000
+    time_limit_secs: 900.0
+    eps_infeas: 1.0e-07

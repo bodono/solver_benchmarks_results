@@ -1,0 +1,44 @@
+run:
+  name: lp_miplib_relax_osqp_1e-6_p4
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - 50v-10
+    - app1-2
+    - cryptanalysiskb128n5obj14
+    - dano3_5
+    - decomp2
+    - drayage-100-23
+    - glass4
+    - milo-v12-6-r2-40-1
+    - n3div36
+    - neos-3627168-kasai
+    - neos-5049753-cuanza
+    - neos-631710
+    - neos-933966
+    - neos-950242
+    - neos8
+    - ns1116954
+    - ns1952667
+    - nursesched-medium-hint03
+    - pk1
+    - rail02
+    - ran14x18-disj-8
+    - seymour1
+    - sorrell3
+    - supportcase7
+solvers:
+- id: osqp_1e-6
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-06
+    eps_dual_inf: 1.0e-06

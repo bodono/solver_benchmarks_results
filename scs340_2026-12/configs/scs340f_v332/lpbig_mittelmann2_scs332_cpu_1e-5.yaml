@@ -1,0 +1,25 @@
+run:
+  name: lpbig_mittelmann2_scs332_cpu_1e-5
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - id: mittelmann2
+    name: mittelmann
+    include:
+    - brazil3
+    - s250r10
+    - savsched1
+    - set-cover-model
+    - square41
+    - woodlands09
+solvers:
+- id: scs332_cpu_1e-5
+  solver: scs
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iters: 1000000
+    time_limit_secs: 1800.0
+    eps_infeas: 1.0e-07

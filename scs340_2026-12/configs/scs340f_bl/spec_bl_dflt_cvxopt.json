@@ -1,0 +1,1072 @@
+[
+ {
+  "name": "sdp_sdplib_cvxopt_1e-6_p0_dflt",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-6_p0_dflt.yaml",
+  "problems": 29,
+  "est_hours": 0.999,
+  "est_usd": 2.49,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-6",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-6_p0",
+  "cert_rows": [
+   [
+    "sdplib",
+    "arch4"
+   ],
+   [
+    "sdplib",
+    "arch8"
+   ],
+   [
+    "sdplib",
+    "control1"
+   ],
+   [
+    "sdplib",
+    "control11"
+   ],
+   [
+    "sdplib",
+    "control8"
+   ],
+   [
+    "sdplib",
+    "equalG51"
+   ],
+   [
+    "sdplib",
+    "gpp124-4"
+   ],
+   [
+    "sdplib",
+    "gpp500-2"
+   ],
+   [
+    "sdplib",
+    "gpp500-4"
+   ],
+   [
+    "sdplib",
+    "hinf12"
+   ],
+   [
+    "sdplib",
+    "hinf3"
+   ],
+   [
+    "sdplib",
+    "hinf4"
+   ],
+   [
+    "sdplib",
+    "hinf5"
+   ],
+   [
+    "sdplib",
+    "hinf6"
+   ],
+   [
+    "sdplib",
+    "mcp100"
+   ],
+   [
+    "sdplib",
+    "mcp124-2"
+   ],
+   [
+    "sdplib",
+    "mcp124-3"
+   ],
+   [
+    "sdplib",
+    "mcp250-1"
+   ],
+   [
+    "sdplib",
+    "mcp500-1"
+   ],
+   [
+    "sdplib",
+    "qap5"
+   ],
+   [
+    "sdplib",
+    "qap6"
+   ],
+   [
+    "sdplib",
+    "theta2"
+   ],
+   [
+    "sdplib",
+    "theta3"
+   ],
+   [
+    "sdplib",
+    "theta4"
+   ],
+   [
+    "sdplib",
+    "thetaG11"
+   ],
+   [
+    "sdplib",
+    "truss1"
+   ],
+   [
+    "sdplib",
+    "truss2"
+   ],
+   [
+    "sdplib",
+    "truss5"
+   ],
+   [
+    "sdplib",
+    "truss8"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-4_p1_dflt_p0",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-4_p1_dflt_p0.yaml",
+  "problems": 22,
+  "est_hours": 0.856,
+  "est_usd": 2.14,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-4",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-4_p1",
+  "cert_rows": [
+   [
+    "sdplib",
+    "arch0"
+   ],
+   [
+    "sdplib",
+    "arch4"
+   ],
+   [
+    "sdplib",
+    "control10"
+   ],
+   [
+    "sdplib",
+    "control11"
+   ],
+   [
+    "sdplib",
+    "control5"
+   ],
+   [
+    "sdplib",
+    "gpp124-1"
+   ],
+   [
+    "sdplib",
+    "gpp124-2"
+   ],
+   [
+    "sdplib",
+    "gpp250-1"
+   ],
+   [
+    "sdplib",
+    "gpp250-4"
+   ],
+   [
+    "sdplib",
+    "gpp500-4"
+   ],
+   [
+    "sdplib",
+    "hinf10"
+   ],
+   [
+    "sdplib",
+    "hinf7"
+   ],
+   [
+    "sdplib",
+    "hinf9"
+   ],
+   [
+    "sdplib",
+    "maxG11"
+   ],
+   [
+    "sdplib",
+    "maxG55"
+   ],
+   [
+    "sdplib",
+    "mcp124-2"
+   ],
+   [
+    "sdplib",
+    "mcp250-4"
+   ],
+   [
+    "sdplib",
+    "qap5"
+   ],
+   [
+    "sdplib",
+    "qap6"
+   ],
+   [
+    "sdplib",
+    "thetaG11"
+   ],
+   [
+    "sdplib",
+    "truss1"
+   ],
+   [
+    "sdplib",
+    "truss2"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-4_p1_dflt_p1",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-4_p1_dflt_p1.yaml",
+  "problems": 21,
+  "est_hours": 0.856,
+  "est_usd": 2.14,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-4",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-4_p1",
+  "cert_rows": [
+   [
+    "sdplib",
+    "control1"
+   ],
+   [
+    "sdplib",
+    "control9"
+   ],
+   [
+    "sdplib",
+    "gpp100"
+   ],
+   [
+    "sdplib",
+    "gpp124-3"
+   ],
+   [
+    "sdplib",
+    "gpp250-2"
+   ],
+   [
+    "sdplib",
+    "gpp500-2"
+   ],
+   [
+    "sdplib",
+    "hinf4"
+   ],
+   [
+    "sdplib",
+    "hinf5"
+   ],
+   [
+    "sdplib",
+    "hinf6"
+   ],
+   [
+    "sdplib",
+    "maxG51"
+   ],
+   [
+    "sdplib",
+    "maxG60"
+   ],
+   [
+    "sdplib",
+    "mcp124-3"
+   ],
+   [
+    "sdplib",
+    "mcp500-4"
+   ],
+   [
+    "sdplib",
+    "qap10"
+   ],
+   [
+    "sdplib",
+    "qap7"
+   ],
+   [
+    "sdplib",
+    "qpG51"
+   ],
+   [
+    "sdplib",
+    "theta1"
+   ],
+   [
+    "sdplib",
+    "theta2"
+   ],
+   [
+    "sdplib",
+    "theta3"
+   ],
+   [
+    "sdplib",
+    "theta6"
+   ],
+   [
+    "sdplib",
+    "truss8"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-4_p0_dflt_p0",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-4_p0_dflt_p0.yaml",
+  "problems": 24,
+  "est_hours": 0.789,
+  "est_usd": 1.97,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-4",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-4_p0",
+  "cert_rows": [
+   [
+    "sdplib",
+    "arch2"
+   ],
+   [
+    "sdplib",
+    "arch8"
+   ],
+   [
+    "sdplib",
+    "control2"
+   ],
+   [
+    "sdplib",
+    "control3"
+   ],
+   [
+    "sdplib",
+    "equalG11"
+   ],
+   [
+    "sdplib",
+    "gpp124-4"
+   ],
+   [
+    "sdplib",
+    "gpp250-3"
+   ],
+   [
+    "sdplib",
+    "gpp500-1"
+   ],
+   [
+    "sdplib",
+    "hinf1"
+   ],
+   [
+    "sdplib",
+    "hinf12"
+   ],
+   [
+    "sdplib",
+    "hinf14"
+   ],
+   [
+    "sdplib",
+    "hinf2"
+   ],
+   [
+    "sdplib",
+    "mcp100"
+   ],
+   [
+    "sdplib",
+    "mcp124-1"
+   ],
+   [
+    "sdplib",
+    "mcp250-1"
+   ],
+   [
+    "sdplib",
+    "mcp250-3"
+   ],
+   [
+    "sdplib",
+    "mcp500-1"
+   ],
+   [
+    "sdplib",
+    "mcp500-2"
+   ],
+   [
+    "sdplib",
+    "qap8"
+   ],
+   [
+    "sdplib",
+    "theta4"
+   ],
+   [
+    "sdplib",
+    "theta5"
+   ],
+   [
+    "sdplib",
+    "thetaG51"
+   ],
+   [
+    "sdplib",
+    "truss4"
+   ],
+   [
+    "sdplib",
+    "truss5"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-4_p0_dflt_p1",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-4_p0_dflt_p1.yaml",
+  "problems": 21,
+  "est_hours": 0.788,
+  "est_usd": 1.97,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-4",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-4_p0",
+  "cert_rows": [
+   [
+    "sdplib",
+    "control4"
+   ],
+   [
+    "sdplib",
+    "control6"
+   ],
+   [
+    "sdplib",
+    "control7"
+   ],
+   [
+    "sdplib",
+    "control8"
+   ],
+   [
+    "sdplib",
+    "equalG51"
+   ],
+   [
+    "sdplib",
+    "gpp500-3"
+   ],
+   [
+    "sdplib",
+    "hinf11"
+   ],
+   [
+    "sdplib",
+    "hinf13"
+   ],
+   [
+    "sdplib",
+    "hinf15"
+   ],
+   [
+    "sdplib",
+    "hinf3"
+   ],
+   [
+    "sdplib",
+    "hinf8"
+   ],
+   [
+    "sdplib",
+    "maxG32"
+   ],
+   [
+    "sdplib",
+    "mcp124-4"
+   ],
+   [
+    "sdplib",
+    "mcp250-2"
+   ],
+   [
+    "sdplib",
+    "mcp500-3"
+   ],
+   [
+    "sdplib",
+    "qap9"
+   ],
+   [
+    "sdplib",
+    "qpG11"
+   ],
+   [
+    "sdplib",
+    "ss30"
+   ],
+   [
+    "sdplib",
+    "truss3"
+   ],
+   [
+    "sdplib",
+    "truss6"
+   ],
+   [
+    "sdplib",
+    "truss7"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-6_p2_dflt_p1",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-6_p2_dflt_p1.yaml",
+  "problems": 2,
+  "est_hours": 0.624,
+  "est_usd": 1.56,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-6",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-6_p2",
+  "cert_rows": [
+   [
+    "sdplib",
+    "equalG11"
+   ],
+   [
+    "sdplib",
+    "qpG11"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-6_p2_dflt_p0",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-6_p2_dflt_p0.yaml",
+  "problems": 27,
+  "est_hours": 0.61,
+  "est_usd": 1.52,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-6",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-6_p2",
+  "cert_rows": [
+   [
+    "sdplib",
+    "arch0"
+   ],
+   [
+    "sdplib",
+    "control10"
+   ],
+   [
+    "sdplib",
+    "control2"
+   ],
+   [
+    "sdplib",
+    "control3"
+   ],
+   [
+    "sdplib",
+    "control5"
+   ],
+   [
+    "sdplib",
+    "control6"
+   ],
+   [
+    "sdplib",
+    "gpp100"
+   ],
+   [
+    "sdplib",
+    "gpp124-1"
+   ],
+   [
+    "sdplib",
+    "gpp124-3"
+   ],
+   [
+    "sdplib",
+    "gpp250-1"
+   ],
+   [
+    "sdplib",
+    "gpp250-2"
+   ],
+   [
+    "sdplib",
+    "gpp250-3"
+   ],
+   [
+    "sdplib",
+    "hinf1"
+   ],
+   [
+    "sdplib",
+    "hinf10"
+   ],
+   [
+    "sdplib",
+    "hinf14"
+   ],
+   [
+    "sdplib",
+    "hinf7"
+   ],
+   [
+    "sdplib",
+    "maxG11"
+   ],
+   [
+    "sdplib",
+    "maxG55"
+   ],
+   [
+    "sdplib",
+    "mcp124-1"
+   ],
+   [
+    "sdplib",
+    "mcp250-2"
+   ],
+   [
+    "sdplib",
+    "mcp250-4"
+   ],
+   [
+    "sdplib",
+    "mcp500-2"
+   ],
+   [
+    "sdplib",
+    "qap7"
+   ],
+   [
+    "sdplib",
+    "qpG51"
+   ],
+   [
+    "sdplib",
+    "theta5"
+   ],
+   [
+    "sdplib",
+    "thetaG51"
+   ],
+   [
+    "sdplib",
+    "truss3"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-6_p1_dflt_p0",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-6_p1_dflt_p0.yaml",
+  "problems": 15,
+  "est_hours": 0.558,
+  "est_usd": 1.39,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-6",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-6_p1",
+  "cert_rows": [
+   [
+    "sdplib",
+    "arch2"
+   ],
+   [
+    "sdplib",
+    "control4"
+   ],
+   [
+    "sdplib",
+    "gpp250-4"
+   ],
+   [
+    "sdplib",
+    "gpp500-3"
+   ],
+   [
+    "sdplib",
+    "hinf11"
+   ],
+   [
+    "sdplib",
+    "hinf13"
+   ],
+   [
+    "sdplib",
+    "hinf15"
+   ],
+   [
+    "sdplib",
+    "hinf2"
+   ],
+   [
+    "sdplib",
+    "maxG32"
+   ],
+   [
+    "sdplib",
+    "mcp250-3"
+   ],
+   [
+    "sdplib",
+    "mcp500-4"
+   ],
+   [
+    "sdplib",
+    "qap10"
+   ],
+   [
+    "sdplib",
+    "qap9"
+   ],
+   [
+    "sdplib",
+    "theta6"
+   ],
+   [
+    "sdplib",
+    "truss4"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_sdplib_cvxopt_1e-6_p1_dflt_p1",
+  "family": "sdp",
+  "dataset": "sdplib",
+  "solver_id": "cvxopt_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_sdplib_cvxopt_1e-6_p1_dflt_p1.yaml",
+  "problems": 15,
+  "est_hours": 0.558,
+  "est_usd": 1.39,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_sdplib_cvxopt_1e-6",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_sdplib_cvxopt_1e-6_p1",
+  "cert_rows": [
+   [
+    "sdplib",
+    "control7"
+   ],
+   [
+    "sdplib",
+    "control9"
+   ],
+   [
+    "sdplib",
+    "gpp124-2"
+   ],
+   [
+    "sdplib",
+    "gpp500-1"
+   ],
+   [
+    "sdplib",
+    "hinf8"
+   ],
+   [
+    "sdplib",
+    "hinf9"
+   ],
+   [
+    "sdplib",
+    "maxG51"
+   ],
+   [
+    "sdplib",
+    "maxG60"
+   ],
+   [
+    "sdplib",
+    "mcp124-4"
+   ],
+   [
+    "sdplib",
+    "mcp500-3"
+   ],
+   [
+    "sdplib",
+    "qap8"
+   ],
+   [
+    "sdplib",
+    "ss30"
+   ],
+   [
+    "sdplib",
+    "theta1"
+   ],
+   [
+    "sdplib",
+    "truss6"
+   ],
+   [
+    "sdplib",
+    "truss7"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_mittelmann_sdp_cvxopt_1e-4_dflt",
+  "family": "sdp",
+  "dataset": "mittelmann_sdp",
+  "solver_id": "cvxopt_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_mittelmann_sdp_cvxopt_1e-4_dflt.yaml",
+  "problems": 6,
+  "est_hours": 0.381,
+  "est_usd": 0.95,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_mittelmann_sdp_cvxopt_1e-4",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_mittelmann_sdp_cvxopt_1e-4",
+  "cert_rows": [
+   [
+    "mittelmann_sdp",
+    "G40mc"
+   ],
+   [
+    "mittelmann_sdp",
+    "biggs"
+   ],
+   [
+    "mittelmann_sdp",
+    "buck3"
+   ],
+   [
+    "mittelmann_sdp",
+    "cnhil8"
+   ],
+   [
+    "mittelmann_sdp",
+    "rose13"
+   ],
+   [
+    "mittelmann_sdp",
+    "trto3"
+   ]
+  ]
+ },
+ {
+  "name": "sdp_mittelmann_sdp_cvxopt_1e-6_dflt",
+  "family": "sdp",
+  "dataset": "mittelmann_sdp",
+  "solver_id": "cvxopt_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu_big",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/sdp_mittelmann_sdp_cvxopt_1e-6_dflt.yaml",
+  "problems": 6,
+  "est_hours": 0.381,
+  "est_usd": 0.95,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "sdp_mittelmann_sdp_cvxopt_1e-6",
+  "time_limit_secs": 900.0,
+  "supersedes": "sdp_mittelmann_sdp_cvxopt_1e-6",
+  "cert_rows": [
+   [
+    "mittelmann_sdp",
+    "G40mc"
+   ],
+   [
+    "mittelmann_sdp",
+    "biggs"
+   ],
+   [
+    "mittelmann_sdp",
+    "buck3"
+   ],
+   [
+    "mittelmann_sdp",
+    "cnhil8"
+   ],
+   [
+    "mittelmann_sdp",
+    "rose13"
+   ],
+   [
+    "mittelmann_sdp",
+    "trto3"
+   ]
+  ]
+ },
+ {
+  "name": "infeas_sdplib_infeasible_cvxopt_1e-4_dflt",
+  "family": "infeas",
+  "dataset": "sdplib_infeasible",
+  "solver_id": "cvxopt_1e-4",
+  "tol": 0.0001,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/infeas_sdplib_infeasible_cvxopt_1e-4_dflt.yaml",
+  "problems": 4,
+  "est_hours": 0.062,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "infeas_sdplib_infeasible_cvxopt_1e-4",
+  "time_limit_secs": 900.0,
+  "supersedes": "infeas_sdplib_infeasible_cvxopt_1e-4",
+  "cert_rows": [
+   [
+    "sdplib_infeasible",
+    "infd1"
+   ],
+   [
+    "sdplib_infeasible",
+    "infd2"
+   ],
+   [
+    "sdplib_infeasible",
+    "infp1"
+   ],
+   [
+    "sdplib_infeasible",
+    "infp2"
+   ]
+  ]
+ },
+ {
+  "name": "infeas_sdplib_infeasible_cvxopt_1e-6_dflt",
+  "family": "infeas",
+  "dataset": "sdplib_infeasible",
+  "solver_id": "cvxopt_1e-6",
+  "tol": 1e-06,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/infeas_sdplib_infeasible_cvxopt_1e-6_dflt.yaml",
+  "problems": 4,
+  "est_hours": 0.062,
+  "est_usd": 0.07,
+  "campaign": "scs340f_bl",
+  "launch": "bl_dflt_cvxopt",
+  "series": "dflt_rerun",
+  "estimate_from": "cvxopt_1e-6 (340f baseline rows) x1.3",
+  "group": "infeas_sdplib_infeasible_cvxopt_1e-6",
+  "time_limit_secs": 900.0,
+  "supersedes": "infeas_sdplib_infeasible_cvxopt_1e-6",
+  "cert_rows": [
+   [
+    "sdplib_infeasible",
+    "infd1"
+   ],
+   [
+    "sdplib_infeasible",
+    "infd2"
+   ],
+   [
+    "sdplib_infeasible",
+    "infp1"
+   ],
+   [
+    "sdplib_infeasible",
+    "infp2"
+   ]
+  ]
+ }
+]

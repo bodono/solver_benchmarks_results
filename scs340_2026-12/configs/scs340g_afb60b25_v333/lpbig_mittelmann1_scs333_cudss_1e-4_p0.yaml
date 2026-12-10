@@ -1,0 +1,22 @@
+run:
+  name: lpbig_mittelmann1_scs333_cudss_1e-4_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - id: mittelmann1
+    name: mittelmann
+    include:
+    - dlr1
+    - thk_63
+solvers:
+- id: scs333_cudss_1e-4
+  solver: scs
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    linear_solver: cudss
+    max_iters: 1000000
+    time_limit_secs: 1800.0
+    eps_infeas: 1.0e-07

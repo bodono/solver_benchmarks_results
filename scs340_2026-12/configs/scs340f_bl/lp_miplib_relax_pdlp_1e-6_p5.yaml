@@ -1,0 +1,58 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-6_p5
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - air05
+    - atlanta-ip
+    - b1c1s1
+    - brazil3
+    - cvs16r128-89
+    - dano3_5
+    - decomp2
+    - eilA101-2
+    - exp-1-500-5-5
+    - gen-ip054
+    - irp
+    - lectsched-5-obj
+    - leo2
+    - mas76
+    - mcsched
+    - neos-1354092
+    - neos-3381206-awhea
+    - neos-3754224-navua
+    - neos-4954672-berkel
+    - neos-5049753-cuanza
+    - neos-5075914-elvire
+    - neos-5188808-nattai
+    - neos-873061
+    - neos-933966
+    - neos5
+    - net12
+    - ns1116954
+    - ns1644855
+    - pg
+    - proteindesign121hz512p9
+    - ran14x18-disj-8
+    - rd-rplusc-21
+    - rococoB10-011000
+    - satellites2-60-fs
+    - sing44
+    - sorrell3
+    - supportcase33
+    - tbfp-network
+    - traininstance6
+solvers:
+- id: pdlp_1e-6
+  solver: pdlp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

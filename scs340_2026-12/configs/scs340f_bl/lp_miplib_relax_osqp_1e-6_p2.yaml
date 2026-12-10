@@ -1,0 +1,44 @@
+run:
+  name: lp_miplib_relax_osqp_1e-6_p2
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - atlanta-ip
+    - comp07-2idx
+    - csched008
+    - eilA101-2
+    - lectsched-5-obj
+    - leo1
+    - neos-1122047
+    - neos-1456979
+    - neos-3024952-loue
+    - neos-3216931-puriri
+    - neos-3555904-turama
+    - neos-4338804-snowy
+    - neos-5104907-jarama
+    - neos-5107597-kakapo
+    - neos-5188808-nattai
+    - neos-960392
+    - neos859080
+    - ns1208400
+    - ns1644855
+    - nw04
+    - rocII-5-11
+    - sing44
+    - thor50dday
+    - traininstance2
+solvers:
+- id: osqp_1e-6
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-06
+    eps_dual_inf: 1.0e-06

@@ -1,0 +1,34 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-4_p1_cert
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - CMS750_4
+    - cbs-cta
+    - drayage-100-23
+    - eilA101-2
+    - mik-250-20-75-4
+    - neos-1445765
+    - neos-3216931-puriri
+    - neos-3627168-kasai
+    - neos-4413714-turia
+    - neos-4647030-tutaki
+    - nw04
+    - physiciansched6-2
+    - snp-02-004-104
+    - sp98ar
+    - unitcal_7
+solvers:
+- id: pdlp_1e-4
+  solver: pdlp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

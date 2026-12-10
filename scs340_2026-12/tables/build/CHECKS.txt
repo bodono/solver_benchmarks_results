@@ -1,0 +1,205 @@
+CHECKS for <home>/scs33_tools/profiles_340f/work (assembly 2026-12-10T17:44:36Z; cuOpt included; harness 847b4aa7)
+Success = verified status (10 x plot target, promote, strict certificates), run time <= 1.01 x limit.
+== 1. Assembly
+PASS 1.rows merged/qp rows: 4396 (expected 4396)
+PASS 1.dup merged/qp duplicate (dataset, problem, solver_id) keys: 0
+PASS 1.series merged/qp: every series has the 157 problems of scs333_cpu_1e-4: 28 series
+PASS 1.forbidden merged/qp: no qtqp/cpo3/qpo3 ids
+PASS 1.scsids merged/qp: SCS ids are scs332_/scs333_ only: 12 SCS series
+PASS 1.rows merged/lp rows: 9912 (expected 9912)
+PASS 1.dup merged/lp duplicate (dataset, problem, solver_id) keys: 0
+PASS 1.series merged/lp: every series has the 354 problems of scs333_cpu_1e-4: 28 series
+PASS 1.forbidden merged/lp: no qtqp/cpo3/qpo3 ids
+PASS 1.scsids merged/lp: SCS ids are scs332_/scs333_ only: 12 SCS series
+PASS 1.rows merged/lpbig rows: 703 (expected 703)
+PASS 1.dup merged/lpbig duplicate (dataset, problem, solver_id) keys: 0
+PASS 1.series merged/lpbig: every series has the 37 problems of scs333_cpu_1e-4: 19 series
+PASS 1.forbidden merged/lpbig: no qtqp/cpo3/qpo3 ids
+PASS 1.scsids merged/lpbig: SCS ids are scs332_/scs333_ only: 8 SCS series
+PASS 1.rows merged/sdp rows: 1410 (expected 1410)
+PASS 1.dup merged/sdp duplicate (dataset, problem, solver_id) keys: 0
+PASS 1.series merged/sdp: every series has the 94 problems of scs333_cpu_1e-4: 15 series
+PASS 1.forbidden merged/sdp: no qtqp/cpo3/qpo3 ids
+PASS 1.scsids merged/sdp: SCS ids are scs332_/scs333_ only: 8 SCS series
+PASS 1.rows merged/infeas rows: 928 (expected 928)
+PASS 1.dup merged/infeas duplicate (dataset, problem, solver_id) keys: 0
+PASS 1.series merged/infeas: every series has the 29 problems of scs333_cpu_1e-4: 32 series
+PASS 1.forbidden merged/infeas: no qtqp/cpo3/qpo3 ids
+PASS 1.scsids merged/infeas: SCS ids are scs332_/scs333_ only: 12 SCS series
+PASS 1.rows merged/infsdp rows: 40 (expected 40)
+PASS 1.dup merged/infsdp duplicate (dataset, problem, solver_id) keys: 0
+PASS 1.series merged/infsdp: every series has the 4 problems of scs333_cpu_1e-4: 10 series
+PASS 1.forbidden merged/infsdp: no qtqp/cpo3/qpo3 ids
+PASS 1.scsids merged/infsdp: SCS ids are scs332_/scs333_ only: 4 SCS series
+PASS 1.cert bl_cert, bl_dflt_cvxopt, bl_qplib_offdiag (and with cuOpt bl_cuopt_fr and bl_qplib_offdiag_cuopt, 6 bl_cuopt_fr rows overridden) rows put in place: 647 of 647
+PASS 1.added explicit failure rows (2 out of memory + 44 Clarabel PSD exclusions): worker_error 2, skipped_unsupported 44
+PASS 1.inputs every input has a sha256 in assembly.json: 367 baseline, 79 bl_cert, 322 SCS sources
+PASS 1.launches launches included: ['bl_mitt', 'bl_mitt_x', 'bl_lp', 'bl_sdp', 'bl_qp', 'bl_infeas', 'bl_dflt_highs', 'bl_cuopt'] + bl_cert + bl_dflt_cvxopt + bl_qplib_offdiag (D60) + bl_cuopt_fr + bl_qplib_offdiag_cuopt (D60); INCLUDE_CUOPT {'mode': 'yes', 'checked_file_exists': True, 'included': True}
+PASS 1.d60 assembly.json D60 records (baseline CPU rows, cuOpt rows, superseded shards, overridden keys; SCS rows, SCS shards): (104, 24, 19, 6, 96, 16) (expected (104, 24, 19, 6, 96, 16))
+PASS 1.d60 merged/qp: every row on the 8 D60 QPLIB instances is a D60 row: 224 D60 rows by campaign {'scs340f_bl': 128, 'scs340f_v332': 48, 'scs340g_afb60b25_v333': 48} (expected {'scs340f_bl': 128, 'scs340f_v332': 48, 'scs340g_afb60b25_v333': 48})
+PASS 1.340g SCS sources by arm, campaign and family group (box | sdp): shards, rows; each under its campaign's merged root: {('332', 'scs340f_v332', 'box'): (119, 3388), ('332', 'scs340f_v332', 'sdp'): (42, 384), ('333', 'scs340f_v333', 'sdp'): (42, 384), ('333', 'scs340g_afb60b25_v333', 'box'): (119, 3388)} (expected {('332', 'scs340f_v332', 'box'): (119, 3388), ('332', 'scs340f_v332', 'sdp'): (42, 384), ('333', 'scs340f_v333', 'sdp'): (42, 384), ('333', 'scs340g_afb60b25_v333', 'box'): (119, 3388)})
+PASS 1.340g assembly.json D60 SCS rows by campaign (none of scs340f_v333): {'scs340f_v332': 48, 'scs340g_afb60b25_v333': 48}
+== 2. SCS against the D60 merged 340g root's paired.csv (all 354 LPs, late rule, verified statuses)
+PASS 2.totals SCS solves over every family and tag: CPU 3.3.2/3.4.0, GPU 3.3.2/3.4.0: CPU 1693/1743, GPU 1707/1753 (RESULTS_340F + D60 + 340g switch 1693/1743, 1707/1753)
+PASS 2.paired row by row equal to scs_merge/roots/340g/results_verified_d60/paired.csv (D60, 340g switch): 3772 pairs, 7544 rows compared, 0 differ
+PASS 2.lp349 LP after the 5-problem drop (of 349): CPU 1e-4: 331/336; CPU 1e-5: 323/333; CPU 1e-6: 314/327; GPU 1e-4: 333/339; GPU 1e-5: 327/337; GPU 1e-6: 320/329
+== 3. Baselines against the baseline reviews (B/results_verified, 10 x each run's tag)
+PASS 3.status every baseline row's verified status at its run tag equals results_verified: 9799 rows compared (12 series classified in memory at 10 x their tag), 0 differ
+PASS 3.ref Clarabel 1e-4 QP: 152 verified, 151 after the late rule: 152 / 151
+PASS 3.ref PDLP 1e-4 LP: 285 of 354, 282 of 349: 285 / 282
+PASS 3.ref PIQP 1e-6 Mittelmann at 10 x 1e-6: 8: 8
+== 4. Figures against the independent count (every geomean_summary.csv row, subsets all and largest)
+PASS 4.png fig/1e-4: 25 PNGs present
+PASS 4.plot fig/1e-4 qp 1e-4: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig/1e-4 lp 1e-4: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig/1e-4 lpbig 1e-4: 9 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig/1e-4 sdp 1e-4: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig/1e-5: 19 PNGs present
+PASS 4.plot fig/1e-5 qp 1e-5: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig/1e-5 lp 1e-5: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig/1e-5 lpbig 1e-5: 9 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig/1e-6: 18 PNGs present
+PASS 4.plot fig/1e-6 qp 1e-6: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig/1e-6 lp 1e-6: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig/1e-6 sdp 1e-6: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig/infeas_1e-4: 6 PNGs present
+PASS 4.plot fig/infeas_1e-4 infeas 1e-4: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig/infeas_1e-6: 6 PNGs present
+PASS 4.plot fig/infeas_1e-6 infeas 1e-6: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig/infeas_1e-8: 6 PNGs present
+PASS 4.plot fig/infeas_1e-8 infeas 1e-8: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig/infsdp_1e-4: 6 PNGs present
+PASS 4.plot fig/infsdp_1e-4 infsdp 1e-4: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_cpu/1e-4: 25 PNGs present
+PASS 4.plot fig_cpu/1e-4 qp 1e-4: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_cpu/1e-4 lp 1e-4: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_cpu/1e-4 lpbig 1e-4: 6 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_cpu/1e-4 sdp 1e-4: 5 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_cpu/1e-5: 19 PNGs present
+PASS 4.plot fig_cpu/1e-5 qp 1e-5: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_cpu/1e-5 lp 1e-5: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_cpu/1e-5 lpbig 1e-5: 6 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_cpu/1e-6: 18 PNGs present
+PASS 4.plot fig_cpu/1e-6 qp 1e-6: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_cpu/1e-6 lp 1e-6: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_cpu/1e-6 sdp 1e-6: 5 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_cpu/infeas_1e-4: 6 PNGs present
+PASS 4.plot fig_cpu/infeas_1e-4 infeas 1e-4: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_cpu/infeas_1e-6: 6 PNGs present
+PASS 4.plot fig_cpu/infeas_1e-6 infeas 1e-6: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_cpu/infeas_1e-8: 6 PNGs present
+PASS 4.plot fig_cpu/infeas_1e-8 infeas 1e-8: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_cpu/infsdp_1e-4: 6 PNGs present
+PASS 4.plot fig_cpu/infsdp_1e-4 infsdp 1e-4: 5 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_docs/1e-4: 25 PNGs present
+PASS 4.plot fig_docs/1e-4 qp 1e-4: 8 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_docs/1e-4 lp 1e-4: 8 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_docs/1e-4 lpbig 1e-4: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_docs/1e-4 sdp 1e-4: 5 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_docs/1e-5: 19 PNGs present
+PASS 4.plot fig_docs/1e-5 qp 1e-5: 8 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_docs/1e-5 lp 1e-5: 8 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_docs/1e-5 lpbig 1e-5: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_docs/1e-6: 18 PNGs present
+PASS 4.plot fig_docs/1e-6 qp 1e-6: 8 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_docs/1e-6 lp 1e-6: 8 series, counts, SGM (0.5%), runs, labels
+PASS 4.plot fig_docs/1e-6 sdp 1e-6: 5 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_docs/infeas_1e-4: 6 PNGs present
+PASS 4.plot fig_docs/infeas_1e-4 infeas 1e-4: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_docs/infeas_1e-6: 6 PNGs present
+PASS 4.plot fig_docs/infeas_1e-6 infeas 1e-6: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_docs/infeas_1e-8: 6 PNGs present
+PASS 4.plot fig_docs/infeas_1e-8 infeas 1e-8: 7 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_docs/infsdp_1e-4: 6 PNGs present
+PASS 4.plot fig_docs/infsdp_1e-4 infsdp 1e-4: 5 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_lp354/1e-4: 6 PNGs present
+PASS 4.plot fig_lp354/1e-4 lp 1e-4: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_lp354/1e-5: 6 PNGs present
+PASS 4.plot fig_lp354/1e-5 lp 1e-5: 10 series, counts, SGM (0.5%), runs, labels
+PASS 4.png fig_lp354/1e-6: 6 PNGs present
+PASS 4.plot fig_lp354/1e-6 lp 1e-6: 10 series, counts, SGM (0.5%), runs, labels
+== 4h. The figure tool: make_figures.py of harness d4d86f79 (#160), loaded by mkfig.py in every figure call
+PASS 4.harness harness_d4d86f79/make_figures.py has d4d86f79's sha256, mkfig.py pins it, every figure log names it: sha256 ef6ff8fa9e45c6c7, pinned in mkfig.py True, 24 figure logs (expected 24)
+== 4o. Bar order: the docs set by verified solves, then SGM (D28); the other sets by SGM alone (default)
+PASS 4.order fig: bars by SGM (default): 28 groups
+PASS 4.order fig_cpu: bars by SGM (default): 28 groups
+PASS 4.order fig_docs: bars by verified solves, then SGM (D28): 28 groups
+PASS 4.order fig_lp354: bars by SGM (default): 6 groups
+== 4b. Regression reference (PLAN.md section 4, fig/, all problems)
+PASS 4.ref qp 1e-4: scs333_cpu 152, scs332_cpu 149, scs333_cudss 152, scs332_cudss 150, osqp 140, proxqp 113, clarabel 152, piqp 153, highs 105
+PASS 4.ref qp 1e-5: scs333_cpu 151, scs332_cpu 145, scs333_cudss 151, scs332_cudss 146, osqp 137, proxqp 118, clarabel 152, piqp 153, highs 96
+PASS 4.ref qp 1e-6: scs333_cpu 148, scs332_cpu 142, scs333_cudss 148, scs332_cudss 145, osqp 126, proxqp 113, clarabel 149, piqp 153, highs 87
+PASS 4.ref lp 1e-4: scs333_cpu 336, scs332_cpu 331, scs333_cudss 339, scs332_cudss 333, osqp 260, pdlp 301, clarabel 329, piqp 313, highs 337
+     reference double-rounded in PLAN.md: osqp SGM 41.748 printed as 41.8 (rounded via 41.75)
+PASS 4.ref lp 1e-5: scs333_cpu 333, scs332_cpu 323, scs333_cudss 337, scs332_cudss 327, osqp 219, pdlp 288, clarabel 321, piqp 306, highs 337
+PASS 4.ref lp 1e-6: scs333_cpu 327, scs332_cpu 314, scs333_cudss 329, scs332_cudss 320, osqp 175, pdlp 263, clarabel 315, piqp 289, highs 337
+     reference double-rounded in PLAN.md: scs332_cpu SGM 12.847 printed as 12.9 (rounded via 12.85)
+PASS 4.ref lpbig 1e-4: scs333_cpu 27, scs332_cpu 27, scs333_cudss 27, scs332_cudss 30, pdlp 21, clarabel 21, piqp 11, highs 15
+PASS 4.ref lpbig 1e-5: scs333_cpu 25, scs332_cpu 24, scs333_cudss 25, scs332_cudss 26, pdlp 14, clarabel 21, piqp 10, highs 15
+PASS 4.ref sdp 1e-4: scs333_cpu 87, scs332_cpu 83, scs333_cudss 83, scs332_cudss 81, clarabel 71, sdpa 75, cvxopt 66
+PASS 4.ref sdp 1e-6: scs333_cpu 62, scs332_cpu 60, scs333_cudss 65, scs332_cudss 54, clarabel 69, sdpa 68, cvxopt 66
+PASS 4.ref Netlib infeasible 1e-4, certificates of 29: scs333_cpu 26, scs333_cudss 27, scs332_cpu 25, scs332_cudss 25, clarabel 27, highs 25, piqp 24, osqp 16, pdlp 24
+PASS 4.ref Netlib infeasible 1e-6, certificates of 29: scs333_cpu 26, scs333_cudss 26, scs332_cpu 26, scs332_cudss 26, clarabel 27, highs 25, piqp 23, osqp 17, pdlp 24
+PASS 4.ref Netlib infeasible 1e-8, certificates of 29: scs333_cpu 26, scs333_cudss 27, scs332_cpu 26, scs332_cudss 26, clarabel 23, highs 24, piqp 21, osqp 15, pdlp 24
+PASS 4.ref SDPLIB infeasible 1e-4, of 4: scs333_cpu 4, scs333_cudss 4, scs332_cpu 4, scs332_cudss 4, clarabel 4, sdpa 4, cvxopt 4
+PASS 4.ref qp 1e-4 cuOpt (D36b + D60 pin): cuopt 154 vs 154
+PASS 4.ref qp 1e-5 cuOpt (D36b + D60 pin): cuopt 154 vs 154
+PASS 4.ref qp 1e-6 cuOpt (D36b + D60 pin): cuopt 152 vs 152
+== 4c. The CPU and docs sets agree with fig/ on every series they share (counts and SGMs do not depend on the solver set)
+PASS 4.sets fig_cpu rows equal fig/ rows: 180 rows
+PASS 4.sets fig_docs rows equal fig/ rows (LP: fig_lp354/'s, D30); labels are theirs without the run tag (D31); D55's SDPLIB-infeasible series (RUNS_SET, not fig/'s runs) are left to 4.plot: 190 rows, 6 rows from RUNS_SET's runs (expected 6)
+== 5. Spot checks
+PASS 5.late 3.3.2 late row fhnw-binschedule1 scs332_cpu_1e-5 is a failure: mittelmann0/fhnw-binschedule1 scs332_cpu_1e-5: reported time_limit, verified optimal, t 1820.5 s, late True, success False
+PASS 5.late 3.3.2 late row L1_sixm250obs scs332_cudss_1e-4 is a failure: mittelmann2/L1_sixm250obs scs332_cudss_1e-4: reported time_limit, verified optimal, t 1819.9 s, late True, success False
+PASS 5.late 3.3.2 late row G40mc scs332_cudss_1e-4 is a failure: mittelmann_sdp/G40mc scs332_cudss_1e-4: reported time_limit, verified optimal, t 917.5 s, late True, success False
+PASS 5.dual2 Dual2_5000 fails for scs333_cpu_1e-4: mittelmann0/Dual2_5000 scs333_cpu_1e-4: reported time_limit, verified time_limit, t 1860.0 s, late True, success False
+PASS 5.dual2 Dual2_5000 fails for scs333_cudss_1e-4: mittelmann0/Dual2_5000 scs333_cudss_1e-4: reported time_limit, verified time_limit, t 1860.0 s, late True, success False
+PASS 5.dual2 Dual2_5000 fails for scs333_cpu_1e-5: mittelmann0/Dual2_5000 scs333_cpu_1e-5: reported time_limit, verified time_limit, t 1860.0 s, late True, success False
+PASS 5.dual2 Dual2_5000 fails for scs333_cudss_1e-5: mittelmann0/Dual2_5000 scs333_cudss_1e-5: reported time_limit, verified time_limit, t 1860.0 s, late True, success False
+PASS 5.solver_error lpbig_1e-4 copy: the 8 cuDSS solver_error rows stay solver_error: 8 rows: ['solver_error']
+PASS 5.solver_error lpbig_1e-5 copy: the 8 cuDSS solver_error rows stay solver_error: 8 rows: ['solver_error']
+PASS 5.8547 (qplib, 8547, clarabel_1e-4) is late: qplib/8547 clarabel_1e-4: reported time_limit, verified optimal, t 325.5 s, late True, success False
+PASS 5.cert ken-18 clarabel_1e-6 is the bl_cert row: kennington/ken-18: staged line sha 56bf20880e78 = lp_kennington_clarabel_1e-6_cert line sha 56bf20880e78; merged row equal: True; status dual_infeasible -> dual_infeasible
+PASS 5.cert dfl001 clarabel_1e-6 is the bl_cert row: netlib/dfl001: staged line sha de2f88b3d607 = lp_netlib_clarabel_1e-6_cert line sha de2f88b3d607; merged row equal: True; status dual_infeasible -> dual_infeasible
+     netlib_infeasible/qual osqp_1e-4: reported optimal, verified optimal, t 5.7 s, late False, success False
+     netlib_infeasible/vol1 osqp_1e-4: reported optimal, verified optimal, t 6.4 s, late False, success False
+     netlib_infeasible/qual scs332_cudss_1e-4: reported optimal, verified optimal, t 0.9 s, late False, success False
+     netlib_infeasible/vol1 scs332_cudss_1e-4: reported optimal, verified optimal, t 2.5 s, late False, success False
+     netlib_infeasible/qual scs332_cpu_1e-4: reported optimal, verified optimal_inaccurate, t 0.3 s, late False, success False
+     netlib_infeasible/vol1 scs332_cpu_1e-4: reported optimal, verified optimal, t 9.9 s, late False, success False
+     netlib_infeasible/qual scs333_cudss_1e-4: reported optimal, verified optimal, t 0.6 s, late False, success False
+     netlib_infeasible/qual scs333_cpu_1e-4: reported optimal, verified optimal, t 0.3 s, late False, success False
+     netlib_infeasible/vol1 scs333_cpu_1e-4: reported optimal, verified optimal, t 0.2 s, late False, success False
+PASS 5.optimal an "optimal" on qual or vol1 is never a success: 9 such rows, 0 successes
+     netlib_infeasible/cplex2 highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/gran highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/klein1 highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/qual highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+PASS 5.highs HiGHS 1e-4 (highs_1e-7) claims without a ray are demoted (cplex2, gran, klein1, qual)
+     netlib_infeasible/cplex2 highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/gran highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/klein1 highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/qual highs_1e-7: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+PASS 5.highs HiGHS 1e-6 (highs_1e-7) claims without a ray are demoted (cplex2, gran, klein1, qual)
+     netlib_infeasible/cplex2 highs_1e-8: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/qual highs_1e-8: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+     netlib_infeasible/vol1 highs_1e-8: reported primal_infeasible, verified primal_infeasible_inaccurate, t 0.0 s, late False, success False (missing_residuals: no certificate recorded)
+PASS 5.highs HiGHS 1e-8 (highs_1e-8) claims without a ray are demoted (cplex2, qual, vol1)
+== 6. verification_summary.csv late counts
+PASS 6.late fig: every family row's late count recomputed (and SCS's equal its solves lost): 342 rows
+PASS 6.late fig_cpu: every family row's late count recomputed (and SCS's equal its solves lost): 239 rows
+PASS 6.late fig_docs: every family row's late count recomputed (and SCS's equal its solves lost): 261 rows
+PASS 6.late fig_lp354: every family row's late count recomputed (and SCS's equal its solves lost): 84 rows
+     late at lp 1e-4: scs333_cpu_1e-4 (from scs333_cpu_1e-4): miplib_relax/square47 307.4 s
+     late at lp 1e-5: osqp_1e-5 (from osqp_1e-5): miplib_relax/neos-5049753-cuanza 324.3 s
+     late at lpbig 1e-4: scs332_cudss_1e-4 (from scs332_cudss_1e-4): mittelmann2/L1_sixm250obs 1819.9 s
+     late at lpbig 1e-5: scs332_cpu_1e-5 (from scs332_cpu_1e-5): mittelmann0/fhnw-binschedule1 1820.5 s
+     late at qp 1e-4: clarabel_1e-4 (from clarabel_1e-6): qplib/8547 318.8 s
+     late at qp 1e-4: highs_1e-4 (from highs_1e-7): maros_meszaros/CONT-200 318.7 s
+     late at qp 1e-5: highs_1e-5 (from highs_1e-7): maros_meszaros/CONT-200 318.7 s
+     late at sdp 1e-4: cvxopt_1e-4 (from cvxopt_1e-6): sdplib/theta6 918.6 s
+     late at sdp 1e-4: scs332_cudss_1e-4 (from scs332_cudss_1e-4): mittelmann_sdp/G40mc 917.5 s
+     late at sdp 1e-6: cvxopt_1e-6 (from cvxopt_1e-6): sdplib/theta6 918.6 s
+PASS 6.docs late verified rows among the non-cuOpt series shown in the 10 optimality plots (dry run's list): 10 series
+
+RESULT: 159 passed, 0 failed

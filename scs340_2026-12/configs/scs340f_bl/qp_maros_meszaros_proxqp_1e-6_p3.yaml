@@ -1,0 +1,64 @@
+run:
+  name: qp_maros_meszaros_proxqp_1e-6_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: maros_meszaros
+    id: maros_meszaros
+    include:
+    - AUG2D
+    - AUG2DCQP
+    - CONT-050
+    - CONT-101
+    - CVXQP1_L
+    - CVXQP2_S
+    - CVXQP3_M
+    - DUALC1
+    - DUALC2
+    - DUALC5
+    - HS268
+    - HS76
+    - HUES-MOD
+    - HUESTIS
+    - KSIP
+    - LASER
+    - LISWET1
+    - LISWET2
+    - LISWET6
+    - LOTSCHD
+    - POWELL20
+    - PRIMAL4
+    - PRIMALC2
+    - QADLITTL
+    - QBORE3D
+    - QE226
+    - QFORPLAN
+    - QPCBLEND
+    - QPILOTNO
+    - QPTEST
+    - QSC205
+    - QSCAGR25
+    - QSCAGR7
+    - QSCRS8
+    - QSCSD1
+    - QSCSD6
+    - QSCSD8
+    - QSCTAP2
+    - QSHARE1B
+    - QSHIP12S
+    - QSTANDAT
+    - S268
+    - STADAT3
+    - VALUES
+solvers:
+- id: proxqp_1e-6
+  solver: proxqp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_primal_inf: 1.0e-06
+    eps_dual_inf: 1.0e-06

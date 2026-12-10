@@ -1,0 +1,49 @@
+run:
+  name: lp_miplib_relax_osqp_1e-5_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - bnatt500
+    - brazil3
+    - decomp2
+    - drayage-100-23
+    - exp-1-500-5-5
+    - germanrr
+    - graph20-20-1rand
+    - hypothyroid-k1
+    - ic97_potential
+    - lectsched-5-obj
+    - mzzv11
+    - n9-3
+    - neos-1456979
+    - neos-3555904-turama
+    - neos-4722843-widden
+    - neos-631710
+    - neos-873061
+    - netdiversion
+    - nexp-150-20-8-5
+    - physiciansched3-3
+    - radiationm40-10-02
+    - rmatr100-p10
+    - rmatr200-p5
+    - satellites2-40
+    - seymour1
+    - sp97ar
+    - supportcase26
+    - supportcase6
+    - var-smallemery-m6j6
+solvers:
+- id: osqp_1e-5
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

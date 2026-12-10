@@ -1,0 +1,26 @@
+run:
+  name: qp_qplib_cuopt_1e-6_fr
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: qplib
+    id: qplib
+    dataset_options:
+      subset: all
+    include:
+    - '8515'
+    - '8616'
+    - '8790'
+    - '8938'
+solvers:
+- id: cuopt_1e-6
+  solver: cuopt
+  settings:
+    eps: 1.0e-06
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

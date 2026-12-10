@@ -1,0 +1,49 @@
+run:
+  name: infeas_netlib_infeasible_highs_1e-8
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: netlib
+    id: netlib_infeasible
+    dataset_options:
+      subset: infeasible
+    include:
+    - bgdbg1
+    - bgetam
+    - bgindy
+    - bgprtr
+    - box1
+    - ceria3d
+    - chemcom
+    - cplex1
+    - cplex2
+    - ex72a
+    - ex73a
+    - forest6
+    - galenet
+    - gosh
+    - gran
+    - greenbea
+    - itest2
+    - itest6
+    - klein1
+    - klein2
+    - klein3
+    - mondou2
+    - pang
+    - pilot4i
+    - qual
+    - reactor
+    - refinery
+    - vol1
+    - woodinfe
+solvers:
+- id: highs_1e-8
+  solver: highs
+  settings:
+    primal_feasibility_tolerance: 1.0e-08
+    dual_feasibility_tolerance: 1.0e-08
+    time_limit: 300.0
+    threads: 4

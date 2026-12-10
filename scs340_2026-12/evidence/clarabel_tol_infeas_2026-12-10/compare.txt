@@ -1,0 +1,41 @@
+A. Local (Mac, clarabel 0.11.1, harness adapter from sb-baseline-d60 2813b20b): old tol_infeas_rel = tag vs new 1e-8
+  8515 0.0001: old optimal 3 319.99998870781707 | new optimal 3 319.99998870781707 | bit-identical
+  8559 0.0001: old optimal 9 74223372.88547845 | new optimal 9 74223372.88547845 | bit-identical
+  8567 0.0001: old optimal 9 78966179.49398203 | new optimal 9 78966179.49398203 | bit-identical
+  8790 0.0001: old optimal 6 -0.0001562421090180835 | new optimal 6 -0.0001562421090180835 | bit-identical
+  8792 0.0001: old optimal 15 3593.6825503073583 | new optimal 15 3593.6825503073583 | bit-identical
+  8845 0.0001: old optimal 17 10908969.104725858 | new optimal 17 10908969.104725858 | bit-identical
+  8906 0.0001: old optimal 12 2699504.9790014843 | new optimal 12 2699504.9790014843 | bit-identical
+  8991 0.0001: old optimal 6 -0.0016678673776154894 | new optimal 6 -0.0016678673776154894 | bit-identical
+  8515 1e-06: old optimal 4 319.99998870784634 | new optimal 4 319.99998870784634 | bit-identical
+  8559 1e-06: old optimal 10 74223242.85996352 | new optimal 10 74223242.85996352 | bit-identical
+  8567 1e-06: old optimal 10 78965996.63445452 | new optimal 10 78965996.63445452 | bit-identical
+  8790 1e-06: old optimal 7 -0.0001562421091496663 | new optimal 7 -0.0001562421091496663 | bit-identical
+  8792 1e-06: old optimal 17 3593.5170869882327 | new optimal 17 3593.5170869882327 | bit-identical
+  8845 1e-06: old optimal 21 10907995.898845766 | new optimal 21 10907995.898845766 | bit-identical
+  8906 1e-06: old optimal 14 2699120.082532515 | new optimal 14 2699120.082532515 | bit-identical
+  8991 1e-06: old optimal 7 -0.0016678673779135054 | new optimal 7 -0.0016678673779135054 | bit-identical
+  all 16 bit-identical: True
+B. Modal D60 rows (tol_infeas_rel 1e-8) vs the local runs: status and iteration count
+  8515 1e-4: modal optimal 3 | local optimal 3 | objective rel diff 0.0e+00 | same path
+  8559 1e-4: modal optimal 9 | local optimal 9 | objective rel diff 4.2e-15 | same path
+  8567 1e-4: modal optimal 9 | local optimal 9 | objective rel diff 2.6e-14 | same path
+  8790 1e-4: modal optimal 6 | local optimal 6 | objective rel diff 0.0e+00 | same path
+  8792 1e-4: modal optimal 15 | local optimal 15 | objective rel diff 0.0e+00 | same path
+  8845 1e-4: modal optimal 17 | local optimal 17 | objective rel diff 2.3e-14 | same path
+  8906 1e-4: modal optimal 12 | local optimal 12 | objective rel diff 6.9e-16 | same path
+  8991 1e-4: modal optimal 6 | local optimal 6 | objective rel diff 0.0e+00 | same path
+  8515 1e-6: modal optimal 4 | local optimal 4 | objective rel diff 0.0e+00 | same path
+  8559 1e-6: modal optimal 10 | local optimal 10 | objective rel diff 6.0e-15 | same path
+  8567 1e-6: modal optimal 10 | local optimal 10 | objective rel diff 1.3e-13 | same path
+  8790 1e-6: modal optimal 7 | local optimal 7 | objective rel diff 1.6e-19 | same path
+  8792 1e-6: modal optimal 17 | local optimal 17 | objective rel diff 0.0e+00 | same path
+  8845 1e-6: modal optimal 21 | local optimal 21 | objective rel diff 5.1e-16 | same path
+  8906 1e-6: modal optimal 14 | local optimal 14 | objective rel diff 0.0e+00 | same path
+  8991 1e-6: modal optimal 7 | local optimal 7 | objective rel diff 0.0e+00 | same path
+  all 16 same status and iterations: True
+C. Settings recorded in the shard manifests
+  1e-4: superseded (2026-12-04T09:00:08Z) {'threads': 4, 'time_limit': 300.0, 'tol_feas': 0.0001, 'tol_gap_abs': 0.0001, 'tol_gap_rel': 0.0001, 'tol_infeas_abs': 0.0001, 'tol_infeas_rel': 0.0001}
+  1e-4: D60        (2026-12-10T10:04:14Z) {'threads': 4, 'time_limit': 300.0, 'tol_feas': 0.0001, 'tol_gap_abs': 0.0001, 'tol_gap_rel': 0.0001, 'tol_infeas_abs': 0.0001, 'tol_infeas_rel': 1e-08}
+  1e-6: superseded (2026-12-04T09:19:22Z) {'threads': 4, 'time_limit': 300.0, 'tol_feas': 1e-06, 'tol_gap_abs': 1e-06, 'tol_gap_rel': 1e-06, 'tol_infeas_abs': 1e-06, 'tol_infeas_rel': 1e-06}
+  1e-6: D60        (2026-12-10T10:06:16Z) {'threads': 4, 'time_limit': 300.0, 'tol_feas': 1e-06, 'tol_gap_abs': 1e-06, 'tol_gap_rel': 1e-06, 'tol_infeas_abs': 1e-06, 'tol_infeas_rel': 1e-08}

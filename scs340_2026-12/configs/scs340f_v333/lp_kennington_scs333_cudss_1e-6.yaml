@@ -1,0 +1,32 @@
+run:
+  name: lp_kennington_scs333_cudss_1e-6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: kennington
+    id: kennington
+    include:
+    - cre-a
+    - cre-b
+    - cre-c
+    - cre-d
+    - ken-07
+    - ken-13
+    - osa-07
+    - osa-14
+    - osa-30
+    - osa-60
+    - pds-02
+    - pds-06
+solvers:
+- id: scs333_cudss_1e-6
+  solver: scs
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iters: 1000000
+    time_limit_secs: 300.0
+    linear_solver: cudss
+    eps_infeas: 1.0e-07

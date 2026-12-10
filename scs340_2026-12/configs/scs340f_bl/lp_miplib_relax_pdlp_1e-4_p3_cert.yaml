@@ -1,0 +1,34 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-4_p3_cert
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - drayage-25-23
+    - eil33-2
+    - germanrr
+    - gmu-35-40
+    - leo1
+    - mas74
+    - neos-1122047
+    - neos-662469
+    - neos-848589
+    - netdiversion
+    - piperout-08
+    - radiationm18-12-05
+    - satellites2-40
+    - supportcase6
+    - trento1
+solvers:
+- id: pdlp_1e-4
+  solver: pdlp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

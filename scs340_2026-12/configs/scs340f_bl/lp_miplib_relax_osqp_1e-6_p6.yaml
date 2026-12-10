@@ -1,0 +1,43 @@
+run:
+  name: lp_miplib_relax_osqp_1e-6_p6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - bnatt500
+    - buildingenergy
+    - cbs-cta
+    - dws008-01
+    - fhnw-binpack4-4
+    - fiball
+    - hypothyroid-k1
+    - mushroom-best
+    - mzzv11
+    - neos-3754480-nidda
+    - neos-4722843-widden
+    - neos17
+    - netdiversion
+    - pg5_34
+    - proteindesign122trx11p8
+    - radiationm40-10-02
+    - rail507
+    - satellites2-40
+    - savsched1
+    - supportcase42
+    - swath1
+    - toll-like
+    - unitcal_7
+solvers:
+- id: osqp_1e-6
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-06
+    eps_dual_inf: 1.0e-06

@@ -1,0 +1,120 @@
+[
+ {
+  "name": "qp_qplib_scs332_cudss_1e-4_d60",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "scs332_cudss_1e-4",
+  "tol": 0.0001,
+  "gpu": true,
+  "runner": "gpu",
+  "config": "<home>/scs33_tools/rerun_d60/kit_scs/stage/suite/configs/scs340f_v332/qp_qplib_scs332_cudss_1e-4_d60.yaml",
+  "problems": 9,
+  "est_hours": 0.2,
+  "campaign": "scs340f_v332",
+  "scs_build_threads": "1",
+  "scs_python_ref": "2b339815dca31757597d68cb8a346ea8c75e80ee",
+  "version": "332",
+  "wave": "w1",
+  "group": "qp_qplib_scs_cudss_1e-4",
+  "subset": "d60",
+  "part": null,
+  "time_limit_secs": 300.0,
+  "supersedes": [
+   "qp_qplib_scs332_cudss_1e-4"
+  ],
+  "d60": {
+   "part": "G2",
+   "main_spec": "spec_w1_332.json",
+   "held_by": {
+    "8515": "qp_qplib_scs332_cudss_1e-4",
+    "8559": "qp_qplib_scs332_cudss_1e-4",
+    "8567": "qp_qplib_scs332_cudss_1e-4",
+    "8790": "qp_qplib_scs332_cudss_1e-4",
+    "8792": "qp_qplib_scs332_cudss_1e-4",
+    "8845": "qp_qplib_scs332_cudss_1e-4",
+    "8906": "qp_qplib_scs332_cudss_1e-4",
+    "8991": "qp_qplib_scs332_cudss_1e-4"
+   },
+   "control": "8616"
+  }
+ },
+ {
+  "name": "qp_qplib_scs332_cudss_1e-5_d60",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "scs332_cudss_1e-5",
+  "tol": 1e-05,
+  "gpu": true,
+  "runner": "gpu",
+  "config": "<home>/scs33_tools/rerun_d60/kit_scs/stage/suite/configs/scs340f_v332/qp_qplib_scs332_cudss_1e-5_d60.yaml",
+  "problems": 9,
+  "est_hours": 0.2,
+  "campaign": "scs340f_v332",
+  "scs_build_threads": "1",
+  "scs_python_ref": "2b339815dca31757597d68cb8a346ea8c75e80ee",
+  "version": "332",
+  "wave": "w3",
+  "group": "qp_qplib_scs_cudss_1e-5",
+  "subset": "d60",
+  "part": null,
+  "time_limit_secs": 300.0,
+  "supersedes": [
+   "qp_qplib_scs332_cudss_1e-5"
+  ],
+  "d60": {
+   "part": "G2",
+   "main_spec": "spec_w3_332.json",
+   "held_by": {
+    "8515": "qp_qplib_scs332_cudss_1e-5",
+    "8559": "qp_qplib_scs332_cudss_1e-5",
+    "8567": "qp_qplib_scs332_cudss_1e-5",
+    "8790": "qp_qplib_scs332_cudss_1e-5",
+    "8792": "qp_qplib_scs332_cudss_1e-5",
+    "8845": "qp_qplib_scs332_cudss_1e-5",
+    "8906": "qp_qplib_scs332_cudss_1e-5",
+    "8991": "qp_qplib_scs332_cudss_1e-5"
+   },
+   "control": "8616"
+  }
+ },
+ {
+  "name": "qp_qplib_scs332_cudss_1e-6_d60",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "scs332_cudss_1e-6",
+  "tol": 1e-06,
+  "gpu": true,
+  "runner": "gpu",
+  "config": "<home>/scs33_tools/rerun_d60/kit_scs/stage/suite/configs/scs340f_v332/qp_qplib_scs332_cudss_1e-6_d60.yaml",
+  "problems": 9,
+  "est_hours": 0.2,
+  "campaign": "scs340f_v332",
+  "scs_build_threads": "1",
+  "scs_python_ref": "2b339815dca31757597d68cb8a346ea8c75e80ee",
+  "version": "332",
+  "wave": "w2",
+  "group": "qp_qplib_scs_cudss_1e-6",
+  "subset": "d60",
+  "part": null,
+  "time_limit_secs": 300.0,
+  "supersedes": [
+   "qp_qplib_scs332_cudss_1e-6",
+   "qp_qplib_scs332_cudss_1e-6_rem"
+  ],
+  "d60": {
+   "part": "G2",
+   "main_spec": "spec_w2_332.json",
+   "held_by": {
+    "8559": "qp_qplib_scs332_cudss_1e-6",
+    "8567": "qp_qplib_scs332_cudss_1e-6",
+    "8790": "qp_qplib_scs332_cudss_1e-6",
+    "8792": "qp_qplib_scs332_cudss_1e-6",
+    "8845": "qp_qplib_scs332_cudss_1e-6",
+    "8906": "qp_qplib_scs332_cudss_1e-6",
+    "8991": "qp_qplib_scs332_cudss_1e-6",
+    "8515": "qp_qplib_scs332_cudss_1e-6_rem"
+   },
+   "control": "8616"
+  }
+ }
+]

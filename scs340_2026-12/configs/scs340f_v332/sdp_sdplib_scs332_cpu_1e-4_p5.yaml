@@ -1,0 +1,33 @@
+run:
+  name: sdp_sdplib_scs332_cpu_1e-4_p5
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - id: sdplib
+    name: sdplib
+    include:
+    - control4
+    - control8
+    - equalG11
+    - gpp124-4
+    - hinf11
+    - hinf4
+    - hinf9
+    - maxG32
+    - maxG51
+    - maxG60
+    - mcp124-1
+    - mcp250-3
+    - qap7
+    - truss7
+solvers:
+- id: scs332_cpu_1e-4
+  solver: scs
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    max_iters: 1000000
+    time_limit_secs: 900.0
+    eps_infeas: 1.0e-07

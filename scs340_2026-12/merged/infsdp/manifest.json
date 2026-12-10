@@ -1,0 +1,950 @@
+{
+  "run_id": "infeas_sdplib_infeasible_clarabel_1e-4",
+  "created_at_utc": "2026-12-04T10:34:42.395544+00:00",
+  "config": {
+    "name": "infeas_sdplib_infeasible_clarabel_1e-4",
+    "datasets": [
+      {
+        "id": "sdplib_infeasible",
+        "name": "sdplib",
+        "dataset_options": {
+          "subset": "infeasible",
+          "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+        },
+        "include": [
+          "infd1",
+          "infd2",
+          "infp1",
+          "infp2"
+        ],
+        "exclude": []
+      }
+    ],
+    "output_dir": "/root/repo/results",
+    "parallelism": 1,
+    "resume": true,
+    "max_worker_error_retries": 2,
+    "worker_memory_limit_mb": null,
+    "timeout_seconds": 960.0,
+    "fail_on_unsupported": false,
+    "auto_prepare_data": false,
+    "warmup": true,
+    "config_hash": "f87369abeacd",
+    "solvers": [
+      {
+        "id": "clarabel_1e-4",
+        "solver": "clarabel",
+        "settings": {
+          "threads": 4,
+          "time_limit": 900.0,
+          "tol_feas": 0.0001,
+          "tol_gap_abs": 0.0001,
+          "tol_gap_rel": 0.0001,
+          "tol_infeas_abs": 0.0001,
+          "tol_infeas_rel": 1e-08
+        },
+        "timeout_seconds": null
+      },
+      {
+        "id": "clarabel_1e-8",
+        "solver": "clarabel",
+        "settings": {
+          "threads": 4,
+          "time_limit": 900.0,
+          "tol_feas": 1e-08,
+          "tol_gap_abs": 1e-08,
+          "tol_gap_rel": 1e-08,
+          "tol_infeas_abs": 1e-08,
+          "tol_infeas_rel": 1e-08
+        },
+        "timeout_seconds": null
+      },
+      {
+        "id": "cvxopt_1e-4",
+        "solver": "cvxopt",
+        "settings": {
+          "abstol": 0.0001,
+          "feastol": 0.0001,
+          "reltol": 0.0001
+        },
+        "timeout_seconds": null
+      },
+      {
+        "id": "cvxopt_1e-6",
+        "solver": "cvxopt",
+        "settings": {
+          "abstol": 1e-06,
+          "feastol": 1e-06,
+          "reltol": 1e-06
+        },
+        "timeout_seconds": null
+      },
+      {
+        "id": "sdpa_1e-4",
+        "solver": "sdpa",
+        "settings": {
+          "eps_abs": 0.0001,
+          "eps_rel": 0.0001,
+          "threads": 4,
+          "time_limit": 900.0
+        },
+        "timeout_seconds": null
+      },
+      {
+        "id": "sdpa_1e-6",
+        "solver": "sdpa",
+        "settings": {
+          "eps_abs": 1e-06,
+          "eps_rel": 1e-06,
+          "threads": 4,
+          "time_limit": 900.0
+        },
+        "timeout_seconds": null
+      }
+    ]
+  },
+  "system": {
+    "python_executable": "python",
+    "python_version": "3.12.10",
+    "python_implementation": "CPython",
+    "python_compiler": "GCC 12.2.0",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu": {
+      "logical_count": 20,
+      "usable_count": 20,
+      "physical_count": 20,
+      "max_frequency_mhz": null,
+      "current_frequency_mhz": 3107.582000000001,
+      "model": "unknown"
+    },
+    "memory": {
+      "total_bytes": 425706987520,
+      "available_bytes": 425426116608,
+      "swap_total_bytes": 0
+    },
+    "library_versions": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "pyarrow": "26.0.1",
+      "clarabel": "0.11.1",
+      "cplex": null,
+      "cpo3": null,
+      "cuopt": null,
+      "cuopt-cu12": null,
+      "cvxopt": "1.3.3",
+      "ecos": "2.0.14",
+      "gurobipy": null,
+      "highspy": "1.16.1",
+      "mosek": null,
+      "ortools": "9.15.6755",
+      "osqp": "1.1.3",
+      "piqp": "0.8.1",
+      "proxsuite": "0.8.4",
+      "qtqp": null,
+      "scs": "3.3.2",
+      "sdpa-python": "0.2.3"
+    }
+  },
+  "legacy_resume_signatures": {},
+  "derived": {
+    "kind": "merge",
+    "sources": [
+      {
+        "run_dir": "build/stage/infsdp/infeas_sdplib_infeasible_clarabel_1e-4",
+        "rows": 4
+      },
+      {
+        "run_dir": "build/stage/infsdp/infeas_sdplib_infeasible_clarabel_1e-8",
+        "rows": 4
+      },
+      {
+        "run_dir": "build/stage/infsdp/infeas_sdplib_infeasible_cvxopt_1e-4",
+        "rows": 4
+      },
+      {
+        "run_dir": "build/stage/infsdp/infeas_sdplib_infeasible_cvxopt_1e-6",
+        "rows": 4
+      },
+      {
+        "run_dir": "build/stage/infsdp/infeas_sdplib_infeasible_sdpa_1e-4",
+        "rows": 4
+      },
+      {
+        "run_dir": "build/stage/infsdp/infeas_sdplib_infeasible_sdpa_1e-6",
+        "rows": 4
+      },
+      {
+        "run_dir": "scs_roots/suite/results_d60/scs340f_v332/infeas_sdplib_infeasible_scs332_cudss_1e-4_inf",
+        "rows": 4
+      },
+      {
+        "run_dir": "scs_roots/suite/results_d60/scs340f_v332/infeas_sdplib_infeasible_scs332_cpu_1e-4_inf",
+        "rows": 4
+      },
+      {
+        "run_dir": "scs_roots/suite/results_d60/scs340f_v333/infeas_sdplib_infeasible_scs333_cudss_1e-4_inf",
+        "rows": 4
+      },
+      {
+        "run_dir": "scs_roots/suite/results_d60/scs340f_v333/infeas_sdplib_infeasible_scs333_cpu_1e-4_inf",
+        "rows": 4
+      }
+    ],
+    "source_manifests": [
+      {
+        "run_id": "infeas_sdplib_infeasible_clarabel_1e-4",
+        "created_at_utc": "2026-12-04T10:34:42.395544+00:00",
+        "config": {
+          "name": "infeas_sdplib_infeasible_clarabel_1e-4",
+          "datasets": [
+            {
+              "id": "sdplib_infeasible",
+              "name": "sdplib",
+              "dataset_options": {
+                "subset": "infeasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "infd1",
+                "infd2",
+                "infp1",
+                "infp2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 960.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "f87369abeacd",
+          "solvers": [
+            {
+              "id": "clarabel_1e-4",
+              "solver": "clarabel",
+              "settings": {
+                "threads": 4,
+                "time_limit": 900.0,
+                "tol_feas": 0.0001,
+                "tol_gap_abs": 0.0001,
+                "tol_gap_rel": 0.0001,
+                "tol_infeas_abs": 0.0001,
+                "tol_infeas_rel": 1e-08
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3107.582000000001,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706987520,
+            "available_bytes": 425426116608,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": null,
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "infeas_sdplib_infeasible_clarabel_1e-8",
+        "created_at_utc": "2026-12-04T10:34:43.766877+00:00",
+        "config": {
+          "name": "infeas_sdplib_infeasible_clarabel_1e-8",
+          "datasets": [
+            {
+              "id": "sdplib_infeasible",
+              "name": "sdplib",
+              "dataset_options": {
+                "subset": "infeasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "infd1",
+                "infd2",
+                "infp1",
+                "infp2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 960.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "4c568d3f69c8",
+          "solvers": [
+            {
+              "id": "clarabel_1e-8",
+              "solver": "clarabel",
+              "settings": {
+                "threads": 4,
+                "time_limit": 900.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2450.0,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 851628625920,
+            "available_bytes": 851347677184,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": null,
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "infeas_sdplib_infeasible_cvxopt_1e-4",
+        "created_at_utc": "2026-12-04T10:34:43.873149+00:00",
+        "config": {
+          "name": "infeas_sdplib_infeasible_cvxopt_1e-4",
+          "datasets": [
+            {
+              "id": "sdplib_infeasible",
+              "name": "sdplib",
+              "dataset_options": {
+                "subset": "infeasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "infd1",
+                "infd2",
+                "infp1",
+                "infp2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 960.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "0d5e9d291b18",
+          "solvers": [
+            {
+              "id": "cvxopt_1e-4",
+              "solver": "cvxopt",
+              "settings": {
+                "abstol": 0.0001,
+                "feastol": 0.0001,
+                "reltol": 0.0001
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3094.773999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707003904,
+            "available_bytes": 425387954176,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": null,
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "infeas_sdplib_infeasible_cvxopt_1e-6",
+        "created_at_utc": "2026-12-04T10:34:43.938979+00:00",
+        "config": {
+          "name": "infeas_sdplib_infeasible_cvxopt_1e-6",
+          "datasets": [
+            {
+              "id": "sdplib_infeasible",
+              "name": "sdplib",
+              "dataset_options": {
+                "subset": "infeasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "infd1",
+                "infd2",
+                "infp1",
+                "infp2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 960.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "9e8b51cc997d",
+          "solvers": [
+            {
+              "id": "cvxopt_1e-6",
+              "solver": "cvxopt",
+              "settings": {
+                "abstol": 1e-06,
+                "feastol": 1e-06,
+                "reltol": 1e-06
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.9959999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 353621704704,
+            "available_bytes": 353302695936,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": null,
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "infeas_sdplib_infeasible_sdpa_1e-4",
+        "created_at_utc": "2026-12-04T10:34:44.398706+00:00",
+        "config": {
+          "name": "infeas_sdplib_infeasible_sdpa_1e-4",
+          "datasets": [
+            {
+              "id": "sdplib_infeasible",
+              "name": "sdplib",
+              "dataset_options": {
+                "subset": "infeasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "infd1",
+                "infd2",
+                "infp1",
+                "infp2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 960.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "ac327a6bc563",
+          "solvers": [
+            {
+              "id": "sdpa_1e-4",
+              "solver": "sdpa",
+              "settings": {
+                "eps_abs": 0.0001,
+                "eps_rel": 0.0001,
+                "threads": 4,
+                "time_limit": 900.0
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3084.063999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706979328,
+            "available_bytes": 425347141632,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": null,
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "infeas_sdplib_infeasible_sdpa_1e-6",
+        "created_at_utc": "2026-12-04T10:34:45.394077+00:00",
+        "config": {
+          "name": "infeas_sdplib_infeasible_sdpa_1e-6",
+          "datasets": [
+            {
+              "id": "sdplib_infeasible",
+              "name": "sdplib",
+              "dataset_options": {
+                "subset": "infeasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "infd1",
+                "infd2",
+                "infp1",
+                "infp2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 960.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "79a543d3d2d4",
+          "solvers": [
+            {
+              "id": "sdpa_1e-6",
+              "solver": "sdpa",
+              "settings": {
+                "eps_abs": 1e-06,
+                "eps_rel": 1e-06,
+                "threads": 4,
+                "time_limit": 900.0
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3092.771,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707024384,
+            "available_bytes": 425347284992,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": null,
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {},
+      {},
+      {},
+      {}
+    ],
+    "selections": [
+      {
+        "datasets": [
+          {
+            "id": "sdplib_infeasible",
+            "name": "sdplib",
+            "dataset_options": {
+              "subset": "infeasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "infd1",
+              "infd2",
+              "infp1",
+              "infp2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "clarabel_1e-4"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "sdplib_infeasible",
+            "name": "sdplib",
+            "dataset_options": {
+              "subset": "infeasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "infd1",
+              "infd2",
+              "infp1",
+              "infp2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "clarabel_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "sdplib_infeasible",
+            "name": "sdplib",
+            "dataset_options": {
+              "subset": "infeasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "infd1",
+              "infd2",
+              "infp1",
+              "infp2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cvxopt_1e-4"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "sdplib_infeasible",
+            "name": "sdplib",
+            "dataset_options": {
+              "subset": "infeasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "infd1",
+              "infd2",
+              "infp1",
+              "infp2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cvxopt_1e-6"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "sdplib_infeasible",
+            "name": "sdplib",
+            "dataset_options": {
+              "subset": "infeasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "infd1",
+              "infd2",
+              "infp1",
+              "infp2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "sdpa_1e-4"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "sdplib_infeasible",
+            "name": "sdplib",
+            "dataset_options": {
+              "subset": "infeasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "infd1",
+              "infd2",
+              "infp1",
+              "infp2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "sdpa_1e-6"
+        ]
+      },
+      {
+        "datasets": [],
+        "solvers": []
+      },
+      {
+        "datasets": [],
+        "solvers": []
+      },
+      {
+        "datasets": [],
+        "solvers": []
+      },
+      {
+        "datasets": [],
+        "solvers": []
+      }
+    ],
+    "duplicate_keys": 0,
+    "mixed_forms": []
+  }
+}

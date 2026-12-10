@@ -1,0 +1,43 @@
+run:
+  name: lp_netlib_pdlp_1e-4_cert
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: netlib
+    id: netlib
+    dataset_options:
+      subset: feasible
+    include:
+    - agg
+    - agg3
+    - czprob
+    - d2q06c
+    - dfl001
+    - fffff800
+    - fit2d
+    - ganges
+    - greenbea
+    - maros-r7
+    - modszk1
+    - nesm
+    - perold
+    - scagr25
+    - scfxm2
+    - scfxm3
+    - shell
+    - ship04l
+    - ship04s
+    - ship08l
+    - sierra
+    - vtp.base
+solvers:
+- id: pdlp_1e-4
+  solver: pdlp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

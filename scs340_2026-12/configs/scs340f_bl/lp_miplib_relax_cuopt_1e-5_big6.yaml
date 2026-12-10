@@ -1,0 +1,26 @@
+run:
+  name: lp_miplib_relax_cuopt_1e-5_big6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - neos-2075418-temuka
+    - neos-3402454-bohle
+    - neos-5114902-kasavu
+    - square41
+    - square47
+    - supportcase19
+solvers:
+- id: cuopt_1e-5
+  solver: cuopt
+  settings:
+    eps: 1.0e-05
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

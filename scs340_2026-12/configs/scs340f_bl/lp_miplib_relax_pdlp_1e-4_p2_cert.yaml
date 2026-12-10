@@ -1,0 +1,28 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-4_p2_cert
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - co-100
+    - glass4
+    - gmu-35-50
+    - mcsched
+    - n2seq36q
+    - neos-3083819-nubu
+    - neos-933966
+    - roll3000
+    - var-smallemery-m6j6
+solvers:
+- id: pdlp_1e-4
+  solver: pdlp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

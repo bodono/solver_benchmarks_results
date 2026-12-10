@@ -1,0 +1,21 @@
+run:
+  name: lpbig_mittelmann2_highs_1e-7_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann2
+    include:
+    - rmine15
+    - s250r10
+    - savsched1
+solvers:
+- id: highs_1e-7
+  solver: highs
+  settings:
+    primal_feasibility_tolerance: 1.0e-07
+    dual_feasibility_tolerance: 1.0e-07
+    time_limit: 1800.0
+    threads: 4

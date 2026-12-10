@@ -1,0 +1,49 @@
+run:
+  name: lp_miplib_relax_osqp_1e-5_p7
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - 30n20b8
+    - 50v-10
+    - CMS750_4
+    - air05
+    - app1-1
+    - bab2
+    - co-100
+    - comp07-2idx
+    - dano3_3
+    - ex9
+    - irish-electricity
+    - mik-250-20-75-4
+    - neos-2746589-doon
+    - neos-3656078-kumeu
+    - neos-4338804-snowy
+    - neos-4532248-waihi
+    - neos-5104907-jarama
+    - neos-5107597-kakapo
+    - neos-950242
+    - neos859080
+    - ns1952667
+    - opm2-z10-s4
+    - pg5_34
+    - rocII-5-11
+    - seymour
+    - splice1k1
+    - tr12-30
+    - trento1
+    - wachplan
+solvers:
+- id: osqp_1e-5
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

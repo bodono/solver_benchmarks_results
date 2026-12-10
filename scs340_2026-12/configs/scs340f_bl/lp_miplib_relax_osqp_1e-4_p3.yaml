@@ -1,0 +1,53 @@
+run:
+  name: lp_miplib_relax_osqp_1e-4_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - 30n20b8
+    - CMS750_4
+    - blp-ic98
+    - bnatt400
+    - bnatt500
+    - cbs-cta
+    - ex9
+    - gfd-schedulen180f7d50m30k18
+    - gmu-35-40
+    - irish-electricity
+    - lectsched-5-obj
+    - mas74
+    - mas76
+    - mc11
+    - neos-1171448
+    - neos-1445765
+    - neos-3004026-krka
+    - neos-3024952-loue
+    - neos-3046615-murg
+    - neos-3381206-awhea
+    - neos-3754224-navua
+    - neos-3754480-nidda
+    - neos-4763324-toguru
+    - neos-848589
+    - ns1644855
+    - proteindesign121hz512p9
+    - s250r10
+    - seymour1
+    - sing326
+    - sorrell3
+    - supportcase22
+    - tr12-30
+    - unitcal_7
+solvers:
+- id: osqp_1e-4
+  solver: osqp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 0.0001
+    eps_dual_inf: 0.0001

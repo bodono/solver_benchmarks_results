@@ -1,0 +1,29 @@
+run:
+  name: lpbig_mittelmann2_piqp_1e-6_p2
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann2
+    include:
+    - L1_sixm1000obs
+    - L1_sixm250obs
+    - brazil3
+    - rmine15
+    - s250r10
+    - savsched1
+    - square41
+    - woodlands09
+solvers:
+- id: piqp_1e-6
+  solver: piqp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iter: 1000000
+    time_limit: 1800.0
+    threads: 4
+    eps_primal_inf: 1.0e-06
+    eps_dual_inf: 1.0e-06

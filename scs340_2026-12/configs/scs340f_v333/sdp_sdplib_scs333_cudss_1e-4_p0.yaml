@@ -1,0 +1,33 @@
+run:
+  name: sdp_sdplib_scs333_cudss_1e-4_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - id: sdplib
+    name: sdplib
+    include:
+    - arch2
+    - control7
+    - equalG11
+    - gpp124-2
+    - mcp124-1
+    - mcp250-1
+    - mcp250-2
+    - mcp500-1
+    - qap10
+    - qap5
+    - ss30
+    - theta3
+    - truss6
+solvers:
+- id: scs333_cudss_1e-4
+  solver: scs
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    linear_solver: cudss
+    max_iters: 1000000
+    time_limit_secs: 900.0
+    eps_infeas: 1.0e-07

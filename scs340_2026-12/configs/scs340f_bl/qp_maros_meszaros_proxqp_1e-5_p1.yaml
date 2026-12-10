@@ -1,0 +1,65 @@
+run:
+  name: qp_maros_meszaros_proxqp_1e-5_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: maros_meszaros
+    id: maros_meszaros
+    include:
+    - AUG2DCQP
+    - BOYD2
+    - CONT-050
+    - CONT-200
+    - CVXQP1_L
+    - CVXQP2_M
+    - DPKLO1
+    - DTOC3
+    - DUAL3
+    - DUALC2
+    - DUALC8
+    - HS118
+    - HS35MOD
+    - HS51
+    - HS52
+    - LISWET10
+    - LISWET12
+    - LISWET3
+    - LISWET4
+    - MOSARQP1
+    - POWELL20
+    - PRIMAL3
+    - PRIMALC5
+    - PRIMALC8
+    - Q25FV47
+    - QBEACONF
+    - QBRANDY
+    - QGROW22
+    - QPTEST
+    - QRECIPE
+    - QSC205
+    - QSCAGR7
+    - QSCFXM1
+    - QSCORPIO
+    - QSCTAP1
+    - QSCTAP3
+    - QSEBA
+    - QSHARE2B
+    - QSHIP04S
+    - QSHIP08S
+    - QSTANDAT
+    - STADAT2
+    - STCQP1
+    - STCQP2
+    - YAO
+solvers:
+- id: proxqp_1e-5
+  solver: proxqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_primal_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

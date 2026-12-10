@@ -1,0 +1,61 @@
+run:
+  name: sdp_sdplib_sdpa_1e-4_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - name: sdplib
+    id: sdplib
+    include:
+    - arch0
+    - arch8
+    - control1
+    - control2
+    - control3
+    - gpp124-1
+    - gpp124-2
+    - gpp124-4
+    - gpp250-1
+    - gpp250-2
+    - gpp250-4
+    - gpp500-1
+    - gpp500-2
+    - hinf1
+    - hinf11
+    - hinf12
+    - hinf13
+    - hinf14
+    - hinf3
+    - hinf5
+    - hinf9
+    - maxG32
+    - maxG51
+    - maxG55
+    - mcp124-1
+    - mcp250-2
+    - mcp250-3
+    - mcp500-3
+    - mcp500-4
+    - qap10
+    - qap5
+    - qpG51
+    - ss30
+    - theta1
+    - theta2
+    - theta4
+    - theta5
+    - theta6
+    - thetaG11
+    - truss2
+    - truss3
+    - truss5
+    - truss6
+solvers:
+- id: sdpa_1e-4
+  solver: sdpa
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    time_limit: 900.0
+    threads: 4

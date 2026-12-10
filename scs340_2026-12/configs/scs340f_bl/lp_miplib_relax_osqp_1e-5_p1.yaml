@@ -1,0 +1,49 @@
+run:
+  name: lp_miplib_relax_osqp_1e-5_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - assign1-5-8
+    - cmflsp50-24-8-8
+    - cost266-UUE
+    - dws008-01
+    - eilA101-2
+    - fast0507
+    - gen-ip054
+    - glass4
+    - gmu-35-40
+    - h80x6320d
+    - highschool1-aigio
+    - icir97_tension
+    - istanbul-no-cutoff
+    - leo1
+    - mas76
+    - momentum1
+    - neos-3402294-bobin
+    - neos-4387871-tavua
+    - neos-5052403-cygnet
+    - neos-5195221-niemur
+    - neos-957323
+    - nu25-pr12
+    - nursesched-sprint02
+    - rd-rplusc-21
+    - sing326
+    - snp-02-004-104
+    - sorrell3
+    - traininstance6
+    - uccase9
+solvers:
+- id: osqp_1e-5
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

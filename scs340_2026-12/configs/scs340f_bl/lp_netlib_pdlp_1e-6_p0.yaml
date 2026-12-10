@@ -1,0 +1,67 @@
+run:
+  name: lp_netlib_pdlp_1e-6_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: netlib
+    id: netlib
+    dataset_options:
+      subset: feasible
+    include:
+    - 25fv47
+    - 80bau3b
+    - adlittle
+    - agg
+    - beaconfd
+    - bnl1
+    - brandy
+    - cycle
+    - czprob
+    - d2q06c
+    - degen3
+    - dfl001
+    - fffff800
+    - finnis
+    - fit2p
+    - ganges
+    - greenbea
+    - grow15
+    - grow22
+    - kb2
+    - maros-r7
+    - modszk1
+    - pilot
+    - pilot.we
+    - pilot4
+    - recipe
+    - sc205
+    - sc50a
+    - scfxm3
+    - scorpion
+    - scrs8
+    - scsd1
+    - scsd6
+    - sctap1
+    - sctap3
+    - seba
+    - share1b
+    - ship04s
+    - ship08l
+    - ship12l
+    - ship12s
+    - sierra
+    - standata
+    - standmps
+    - stocfor1
+    - vtp.base
+solvers:
+- id: pdlp_1e-6
+  solver: pdlp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

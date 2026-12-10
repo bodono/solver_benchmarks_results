@@ -1,0 +1,19 @@
+SCS 3.3.2 (scs340f_v332): 169 host files; container blocks 181: GPU 83 (in 76 shard directories; 4 of them in D60 shards or D60 host copies), CPU 98
+  libcudss1-cuda-12: {'1.0.0.35-1': 83}
+  nvidia-cudss-cu12: {'0.7.1.6': 83}
+  gpu: {'NVIDIA A100-SXM4-80GB, 620.70.06, 81920 MiB': 83}
+  scs_source: {'4f97b32d': 83}
+  cpu_blocks_with_libcudss: {}
+SCS 9e403685 (scs340f_v333): 169 host files; container blocks 182: GPU 84 (in 76 shard directories; 4 of them in D60 shards or D60 host copies), CPU 98
+  libcudss1-cuda-12: {'1.0.0.35-1': 84}
+  nvidia-cudss-cu12: {'0.7.1.6': 84}
+  gpu: {'NVIDIA A100-SXM4-80GB, 620.70.06, 81920 MiB': 84}
+  scs_source: {'9e403685': 84}
+  cpu_blocks_with_libcudss: {}
+SCS afb60b25 (scs340g_afb60b25_v333): 127 host files; container blocks 133: GPU 58 (in 54 shard directories; 4 of them in D60 shards or D60 host copies), CPU 75
+  libcudss1-cuda-12: {'1.0.0.35-1': 58}
+  nvidia-cudss-cu12: {'0.7.1.6': 58}
+  gpu: {'NVIDIA A100-SXM4-80GB, 620.70.06, 81920 MiB': 58}
+  scs_source: {'afb60b25': 58}
+  cpu_blocks_with_libcudss: {}
+GPU blocks in all three: 225

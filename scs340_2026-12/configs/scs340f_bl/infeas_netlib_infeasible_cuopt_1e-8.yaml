@@ -1,0 +1,51 @@
+run:
+  name: infeas_netlib_infeasible_cuopt_1e-8
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: netlib
+    id: netlib_infeasible
+    dataset_options:
+      subset: infeasible
+    include:
+    - bgdbg1
+    - bgetam
+    - bgindy
+    - bgprtr
+    - box1
+    - ceria3d
+    - chemcom
+    - cplex1
+    - cplex2
+    - ex72a
+    - ex73a
+    - forest6
+    - galenet
+    - gosh
+    - gran
+    - greenbea
+    - itest2
+    - itest6
+    - klein1
+    - klein2
+    - klein3
+    - mondou2
+    - pang
+    - pilot4i
+    - qual
+    - reactor
+    - refinery
+    - vol1
+    - woodinfe
+solvers:
+- id: cuopt_1e-8
+  solver: cuopt
+  settings:
+    eps: 1.0e-08
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

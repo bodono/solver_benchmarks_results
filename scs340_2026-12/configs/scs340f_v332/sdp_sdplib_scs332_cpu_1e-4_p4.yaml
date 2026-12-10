@@ -1,0 +1,34 @@
+run:
+  name: sdp_sdplib_scs332_cpu_1e-4_p4
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - id: sdplib
+    name: sdplib
+    include:
+    - control10
+    - control11
+    - control6
+    - gpp100
+    - gpp124-1
+    - gpp500-2
+    - hinf5
+    - hinf8
+    - maxG55
+    - mcp124-4
+    - mcp250-2
+    - mcp500-1
+    - theta6
+    - truss2
+    - truss4
+solvers:
+- id: scs332_cpu_1e-4
+  solver: scs
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    max_iters: 1000000
+    time_limit_secs: 900.0
+    eps_infeas: 1.0e-07

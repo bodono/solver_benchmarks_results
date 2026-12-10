@@ -1,0 +1,58 @@
+run:
+  name: lp_miplib_relax_pdlp_1e-6_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - app1-2
+    - blp-ic98
+    - chromaticindex1024-7
+    - chromaticindex512-7
+    - comp21-2idx
+    - cost266-UUE
+    - drayage-100-23
+    - fast0507
+    - fiball
+    - germanrr
+    - glass-sc
+    - glass4
+    - gmu-35-50
+    - lotsize
+    - markshare2
+    - milo-v12-6-r2-40-1
+    - neos-3004026-krka
+    - neos-3046615-murg
+    - neos-3083819-nubu
+    - neos-3216931-puriri
+    - neos-4413714-turia
+    - neos-4532248-waihi
+    - neos-4738912-atrato
+    - ns1760995
+    - nu25-pr12
+    - p200x1188c
+    - proteindesign122trx11p8
+    - rmatr200-p5
+    - rocI-4-11
+    - rococoC11-011100
+    - roi2alpha3n4
+    - roi5alpha10n8
+    - savsched1
+    - seymour1
+    - snp-02-004-104
+    - supportcase22
+    - timtab1
+    - triptim1
+    - wachplan
+solvers:
+- id: pdlp_1e-6
+  solver: pdlp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    solver_time_limit_sec: 300.0
+    parameters_text: 'termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible:
+      1e-08 }'

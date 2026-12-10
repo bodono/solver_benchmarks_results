@@ -1,0 +1,30 @@
+run:
+  name: lpbig_mittelmann0_clarabel_1e-4_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann0
+    include:
+    - Dual2_5000
+    - bdry2
+    - chromaticindex1024-7
+    - graph40-40
+    - neos-3025225
+    - neos-5251015
+    - qap15
+    - scpm1
+    - thk_48
+solvers:
+- id: clarabel_1e-4
+  solver: clarabel
+  settings:
+    tol_feas: 0.0001
+    tol_gap_abs: 0.0001
+    tol_gap_rel: 0.0001
+    time_limit: 1800.0
+    tol_infeas_abs: 0.0001
+    tol_infeas_rel: 1.0e-08
+    threads: 4

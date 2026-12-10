@@ -1,0 +1,44 @@
+run:
+  name: sdp_sdplib_scs333_cudss_1e-6_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - id: sdplib
+    name: sdplib
+    include:
+    - control4
+    - gpp124-4
+    - hinf1
+    - hinf11
+    - hinf12
+    - hinf13
+    - hinf14
+    - hinf2
+    - hinf5
+    - mcp124-1
+    - mcp124-3
+    - mcp250-1
+    - mcp250-3
+    - mcp500-2
+    - qap5
+    - qap6
+    - qap7
+    - qap8
+    - theta3
+    - theta5
+    - truss3
+    - truss4
+    - truss6
+    - truss8
+solvers:
+- id: scs333_cudss_1e-6
+  solver: scs
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    linear_solver: cudss
+    max_iters: 1000000
+    time_limit_secs: 900.0
+    eps_infeas: 1.0e-07

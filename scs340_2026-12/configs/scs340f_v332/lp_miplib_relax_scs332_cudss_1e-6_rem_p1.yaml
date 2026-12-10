@@ -1,0 +1,28 @@
+run:
+  name: lp_miplib_relax_scs332_cudss_1e-6_rem_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - id: miplib_relax
+    name: miplib
+    include:
+    - map10
+    - milo-v12-6-r2-40-1
+    - neos-4413714-turia
+    - neos-5104907-jarama
+    - physiciansched3-3
+    - radiationm18-12-05
+    - rocI-4-11
+    - traininstance6
+solvers:
+- id: scs332_cudss_1e-6
+  solver: scs
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    linear_solver: cudss
+    max_iters: 1000000
+    time_limit_secs: 300.0
+    eps_infeas: 1.0e-07

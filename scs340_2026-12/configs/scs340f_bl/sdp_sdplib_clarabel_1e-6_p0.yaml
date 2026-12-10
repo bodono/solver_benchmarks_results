@@ -1,0 +1,43 @@
+run:
+  name: sdp_sdplib_clarabel_1e-6_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - name: sdplib
+    id: sdplib
+    include:
+    - arch0
+    - arch2
+    - control3
+    - control4
+    - control6
+    - control7
+    - control8
+    - gpp124-3
+    - gpp250-1
+    - gpp250-4
+    - hinf1
+    - hinf13
+    - hinf15
+    - hinf3
+    - hinf6
+    - hinf9
+    - qap7
+    - theta3
+    - theta4
+    - truss1
+    - truss3
+    - truss5
+solvers:
+- id: clarabel_1e-6
+  solver: clarabel
+  settings:
+    tol_feas: 1.0e-06
+    tol_gap_abs: 1.0e-06
+    tol_gap_rel: 1.0e-06
+    time_limit: 900.0
+    tol_infeas_abs: 1.0e-06
+    tol_infeas_rel: 1.0e-08
+    threads: 4

@@ -1,0 +1,69 @@
+run:
+  name: lp_netlib_osqp_1e-5_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: netlib
+    id: netlib
+    dataset_options:
+      subset: feasible
+    include:
+    - 25fv47
+    - 80bau3b
+    - agg2
+    - beaconfd
+    - boeing1
+    - boeing2
+    - cycle
+    - czprob
+    - d6cube
+    - dfl001
+    - etamacro
+    - fffff800
+    - fit1d
+    - fit1p
+    - fit2p
+    - gfrd-pnc
+    - greenbea
+    - grow22
+    - grow7
+    - israel
+    - lotfi
+    - maros-r7
+    - modszk1
+    - pilot
+    - pilot.we
+    - sc105
+    - sc205
+    - sc50a
+    - sc50b
+    - scagr7
+    - scfxm2
+    - scfxm3
+    - scsd6
+    - scsd8
+    - sctap1
+    - seba
+    - share2b
+    - ship04l
+    - ship04s
+    - ship08s
+    - ship12s
+    - sierra
+    - stair
+    - standata
+    - standmps
+    - vtp.base
+    - wood1p
+solvers:
+- id: osqp_1e-5
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-05
+    eps_rel: 1.0e-05
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-05
+    eps_dual_inf: 1.0e-05

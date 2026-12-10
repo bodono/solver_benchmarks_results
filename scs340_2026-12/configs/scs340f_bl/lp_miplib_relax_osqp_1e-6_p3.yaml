@@ -1,0 +1,43 @@
+run:
+  name: lp_miplib_relax_osqp_1e-6_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - cost266-UUE
+    - dano3_3
+    - drayage-25-23
+    - ic97_potential
+    - lotsize
+    - neos-1445765
+    - neos-2978193-inde
+    - neos-3004026-krka
+    - neos-4954672-berkel
+    - neos-5052403-cygnet
+    - neos-5195221-niemur
+    - neos5
+    - ns1830653
+    - nursesched-sprint02
+    - p200x1188c
+    - physiciansched3-3
+    - rd-rplusc-21
+    - rmatr200-p5
+    - sct2
+    - sing326
+    - sp97ar
+    - supportcase26
+    - tbfp-network
+solvers:
+- id: osqp_1e-6
+  solver: osqp
+  settings:
+    eps_abs: 1.0e-06
+    eps_rel: 1.0e-06
+    max_iter: 1000000
+    time_limit: 300.0
+    eps_prim_inf: 1.0e-06
+    eps_dual_inf: 1.0e-06
