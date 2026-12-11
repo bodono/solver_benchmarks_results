@@ -6,7 +6,7 @@ This campaign ran the benchmark harness [bodono/solver_benchmarks](https://githu
 2. **cuOpt free rows.** The cuOpt adapter passed cuOpt constraint rows with no finite bound. cuOpt stopped with a numerical error at iteration 0 on every QP that has such a row: 46 of the 157. Fixed by [#161](https://github.com/bodono/solver_benchmarks/pull/161).
 3. **SDPLIB block structure.** The SDPLIB loader posed each problem it read from the harness's converted SDPLIB files as one semidefinite cone over its whole matrix. 39 of the 92 SDPLIB problems are block diagonal as SDPLIB publishes them. This campaign posed each of the 39 as a larger problem with the same optimal value. Fixed by [#115](https://github.com/bodono/solver_benchmarks/pull/115) and [#117](https://github.com/bodono/solver_benchmarks/pull/117).
 
-Section 5 corrects three cells of the README and notes one row of MANIFEST.md, whose SDP tolerances leave out the README's exception for SCS cuDSS (item 2). None of these is related to the defects. Section 6 records the replacement of the release archive in December 2026.
+Section 5 corrects three cells of the README and notes one row of MANIFEST.md, whose SDP tolerances leave out the README's exception for SCS cuDSS (item 2). None of these is related to the defects. Section 6 records the replacement of the release archive in December 2026. Sections 7 and 8 record two effects of harness fixes made after this campaign: the objective values of the Netlib LP e226 leave out its objective constant (section 7), and SCS's QP rows on the 46 problems with free rows ran with those rows in SCS's box cone (section 8).
 
 The verification here checks each solver's return against the data of the problem it was given. Every verified solve on the 8 is a correct solve of the problem as posed. The error is in the posed problem, not in the solvers. The LP, Mittelmann LP and infeasibility results are affected by none of the three: the QPLIB loader is used only by the QP set, no cuOpt row outside the QP set has the error, and the four SDPLIB infeasible problems are each one block (section 4).
 
@@ -294,3 +294,20 @@ Only characters were deleted, and each changed file keeps its line count. Every 
 | after | `41d56a72e6009bf2fb9495c94296b498161cd46f58973037d5804dce728f3803` | 45,935,876 |
 
 No other file of this folder changed with it.
+
+## 7. Netlib e226: objective values without the objective constant
+
+The Netlib LP e226 has an objective constant of +7.113. The harness's MPS reader at `24ac4ca` dropped it. So the `objective_value` of every e226 row in `merged/lp/results.jsonl` that has one leaves the constant out: 29 rows, 11 at 1e-4, 5 at 1e-5, 10 at 1e-6 and 3 at 1e-8. They read about -18.752 where the problem's value is about -11.639. Fixed by [#120](https://github.com/bodono/solver_benchmarks/pull/120), merged as `8d79d15` on 2026-11-13. The e226 rows of [`../scs332_2026-11`](../scs332_2026-11) and [`../scs340_2026-12`](../scs340_2026-12) read -11.639.
+
+Only that field is affected. The constant cancels in the KKT residuals and the duality gap, so no status or verification changes. No table or figure changes either: `per_problem/` holds times and statuses only.
+
+## 8. SCS and the QPs with free rows
+
+At `24ac4ca`, the SCS adapter put every QP row that is not an equality into SCS's box cone, free rows included (`solver_benchmarks/transforms/cones.py`, blob `b9df13f`, function `qp_to_scs_box_cone`, which only the SCS adapter uses). A free row constrains nothing, so SCS was given the same problem with extra rows, which it factored, equilibrated and included in its residual norms. [#143](https://github.com/bodono/solver_benchmarks/pull/143), merged as `778a5d4` on 2026-11-17, leaves them out.
+
+This affects SCS's rows on the 46 QPs with free rows that section 2 lists (42 Maros-Meszaros problems and QPLIB 8515, 8616, 8790 and 8938): 276 rows in `merged/qp/results.jsonl`, 92 at each of 1e-4, 1e-5 and 1e-6, of which 46 are `scs_cpu` rows and 46 are `scs_cudss` rows.
+
+- **Not affected.** The posing and the verification. Each verified solve among these rows is a correct solve of the problem.
+- **Affected.** SCS's iterations and times on these rows are those it took with the extra rows, and with the fixed harness they would differ. These rows are part of SCS's QP columns in `per_problem/` and of the QP tables and figures.
+
+The rows were not run again with the fix. [`../scs340_2026-12`](../scs340_2026-12) has no SCS 3.3.1 rows (section 3); its SCS 3.3.2 and 3.4.0 rows ran with the fix. The four `mpc` problems QUADCMPC1 to QUADCMPC4, which are in `merged/qp/` but in no table or figure, were not checked for free rows (section 2).

@@ -7,7 +7,7 @@ Two defects in the benchmark harness this campaign ran ([bodono/solver_benchmark
 
 The verification here checks each solver's return against the data of the problem it was given. Every verified solve on the 8 is a correct solve of the problem as posed. The error is in the posed problem, not in the solvers. The LP, Mittelmann LP, SDP and infeasibility results are unaffected: the QPLIB loader is used only by the QP set, and no cuOpt row outside the QP set has the error.
 
-All 8 instances are in the QP set's largest quartile. So every "largest quartile" cell and panel of the QP set changes, including the QP panel of the headline grids. Section 1 recounts this folder's QP results with the 8 removed. This folder's rows cannot be corrected without running this campaign's solver versions again, so that recount is the honest bound for this campaign. Section 2 bounds cuOpt's QP counts. Corrected rows for every series, from the solver versions of that campaign, are in [`../scs340_2026-12`](../scs340_2026-12) (section 3). Section 4 records the replacement of the release archive in December 2026.
+All 8 instances are in the QP set's largest quartile. So every "largest quartile" cell and panel of the QP set changes, including the QP panel of the headline grids. Section 1 recounts this folder's QP results with the 8 removed. This folder's rows cannot be corrected without running this campaign's solver versions again, so that recount is the honest bound for this campaign. Section 2 bounds cuOpt's QP counts. Corrected rows for every series, from the solver versions of that campaign, are in [`../scs340_2026-12`](../scs340_2026-12) (section 3). Section 4 records the replacement of the release archive in December 2026. Section 5 records an effect of a harness fix made after this campaign: SCS's QP rows on the 46 problems with free rows ran with those rows in SCS's box cone.
 
 The errata paragraph at the top of [README.md](README.md) was added to it by hand in December 2026, after publication. `tools/make_readme.py`, which writes the README, was not changed and does not write the paragraph, so a re-run of it omits the paragraph: it gives back the README as published (sha256 `7828ec352c09d9d407a3d9e1d12a9c813f8dacb0fd92978408d747ea3d9aacd1`; checked byte for byte on 2026-12-10). No other file of this folder records a sha256 of README.md or of `tools/make_readme.py`.
 
@@ -163,3 +163,14 @@ No other data, status, timing or figure changed. Only characters were deleted, a
 | after | `a27258395ffeca89e51252c624e0b06cec9edcfc0f319c25909d96762af5d5fc` | 28,072,939 |
 
 In this folder, the same attribution was removed from the same two rows of `merged/mittelmann/results.jsonl`. That file equals the archive's `merged/lpbig/results.jsonl` byte for byte, before the change and after it. The attribution was also removed from the string in `tools/assemble2.py` that writes those two errors, and from comments in `tools/assemble2.py`, `tools/bench_modal.py`, `tools/figures_tables.sh`, `tools/launch_g2.sh` and `tools/make_spec_controlled.py`. Apart from that string, the scripts' code is unchanged.
+
+## 5. SCS and the QPs with free rows
+
+At every commit this campaign ran, the SCS adapter put every QP row that is not an equality into SCS's box cone, free rows included (`solver_benchmarks/transforms/cones.py`, blob `b9df13f`, function `qp_to_scs_box_cone`, which only the SCS adapter uses). A free row constrains nothing, so SCS was given the same problem with extra rows, which it factored, equilibrated and included in its residual norms. [#143](https://github.com/bodono/solver_benchmarks/pull/143), merged as `778a5d4` on 2026-11-17, after this campaign ran, leaves them out.
+
+This affects SCS's rows on the 46 QPs with free rows that section 2 lists (42 Maros-Meszaros problems and QPLIB 8515, 8616, 8790 and 8938): 276 rows in `merged/qp/results.jsonl`, 92 at each of 1e-4, 1e-5 and 1e-6, of which 46 are `scs_cpu` rows and 46 are `scs_cudss` rows.
+
+- **Not affected.** The posing and the verification. Each verified solve among these rows is a correct solve of the problem.
+- **Affected.** SCS's iterations and times on these rows are those it took with the extra rows, and with the fixed harness they would differ. These rows are part of SCS's QP columns in `per_problem/` and of the QP tables and figures.
+
+The rows were not run again with this campaign's harness and the fix. The SCS 3.3.2 and 3.4.0 rows of [`../scs340_2026-12`](../scs340_2026-12) on these 46 problems ran with the fix.
