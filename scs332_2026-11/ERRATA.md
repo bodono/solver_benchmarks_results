@@ -7,7 +7,7 @@ Two defects in the benchmark harness this campaign ran ([bodono/solver_benchmark
 
 The verification here checks each solver's return against the data of the problem it was given. Every verified solve on the 8 is a correct solve of the problem as posed. The error is in the posed problem, not in the solvers. The LP, Mittelmann LP, SDP and infeasibility results are unaffected: the QPLIB loader is used only by the QP set, and no cuOpt row outside the QP set has the error.
 
-All 8 instances are in the QP set's largest quartile. So every "largest quartile" cell and panel of the QP set changes, including the QP panel of the headline grids. Section 1 recounts this folder's QP results with the 8 removed. This folder's rows cannot be corrected without running this campaign's solver versions again, so that recount is the honest bound for this campaign. Section 2 bounds cuOpt's QP counts. Corrected rows for every series, from the solver versions of that campaign, are in [`../scs340_2026-12`](../scs340_2026-12) (section 3).
+All 8 instances are in the QP set's largest quartile. So every "largest quartile" cell and panel of the QP set changes, including the QP panel of the headline grids. Section 1 recounts this folder's QP results with the 8 removed. This folder's rows cannot be corrected without running this campaign's solver versions again, so that recount is the honest bound for this campaign. Section 2 bounds cuOpt's QP counts. Corrected rows for every series, from the solver versions of that campaign, are in [`../scs340_2026-12`](../scs340_2026-12) (section 3). Section 4 records the replacement of the release archive in December 2026.
 
 The errata paragraph at the top of [README.md](README.md) was added to it by hand in December 2026, after publication. `tools/make_readme.py`, which writes the README, was not changed and does not write the paragraph, so a re-run of it omits the paragraph: it gives back the README as published (sha256 `7828ec352c09d9d407a3d9e1d12a9c813f8dacb0fd92978408d747ea3d9aacd1`; checked byte for byte on 2026-12-10). No other file of this folder records a sha256 of README.md or of `tools/make_readme.py`.
 
@@ -147,3 +147,19 @@ They replace rows whose shard manifests are dated 2026-12-04 09:00:08Z and 09:19
 - Each of the 16 rows has the local run's status and iteration count, and their objectives agree to 1.3e-13 or better.
 
 The rows were accepted as run and not re-run. In this folder's Clarabel runs, neither `tol_infeas_abs` nor `tol_infeas_rel` was set, so both were at Clarabel 0.11.1's default of 1e-8.
+
+## 4. December 2026: the release archive replaced by a copy without internal notes
+
+With the scs340-2026-12 release (December 2026), the release asset `scs332_benchmarks_2026-11.tar.gz` of the release `scs332-2026-11` was replaced by a copy with internal notes removed. The notes removed are of three kinds: personal attributions with message quotes and timestamps, Modal budget and spend records, and internal workflow ids. This archive held two of them:
+
+- **Budget and spend.** The budget and spend figures in 7 of the Modal launch logs in `modal_logs/`. Each of those log lines keeps its other fields.
+- **An attribution.** A parenthesized attribution (a name and a date) ended the `error` string of two rows: Clarabel's out-of-memory rows on the Mittelmann LPs, `L1_sixm1000obs` at 1e-4 (`clarabel_1e-4`) and `L1_sixm250obs` at 1e-6 (`clarabel_1e-6`). It was removed from every copy of those rows in the archive: `merged/lpbig/results.jsonl`, `verified/lpbig_1e-4/results.jsonl`, `verified/lpbig_1e-5/results.jsonl`, and the two Clarabel fill shards' `results.jsonl` under `raw_shards/scs332c/`. The two strings now end "counted as a failure". Every other field of the two rows is unchanged, and each line is still valid JSON.
+
+No other data, status, timing or figure changed. Only characters were deleted, and each changed file keeps its line count. Every other file is byte for byte as before, and every member keeps its name, order, mode, owner and modification time. The copy adds one file, `REDACTED.md`, at the end of the archive. It lists each changed file and the kind of note removed from it.
+
+| | sha256 | bytes |
+|---|---|---:|
+| before | `4fa2fe3dfbdf37327a07351b8b1f1a8d1509fe881f56b74cea683331043ccd96` | 28,700,810 |
+| after | `a27258395ffeca89e51252c624e0b06cec9edcfc0f319c25909d96762af5d5fc` | 28,072,939 |
+
+In this folder, the same attribution was removed from the same two rows of `merged/mittelmann/results.jsonl`. That file equals the archive's `merged/lpbig/results.jsonl` byte for byte, before the change and after it. The attribution was also removed from the string in `tools/assemble2.py` that writes those two errors, and from comments in `tools/assemble2.py`, `tools/bench_modal.py`, `tools/figures_tables.sh`, `tools/launch_g2.sh` and `tools/make_spec_controlled.py`. Apart from that string, the scripts' code is unchanged.

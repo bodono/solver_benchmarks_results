@@ -1,10 +1,10 @@
 #!/bin/zsh
 # Figures and RST tables for the SCS 3.3.2 refresh, from an assembly made by assemble.py.
 # Same commands as September's finalize_all.sh (site figures), with cpo3 added to the
-# exclusions (Brendan 2026-11-14: no cpo3 on the SCS docs pages), no records figures, and the
+# exclusions (no cpo3 on the SCS docs pages), no records figures, and the
 # infeasibility plot rebuilt for harness #114.
 # Usage: figures_tables.sh WORK_DIR    (writes WORK_DIR/fig)
-# QTQP, qpo3 and cpo3 are not part of the refresh (Brendan, 2026-11-14); the exclusions stay as a guard.
+# QTQP, qpo3 and cpo3 are not part of the refresh; the exclusions stay as a guard.
 set -e
 setopt pipefail
 W=${1:A}

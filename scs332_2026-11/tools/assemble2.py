@@ -1,19 +1,19 @@
 """Assemble the SCS 3.3.2 benchmark refresh from the controlled-hardware campaigns.
 
-Rule (RELEASE_CHECKLIST.md, 2026-11-14 ~14:20; Brendan 13:14: "make sure everything is running on
-roughly similar hardware, so no solver randomly gets a faster cpu"):
+Rule (RELEASE_CHECKLIST.md, 2026-11-14 ~14:20):
+
 
 - Every row comes from one of three campaigns on the results volume, nothing from September:
     scs332m   CPU-runner shards: SCS on the CPU, the SDP family (every solver), the infeasible sets.
               Its *_limit* shards (re-solves of September limit rows) are not used: scs332c covers them.
     scs332g2  SCS on cuDSS with the cuDSS setting of the fix to cvxgrp/scs#513 (matching off, no
-              pivoting, no refinement; Brendan 2026-11-14 ~22:30). It replaces scs332gs (#513's setting,
+              pivoting, no refinement). It replaces scs332gs (#513's setting,
               SCS 0e7b36ae), which is not used.
     scs332c   every other solver on qp, lp, the Mittelmann LPs and the Netlib infeasible LPs, plus the
               fill shards in campaign/scs332c_fill (same campaign on the volume).
   QTQP and qpo3 (record-only) are not part of the refresh.
-- Clarabel out of memory (Brendan 2026-11-14 ~23:00: "If clarabel is OOMing count those problems as
-  failures"): in two Mittelmann shards Clarabel's container exceeded its 64 GB on the first problem
+- Clarabel out of memory:
+  in two Mittelmann shards Clarabel's container exceeded its 64 GB on the first problem
   every time (host.txt: one block per container, all rows_before=0, no results file) until Modal
   dropped the input (OOM_LOST). That problem gets a worker_error row ("out of memory"), as the harness
   writes when a worker dies; the shard's other problem ran alone in a fill shard.
@@ -274,7 +274,7 @@ def add_oom_rows(work: Path, report: dict) -> None:
         meta = {k: v for k, v in (tmpl[0].get("metadata") or {}).items() if k != "resume_signature"}
         note = (f"out of memory: in shard {lost} Clarabel's container exceeded its 64 GB on this problem "
                 f"{len(blocks)} times (every container started with no rows) and Modal dropped the input; "
-                f"counted as a failure (Brendan, 2026-11-14)")
+                f"counted as a failure")
         row = {**tmpl[0], "solver_id": fs["solver_id"], "run_id": fill, "status": "worker_error", "error": note,
                "run_time_seconds": None, "setup_time_seconds": None, "solve_time_seconds": None,
                "iterations": None, "objective_value": None, "kkt": None, "info": {}, "artifact_dir": None,

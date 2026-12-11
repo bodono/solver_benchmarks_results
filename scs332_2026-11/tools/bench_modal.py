@@ -493,7 +493,7 @@ def probe_cuopt() -> str:
 RATES_PER_HOUR = {"cpu": 0.92 * 1.2, "cpu_big": 2.08 * 1.2, "pdlp": 2.08 * 1.2, "gpu": 5.12 * 1.2, "cuopt": 5.12 * 1.2,
                   "qtqp_cpu": 2.08 * 1.2, "qtqp_gpu": 5.12 * 1.2, "cpo3_cpu": 2.08 * 1.2}
 # The SCS 3.3.2 refresh (Nov 2026) runs 10 A100s, 32 CPU and 16 big-CPU containers at once
-# (Brendan, 2026-11-14: "Do it fast"); September ran 2 / 16 / 8. 10 GPUs is the workspace's
+# September ran 2 / 16 / 8. 10 GPUs is the workspace's
 # limit on its current plan: above it the extra shards queue, and the guard below would still
 # charge them from spawn.
 # Runner kinds that run on CPU hosts, to which --require-cpu applies (GPU hosts are not filtered).

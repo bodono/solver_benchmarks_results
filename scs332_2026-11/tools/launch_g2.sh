@@ -1,5 +1,5 @@
 #!/bin/bash
-# SCS GPU re-run with the cuDSS fix (campaign scs332g2, Brendan 2026-11-14 ~22:30) plus the two
+# SCS GPU re-run with the cuDSS fix (campaign scs332g2) plus the two
 # Clarabel fill shards (campaign scs332c), on the controlled hardware: GPU kinds on the A100-SXM4-80GB
 # with an AMD Zen 3 Milan host, CPU kinds on Milan only. One orchestrator at a time.
 # Usage: launch_g2.sh BUDGET_USD SCS_PYTHON_COMMIT   (spend counts from $0 for this orchestrator)

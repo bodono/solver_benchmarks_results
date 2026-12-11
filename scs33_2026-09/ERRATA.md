@@ -6,7 +6,7 @@ This campaign ran the benchmark harness [bodono/solver_benchmarks](https://githu
 2. **cuOpt free rows.** The cuOpt adapter passed cuOpt constraint rows with no finite bound. cuOpt stopped with a numerical error at iteration 0 on every QP that has such a row: 46 of the 157. Fixed by [#161](https://github.com/bodono/solver_benchmarks/pull/161).
 3. **SDPLIB block structure.** The SDPLIB loader posed each problem it read from the harness's converted SDPLIB files as one semidefinite cone over its whole matrix. 39 of the 92 SDPLIB problems are block diagonal as SDPLIB publishes them. This campaign posed each of the 39 as a larger problem with the same optimal value. Fixed by [#115](https://github.com/bodono/solver_benchmarks/pull/115) and [#117](https://github.com/bodono/solver_benchmarks/pull/117).
 
-Section 5 corrects three cells of the README and notes one row of MANIFEST.md, whose SDP tolerances leave out the README's exception for SCS cuDSS (item 2). None of these is related to the defects.
+Section 5 corrects three cells of the README and notes one row of MANIFEST.md, whose SDP tolerances leave out the README's exception for SCS cuDSS (item 2). None of these is related to the defects. Section 6 records the replacement of the release archive in December 2026.
 
 The verification here checks each solver's return against the data of the problem it was given. Every verified solve on the 8 is a correct solve of the problem as posed. The error is in the posed problem, not in the solvers. The LP, Mittelmann LP and infeasibility results are affected by none of the three: the QPLIB loader is used only by the QP set, no cuOpt row outside the QP set has the error, and the four SDPLIB infeasible problems are each one block (section 4).
 
@@ -281,3 +281,16 @@ Three cells of [README.md](README.md), in two items, do not follow the folder's 
    - The by-data-set table counted each problem without a row as a failure.
    - The same run gives the `scs_cudss_1e-6` rows of `tables/geomean_summary_1e-6.csv`: 0 of 94, and 0 of the 24 in the largest quartile. No figure shows it.
    - The folder's [MANIFEST.md](MANIFEST.md) lists the family's tolerances without this exception. Its `sdp` row (line 42) gives "1e-4 and 1e-6; Clarabel also 1e-8" for the whole family and does not except SCS cuDSS at 1e-6. The README's SDP section does (line 211; line 209 as published and as `tools/make_readme.py` writes it).
+
+## 6. December 2026: the release archive replaced by a copy without internal notes
+
+With the scs340-2026-12 release (December 2026), the release asset `scs33_benchmarks_2026-09.tar.gz` of the release `scs33-2026-09` was replaced by a copy with internal notes removed. The notes removed are of three kinds: personal attributions with message quotes and timestamps, Modal budget and spend records, and internal workflow ids. This archive held only the second kind: the budget and spend figures in 49 of the Modal launch logs in `modal_logs/`. Each of those log lines keeps its other fields. No data, status, timing or figure changed.
+
+Only characters were deleted, and each changed file keeps its line count. Every other file is byte for byte as before, and every member keeps its name, order, mode, owner and modification time. The copy adds one file, `REDACTED.md`, at the end of the archive. It lists each changed file and the kind of note removed from it.
+
+| | sha256 | bytes |
+|---|---|---:|
+| before | `143642d76856f4ffde81bbe737fb7663f62ae7b5a4d0ac161fd7a1d2ac5e104b` | 46,808,837 |
+| after | `41d56a72e6009bf2fb9495c94296b498161cd46f58973037d5804dce728f3803` | 45,935,876 |
+
+No other file of this folder changed with it.

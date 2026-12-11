@@ -1,7 +1,7 @@
 """Specs for the controlled-hardware completion of the SCS 3.3.2 refresh.
 
-Brendan, 2026-11-14: "We need to make sure everything is running on roughly similar hardware,
-so no solver randomly gets a faster cpu". September's kept rows ran on mixed Modal hosts
+
+September's kept rows ran on mixed Modal hosts
 (and the first November GPU shards on two GPU models and three host CPUs), so every row
 the docs compare is produced again on one host type per runner kind:
 
