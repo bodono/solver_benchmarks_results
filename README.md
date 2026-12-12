@@ -38,5 +38,5 @@ Infeasibility detection on the Netlib infeasible LPs (a solve is a verified cert
 
 Each campaign directory has a README with the plots and headline tables for every solver and test set
 (for example [`scs340_2026-12/README.md`](scs340_2026-12/README.md)) and a MANIFEST with versions, hardware and
-rules. The complete archive of each campaign (raw per-shard results, verified runs at every threshold,
+rules (the plots of `scs33_2026-09` leave QTQP out; its tables keep it). The complete archive of each campaign (raw per-shard results, verified runs at every threshold,
 Modal logs) is attached to the campaign's GitHub release.

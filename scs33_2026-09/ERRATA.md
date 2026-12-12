@@ -6,13 +6,13 @@ This campaign ran the benchmark harness [bodono/solver_benchmarks](https://githu
 2. **cuOpt free rows.** The cuOpt adapter passed cuOpt constraint rows with no finite bound. cuOpt stopped with a numerical error at iteration 0 on every QP that has such a row: 46 of the 157. Fixed by [#161](https://github.com/bodono/solver_benchmarks/pull/161).
 3. **SDPLIB block structure.** The SDPLIB loader posed each problem it read from the harness's converted SDPLIB files as one semidefinite cone over its whole matrix. 39 of the 92 SDPLIB problems are block diagonal as SDPLIB publishes them. This campaign posed each of the 39 as a larger problem with the same optimal value. Fixed by [#115](https://github.com/bodono/solver_benchmarks/pull/115) and [#117](https://github.com/bodono/solver_benchmarks/pull/117).
 
-Section 5 corrects three cells of the README and notes one row of MANIFEST.md, whose SDP tolerances leave out the README's exception for SCS cuDSS (item 2). None of these is related to the defects. Section 6 records the replacement of the release archive in December 2026. Sections 7 and 8 record two effects of harness fixes made after this campaign: the objective values of the Netlib LP e226 leave out its objective constant (section 7), and SCS's QP rows on the 46 problems with free rows ran with those rows in SCS's box cone (section 8).
+Section 5 corrects three cells of the README and notes one row of MANIFEST.md, whose SDP tolerances leave out the README's exception for SCS cuDSS (item 2). None of these is related to the defects. Section 6 records the replacement of the release archive in December 2026. Sections 7 and 8 record two effects of harness fixes made after this campaign: the objective values of the Netlib LP e226 leave out its objective constant (section 7), and SCS's QP rows on the 46 problems with free rows ran with those rows in SCS's box cone (section 8). Section 9 records that QTQP was taken out of the figures in December 2026.
 
 The verification here checks each solver's return against the data of the problem it was given. Every verified solve on the 8 is a correct solve of the problem as posed. The error is in the posed problem, not in the solvers. The LP, Mittelmann LP and infeasibility results are affected by none of the three: the QPLIB loader is used only by the QP set, no cuOpt row outside the QP set has the error, and the four SDPLIB infeasible problems are each one block (section 4).
 
 All 8 instances are in the QP set's largest quartile. So every "largest quartile" cell and panel of the QP set changes, including the QP panel of the headline grids. Section 1 recounts this folder's QP results with the 8 removed. This folder's rows cannot be corrected without running this campaign's solver versions again, so that recount is the honest bound for this campaign. Neither the November 2026 campaign nor `scs340_2026-12` ran SCS 3.3.1, QTQP or qpo3. Section 2 bounds cuOpt's QP counts. Corrected rows for the other series, from the solver versions of that campaign, are in [`../scs340_2026-12`](../scs340_2026-12) (section 3). Section 4 covers the SDPLIB problems.
 
-The errata paragraph at the top of [README.md](README.md) was added to it by hand in December 2026, after publication. `tools/make_readme.py`, which writes the README, was not changed and does not write the paragraph, so a re-run of it omits the paragraph: it gives back the README as published (sha256 `0c6a381500a8a84a8ff613590a544ccfdd5d432a5acf33f9871f83e1379f372d`; checked byte for byte on 2026-12-10). No other file of this folder records a sha256 of README.md or of `tools/make_readme.py`.
+The errata paragraph at the top of [README.md](README.md) was added to it by hand in December 2026, after publication. `tools/make_readme.py`, which writes the README, does not write the paragraph, so a re-run of it omits the paragraph. Until 2026-12-12 the script was unchanged and a re-run gave back the README as published (sha256 `0c6a381500a8a84a8ff613590a544ccfdd5d432a5acf33f9871f83e1379f372d`; checked byte for byte on 2026-12-10). On 2026-12-12, when QTQP was taken out of the figures (section 9), two sentences that describe the plots were changed in the README and in the script alike. A re-run now gives back the README without the errata paragraph (sha256 `6d3d81d4e100595eba96371295d3cd0ae22eb7ae5319efaad97097c8fd391861`; checked byte for byte on 2026-12-12). No other file of this folder records a sha256 of README.md or of `tools/make_readme.py`.
 
 ## 1. The 8 QPLIB instances with off-diagonal objective entries
 
@@ -51,9 +51,9 @@ The errata paragraph at the top of [README.md](README.md) was added to it by han
   - The QP block of `tables/table_sens.rst`.
   - The QP column of `tables/table_accuracy.rst`. Its medians are over verified solves that include the 8. They are not recounted here.
   - The `qp` rows of `tables/all_geomean_summary_1e-{4,5,6}.csv`, `tables/geomean_summary_1e-{4,5,6}.csv`, `tables/geomean_summary_lpbig.csv` and `tables/records_geomean_summary_1e-{4,6}.csv`.
-- **Figures.** 25 figures:
+- **Figures.** 24 figures:
   - In `figures/all/`: `grid_1e-4.png`, `grid_1e-5.png` and `qp_{1e-4,1e-5,1e-6}_pair{,_largest}.png`.
-  - In `figures/records/`: `grid_with_qtqp.png` and `qp_{1e-4,1e-6}_{pair,geomean,profile}{,_largest}.png`.
+  - In `figures/records/`: `qp_{1e-4,1e-6}_{pair,geomean,profile}{,_largest}.png`.
   - In `figures/site/`: `landing_grid.png`, `landing_grid_1e-5.png`, `qp_1e-4_pair.png` and `qp_1e-6_pair_largest.png`.
 
 **Recount without the 8.** The recount uses the rules of the README. Each series is shown from the run that the README names for the plot's tolerance: QTQP and qpo3 from their 1e-8 runs. A solve is verified at ten times that tolerance and finishes before the limit plus 60 s. The shifted geometric mean uses a shift of 10 s and charges each failure 900 s. "Largest quartile" is the README's quartile of 40 problems (nnz_a + nnz_p at least 55,480), which contains all 8. Without the 8, the quartile is its other 32 problems.
@@ -114,21 +114,24 @@ The QPLIB column of the by-data-set tables, published â†’ without the 8 (of 19 â
 | HiGHS | 1e-6 / 1e-6 / 1e-6 | 2 of 8 | 2 of 8 | 2 of 8 | 8515, 8792, 8845, 8991 `time_limit`; 8559, 8790 `solver_error` (all three) |
 | ProxQP | 1e-5 / 1e-6 / 1e-6 | 1 of 8 | 1 of 8 | 1 of 8 | 8559, 8567, 8906 `time_limit`; 8515, 8790, 8792, 8991 `optimal_inaccurate` (all three) |
 
-**Order.** The bar charts order the solvers by shifted geometric mean time in each panel. The family table orders them by the mean at 1e-4 on all problems, and the by-data-set tables by the sum of the Maros-Meszaros and QPLIB means. `figures/all/`, `figures/records/` and the README tables show every series. `figures/site/` leaves out QTQP and qpo3. Without the 8, these orders change:
+**Order.** The bar charts order the solvers by shifted geometric mean time in each panel. The family table orders them by the mean at 1e-4 on all problems, and the by-data-set tables by the sum of the Maros-Meszaros and QPLIB means. The README tables show every series, and `figures/all/` every series but QTQP. `figures/site/` and `figures/records/` leave out QTQP and qpo3. Without the 8, these orders change:
 
-- **Every series (`figures/all/`, `figures/records/` and the README tables):**
-  - **1e-4, all problems (also the family table).** qpo3 moves ahead of QTQP (CPU) into first place.
-  - **1e-4, largest quartile.** The order goes from SCS (GPU), QTQP (GPU), QTQP (CPU), Clarabel, SCS (CPU), qpo3, PIQP, cuOpt, OSQP, HiGHS, ProxQP to SCS (GPU), QTQP (GPU), QTQP (CPU), qpo3, SCS (CPU), Clarabel, PIQP, cuOpt, OSQP, HiGHS, ProxQP.
+- **The README tables:**
+  - **Family table (1e-4, all problems).** qpo3 moves ahead of QTQP (CPU) into first place.
+  - **By-data-set table at 1e-4.** cuOpt moves from ninth to sixth, ahead of qpo3, PIQP and OSQP.
+  - **By-data-set table at 1e-6.** The order goes from QTQP (GPU), QTQP (CPU), Clarabel, qpo3, PIQP, SCS (GPU), SCS (CPU), OSQP, cuOpt, HiGHS, ProxQP to QTQP (GPU), QTQP (CPU), SCS (GPU), Clarabel, qpo3, PIQP, SCS (CPU), cuOpt, OSQP, ProxQP, HiGHS.
+- **`figures/all/`:**
+  - **1e-4, largest quartile.** The order goes from SCS (GPU), Clarabel, SCS (CPU), qpo3, PIQP, cuOpt, OSQP, HiGHS, ProxQP to SCS (GPU), qpo3, SCS (CPU), Clarabel, PIQP, cuOpt, OSQP, HiGHS, ProxQP.
   - **1e-5, all problems.** SCS (GPU) moves ahead of SCS (CPU).
   - **1e-5, largest quartile.** qpo3 moves ahead of Clarabel, and cuOpt ahead of SCS (CPU).
   - **1e-6, largest quartile.** ProxQP moves ahead of HiGHS.
-  - **By-data-set table at 1e-4.** cuOpt moves from ninth to sixth, ahead of qpo3, PIQP and OSQP.
-  - **By-data-set table at 1e-6.** The order goes from QTQP (GPU), QTQP (CPU), Clarabel, qpo3, PIQP, SCS (GPU), SCS (CPU), OSQP, cuOpt, HiGHS, ProxQP to QTQP (GPU), QTQP (CPU), SCS (GPU), Clarabel, qpo3, PIQP, SCS (CPU), cuOpt, OSQP, ProxQP, HiGHS.
+  - **1e-4 and 1e-6, all problems.** Keep their order.
 - **`figures/site/`:**
   - **`landing_grid.png` (QP panel, 1e-4, largest quartile).** The order goes from SCS (GPU), Clarabel, SCS (CPU), PIQP, ... to SCS (GPU), SCS (CPU), Clarabel, PIQP, ...
   - **`landing_grid_1e-5.png` (1e-5, largest quartile).** cuOpt moves ahead of SCS (CPU).
   - **`qp_1e-6_pair_largest.png`.** ProxQP moves ahead of HiGHS.
   - **`qp_1e-4_pair.png`.** Keeps its order.
+- **`figures/records/`:** its 1e-4 largest-quartile QP bar charts change as the QP panel of `landing_grid.png`, and its 1e-6 ones as `qp_1e-6_pair_largest.png`. Its all-problems QP bar charts keep their order.
 
 ## 2. cuOpt and the QPs with free rows
 
@@ -311,3 +314,19 @@ This affects SCS's rows on the 46 QPs with free rows that section 2 lists (42 Ma
 - **Affected.** SCS's iterations and times on these rows are those it took with the extra rows, and with the fixed harness they would differ. These rows are part of SCS's QP columns in `per_problem/` and of the QP tables and figures.
 
 The rows were not run again with the fix. [`../scs340_2026-12`](../scs340_2026-12) has no SCS 3.3.1 rows (section 3); its SCS 3.3.2 and 3.4.0 rows ran with the fix. The four `mpc` problems QUADCMPC1 to QUADCMPC4, which are in `merged/qp/` but in no table or figure, were not checked for free rows (section 2).
+
+## 9. December 2026: QTQP taken out of the figures
+
+On 2026-12-12, QTQP's two series, QTQP (CPU, MKL Pardiso) and QTQP (GPU, cuDSS), were taken out of every figure of this folder. Nothing else changed: the rows in `merged/` and `per_problem/`, the README's tables, the RST tables and the summaries in `tables/` keep QTQP, and qpo3 stays in the figures that showed it.
+
+- **`figures/all/`.** The 20 figures that showed QTQP were drawn again without it: `grid_1e-4.png`, `grid_1e-5.png`, `infeas_1e-8_pair{,_largest}.png`, `lp_{1e-4,1e-5,1e-6}_pair{,_largest}.png`, `lpbig_{1e-4,1e-5}_pair{,_largest}.png` and `qp_{1e-4,1e-5,1e-6}_pair{,_largest}.png`. The four SDP figures had no QTQP series and are unchanged.
+- **`figures/records/`.** This set was the site's figures with QTQP added, for the QP, LP and Mittelmann LP sets at 1e-4 and the QP and LP sets at 1e-6. Its 30 profiles, bar charts and pairs were drawn again without QTQP, under the same names, and now show the site's solvers. The five that share a name with a figure in `figures/site/` are byte for byte that figure. Two figures were removed:
+  - `grid_with_qtqp.png`. Without QTQP it is byte for byte `figures/site/landing_grid.png`.
+  - `infeas_1e-8_pair_with_qtqp.png`. Without QTQP it is the infeasibility pair of `figures/infeasible/` with OSQP from its 1e-6 run instead of its 1e-8 run: an earlier setting of that plot, with the same solve counts. `figures/infeasible/infeas_1e-8_pair.png` is the plot in its final setting.
+- **`figures/site/` and `figures/infeasible/`.** They never showed QTQP and are unchanged.
+
+**How the figures were drawn again.** Each was drawn by the `make_figures.py` call that drew it in September, with `--exclude-solver qtqp_mkl --exclude-solver qtqp_cudss` added, from the same inputs and with `tools/make_figures.py` of the same harness commit: `b80d738` for `figures/all/` and `f8d7d86` for `figures/records/`. The removed infeasibility pair was drawn the same way with `8d19443`, whose `make_figures.py` is the one that drew it in September. The inputs are the verified runs of the release archive (`verified/`) and the infeasibility plot rows rebuilt from `merged/infeas/` with `tools/rst_infeas.py`. For the figures drawn before qpo3 was run (all of `figures/records/`, `figures/site/` and `figures/infeasible/`), the qpo3 rows are left out of those inputs. Before the change, the September calls gave back all 72 figures of this folder byte for byte from these inputs.
+
+In the new figures, the bars and solve counts of the other series are those of the summaries in `tables/` (`all_geomean_summary_*.csv` and `records_geomean_summary_*.csv`, which still list QTQP). A performance profile measures each solver against the fastest solver on each problem, so the profiles of the other series move where QTQP had been the fastest.
+
+**The release archive.** `scs33_benchmarks_2026-09.tar.gz` is unchanged. Its `figures_records/` still shows QTQP: the profiles, bar charts and pairs as drawn again on 2026-09-20 (with QTQP and qpo3), `grid_with_qtqp.png` and `infeas_1e-8_pair_with_qtqp.png`.

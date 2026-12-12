@@ -51,8 +51,11 @@ the SDP plots; see `tools/finalize_all.sh` and `tools/make_figures.py` in the ha
 
 - `merged/<family>/results.jsonl`, `manifest.json`: every solve, all solvers, all tolerances.
 - `configs/`: the campaign specs and per-shard YAML configs (`scs33*`).
-- `figures/site/`: the figures on the SCS site; `figures/records/`: the same with QTQP included;
-  `figures/infeasible/`: the infeasibility-detection pair.
+- `figures/site/`: the figures on the SCS site; `figures/records/`: profiles, bar charts and pairs for the QP,
+  LP and Mittelmann LP sets at 1e-4 and the QP and LP sets at 1e-6, all problems and largest quartile, with the
+  site's solvers; `figures/infeasible/`: the infeasibility-detection pair; `figures/all/`: the README's plots.
+  No figure shows QTQP (`figures/records/` and `figures/all/` did until December 2026; see ERRATA.md,
+  section 9); the tables and the data keep it.
 - `tables/`: the RST tables on the site and the scripts that generate them; `per_problem/`: one CSV per
   family with time and status per solver.
 - `tools/`: the assembly scripts used (paths refer to the machine they ran on).

@@ -1,8 +1,8 @@
 """Generate scs33_2026-09/README.md: solver-neutral plots and headline tables for every solver, family,
-data set and tolerance.
+data set and tolerance (the plots leave QTQP out; the tables keep it).
 
 Run from the campaign directory:  python tools/make_readme.py
-Inputs: figures/all/ (rendered with `make_figures.py --neutral`), tables/all_geomean_summary_*.csv,
+Inputs: figures/all/ (rendered with `make_figures.py --neutral`, QTQP excluded), tables/all_geomean_summary_*.csv,
 per_problem/*.csv (verified status and time per solver and problem), merged/infeas/results.jsonl.
 """
 from __future__ import annotations
@@ -209,10 +209,11 @@ def main() -> None:
            "backends). Every solve is re-verified from the problem data at ten times the plot's target tolerance, so a "
            "\"solve\" below means a verified solution, whatever the solver reported. Failures are charged three times the "
            "time limit in the shifted geometric means (shift 10 s); a solve finishing after the limit plus 60 s counts as "
-           "a failure. Because a requested tolerance means different things to different solvers, each plot shows every "
-           "solver from the run whose achieved accuracy matches the plot's target: SCS, OSQP and cuOpt from the run at "
+           "a failure. Because a requested tolerance means different things to different solvers, each solver is shown "
+           "from the run whose achieved accuracy matches the plot's target: SCS, OSQP and cuOpt from the run at "
            "the nominal tolerance, PDLP and ProxQP from one decade tighter, the interior-point solvers Clarabel, PIQP, "
            "HiGHS, SDPA and CVXOPT from their 1e-6 runs (Clarabel 1e-8 on SDP) and QTQP from its 1e-8 run. "
+           "The plots leave QTQP out; the tables and the data keep it. "
            "See [MANIFEST.md](MANIFEST.md) for versions, hardware and the full rules.", "",
            "Table cells read *verified solves / problems · shifted geometric mean time*. \"Largest quartile\" is the "
            "quarter of the family with the most nonzeros. Raw rows for every solver, tolerance and problem are in "
@@ -239,9 +240,10 @@ def main() -> None:
             "QTQP return a certificate (a Farkas ray), checked from the problem data at the 1e-3 threshold; HiGHS, PIQP, "
             "cuOpt and SDPA report a status only. A verified certificate of either kind counts as correct; \"near-feasible\" "
             "is an optimal claim whose residuals pass the check (the instance is infeasible by less than the tolerance). "
-            "The plot shows the certificate-producing solvers, each from the run in which it certified the most (SCS, "
-            "Clarabel and OSQP at a solve tolerance of 1e-8 with certificate tolerance 1e-4, QTQP at 1e-8, PDLP at 1e-5 "
-            "with its default certificate tolerance); a verified certificate counts as a solve. qpo3 detects most of these "
+            "The plot shows the certificate-producing solvers other than QTQP, each from the run in which it certified "
+            "the most (SCS, Clarabel and OSQP at a solve tolerance of 1e-8 with certificate tolerance 1e-4, PDLP at 1e-5 "
+            "with its default certificate tolerance); a verified certificate counts as a solve. QTQP, at 1e-8, is in the "
+            "Netlib table below. qpo3 detects most of these "
             "in its presolve: 19 of its 28 certificates are produced at zero interior-point iterations, in about a "
             "millisecond, which is why its time is so low; the \"presolve off\" row shows the same solver certifying with "
             "the interior-point iterations alone. Both are genuine Farkas certificates of the original problem, checked "
