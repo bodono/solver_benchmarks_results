@@ -80,7 +80,7 @@ Maros-Meszaros (138) and QPLIB continuous convex (19): 157 problems, 300 s limit
 
 ## Linear programs
 
-Netlib feasible (93), Kennington (16) and MIPLIB 2017 relaxations (245): 354 problems, 300 s limit. The table and figures count all 354, as the SCS documentation does; the LP plots of `figures/all/` and `figures/cpu/` show 349, because the figure script's default leaves out the 5 MIPLIB instances that are only on the first version of the benchmark list. cuOpt with its method forced to PDLP (on these LPs and on the Mittelmann set) is scored on the constraint duals it returns, as every solver is scored on what it returns. The harness gives cuOpt each variable bound as a constraint row, so the multiplier of an active bound has to come back as a constraint dual; in cuOpt 26.10.1 the bundled presolver's postsolve can leave such a multiplier in the variables' reduced costs instead, and those answers then fail the dual residual check (the SCS documentation's note on cuOpt gives the counts).
+Netlib feasible (93), Kennington (16) and MIPLIB 2017 relaxations (245): 354 problems, 300 s limit. The table and figures count all 354, as the SCS documentation does; the LP plots of `figures/all/` and `figures/cpu/` show 349, because the figure script's default leaves out the 5 MIPLIB instances that are only on the first version of the benchmark list.
 
 <!-- table:lp -->
 | Solver | runs | 1e-4, all | 1e-4, largest quartile | 1e-5, all | 1e-5, largest quartile | 1e-6, all | 1e-6, largest quartile |

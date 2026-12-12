@@ -43,8 +43,7 @@ for the data is described below in words.
   1.11.0 and the cuOpt image highspy 1.15.1, and neither ran a HiGHS row. QTQP and qpo3 are not part of this
   campaign.
   - cuOpt 26.10.1 also ran with its `method` forced: barrier on the QPs (`cuopt_barrier_1e-4`, one run at its
-    default tolerances) and PDLP on the LPs and the Mittelmann set (`cuopt_pdlp_<tag>`). Forced PDLP is scored
-    on the constraint duals it returns (see the README's LP section).
+    default tolerances) and PDLP on the LPs and the Mittelmann set (`cuopt_pdlp_<tag>`).
   - PIQP and CVXOPT also ran at their defaults (`piqp_dflt_1e-8`, with certificate runs `piqp_dflt_inf6_1e-8`
     and `piqp_dflt_inf8_1e-8` on the Netlib infeasible LPs; `cvxopt_dflt_1e-6`), Clarabel at its 1e-8
     default, SDPA at its 1e-7 default.

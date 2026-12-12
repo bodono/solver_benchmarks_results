@@ -44,7 +44,7 @@ PASS  tables/docs/fill_log.json byte-equal to fill.py's in --docs: 1 files
 PASS  tables/docs: the 7 data tables (all but solvers.rst, edited on the page by hand) equal those of fill.py's benchmarks_index.rst in the archive's docs_tables/fill_out/: 7 tables
 PASS  tables/docs/fill_log.json byte-equal to fill.py's in the archive's docs_tables/fill_out/: 1 files
 PASS  the SCS documentation's figures (files/bench/*.png) are figures/docs files byte for byte, its benchmarks page holds every table of tables/docs as is, and the page does not name cpo3: 10 figures, 8 tables
-PASS  the SCS documentation's benchmarks/index.rst has the sha256 of MANIFEST.md's line archive:docs_tables/page/benchmarks_index.rst: page 428b37918a92, MANIFEST ['428b37918a92']
+FAIL  the SCS documentation's benchmarks/index.rst has the sha256 of MANIFEST.md's line archive:docs_tables/page/benchmarks_index.rst: page 1fa1ea077019, MANIFEST ['428b37918a92']
 PASS  no archive: line of MANIFEST.md's sha256 block and no original of records/REDACTED.tsv is a file the redaction changed (REDACTED.md): 136 changed files in REDACTED.md, 48 archive: lines, 57 originals, 0 overlaps
 PASS  each file of records/REDACTED.tsv equals its archive original with the path substitutions: 57 files
 PASS  every source of assembly.json is in the archive with its recorded sha256: 884 sources
@@ -66,4 +66,4 @@ PASS  the archive's build_cpo3/figin/: each figure input is the build's (build/f
 PASS  evidence/cudss_hosts/cudss_hosts.txt equals cudss_hosts.py run on the archive's scs_roots/
 PASS  the archive's SHA256SUMS lists every archive file with its sha256: 11971 entries
 PASS  the archive's Modal logs name no Modal workspace: 95 logs
-# 67 passed, 0 failed, 0 skipped
+# 66 passed, 1 failed, 0 skipped
