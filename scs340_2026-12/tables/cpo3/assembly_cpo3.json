@@ -1,0 +1,3005 @@
+{
+ "created_utc": "2026-12-12T07:39:09Z",
+ "out_dir": "build_cpo3",
+ "build": "build/",
+ "cpo3_ref": "3d20e201e08717ef5784152f85bbc907723af59f",
+ "campaign": "scs340_cpo3",
+ "cpo3_root": "<home>/scs33_tools/cpo3_340",
+ "harness": {
+  "path": "<home>/git/sb-baseline",
+  "head": "847b4aa7e87840957e01f2746332f63b5887b46f",
+  "mkfig_sha256": "f6a598f10b87a14b1ea5c311e9e103e106d23447e8333559861d64a309a87432",
+  "run_all_sha256": "5bb3031a0de9b097e3a8034408489a853f87419c221490f5ec654b5f440604f5",
+  "make_figures_sha256": "2dc95bdc5edd894cddf7d750097d37c28886b56a5694ccace9ee32dda0888f88",
+  "python": "3.13.15"
+ },
+ "run_choices": "run_all.sh's (lines 52-72, sha256 5bb3031a); cpo3 from infeas 1e-4: cpo3_1e-4; infeas 1e-6: cpo3_1e-6; infeas 1e-8: cpo3_1e-8; lp 1e-4: cpo3_1e-6; lp 1e-5: cpo3_1e-6; lp 1e-6: cpo3_1e-6; lpbig 1e-4: cpo3_1e-6; lpbig 1e-5: cpo3_1e-6; qp 1e-4: cpo3_1e-6; qp 1e-5: cpo3_1e-6; qp 1e-6: cpo3_1e-6; no cpo3 on sdp or SDPLIB infeasible (no PSD cone)",
+ "families": {
+  "qp": {
+   "datasets": [
+    "maros_meszaros",
+    "qplib"
+   ],
+   "targets": [
+    "1e-4",
+    "1e-5",
+    "1e-6"
+   ],
+   "problems": 157,
+   "limit": 300.0,
+   "cpo3_series": [
+    "cpo3_1e-4",
+    "cpo3_1e-6"
+   ]
+  },
+  "lp": {
+   "datasets": [
+    "netlib",
+    "kennington",
+    "miplib_relax"
+   ],
+   "targets": [
+    "1e-4",
+    "1e-5",
+    "1e-6"
+   ],
+   "problems": 354,
+   "limit": 300.0,
+   "cpo3_series": [
+    "cpo3_1e-4",
+    "cpo3_1e-6"
+   ]
+  },
+  "lpbig": {
+   "datasets": [
+    "mittelmann0",
+    "mittelmann1",
+    "mittelmann2"
+   ],
+   "targets": [
+    "1e-4",
+    "1e-5"
+   ],
+   "problems": 37,
+   "limit": 1800.0,
+   "cpo3_series": [
+    "cpo3_1e-4",
+    "cpo3_1e-6"
+   ]
+  },
+  "infeas": {
+   "datasets": [
+    "netlib_infeasible"
+   ],
+   "targets": [
+    "1e-4",
+    "1e-6",
+    "1e-8"
+   ],
+   "problems": 29,
+   "limit": 300.0,
+   "cpo3_series": [
+    "cpo3_1e-4",
+    "cpo3_1e-6",
+    "cpo3_1e-8"
+   ]
+  }
+ },
+ "launches": {
+  "c3_qp": "included",
+  "c3_infeas": "included",
+  "c3_lp": "included",
+  "c3_mitt_6": "included",
+  "c3_mitt_4": "included"
+ },
+ "partial": false,
+ "sources": [
+  {
+   "launch": "c3_qp",
+   "shard": "qp_maros_meszaros_cpo3_1e-4",
+   "family": "qp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 138,
+   "run_dir": "raw_shards/scs340_cpo3/qp_maros_meszaros_cpo3_1e-4",
+   "sha256": {
+    "results.jsonl": "359f71d049e352d942df73804b82b80813267fad429c6e7fd66f950b3ea41c7b",
+    "manifest.json": "0d8287c722c630e29e38cad1bc8960c470e1eaf38415112d627be29eeca5debe",
+    "host.txt": "4de10320fb2ced92a33126ed4935072ad4f004194a4f510b4906b36ca25f1fae",
+    "events.jsonl": "7371ec1266e50db983f64e499b05b298a272ee274cd7362bcd9cbcbaebb9c94a"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/qp_maros_meszaros_cpo3_1e-4",
+   "verified_results_sha256": "fa004158024af81af8dda77d438abea96d477b6971f95d55ea6b96e9d48628e8"
+  },
+  {
+   "launch": "c3_qp",
+   "shard": "qp_maros_meszaros_cpo3_1e-6",
+   "family": "qp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 138,
+   "run_dir": "raw_shards/scs340_cpo3/qp_maros_meszaros_cpo3_1e-6",
+   "sha256": {
+    "results.jsonl": "bfa86485212d08b9c88639ab776821552e06581eab70b35271d70b0b6311d559",
+    "manifest.json": "585c8e6c57d5aa6c43b742d35ac78c1a7783541fd8bb7f050594973510d0411b",
+    "host.txt": "106c4daf5334c5d087d29f7de4b1d696c3e45018955db71823a27f704284a13e",
+    "events.jsonl": "6e085d72432f223618ac7484a255823f1f2d0118159235b14467338356f77e5e"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/qp_maros_meszaros_cpo3_1e-6",
+   "verified_results_sha256": "3e0d9300b1b8527d2759fff3adb22675982ce87130996f0bcf61c293e364c261"
+  },
+  {
+   "launch": "c3_qp",
+   "shard": "qp_qplib_cpo3_1e-4",
+   "family": "qp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 19,
+   "run_dir": "raw_shards/scs340_cpo3/qp_qplib_cpo3_1e-4",
+   "sha256": {
+    "results.jsonl": "d7f8356481f8337e5956dc168a364a4274cdb852bcbb1f1fecabe91d1350eaa2",
+    "manifest.json": "7f34ab1f0ff4612d6a807fee50dd611fa97b5be6a8457109fb9b39821e0dba5c",
+    "host.txt": "2c8b810a95f85d4f7f4313fda5c5202f5c4e143de930cc34fba595d9330e9b86",
+    "events.jsonl": "d9e55e292baa258286a944e4272885f9bd3818236e48f8a61de6d30213867c09"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/qp_qplib_cpo3_1e-4",
+   "verified_results_sha256": "b27dd77f3b1e0e142b0c3c5ea54402ae94647bd1eb7f802aba3641067d31aff3"
+  },
+  {
+   "launch": "c3_qp",
+   "shard": "qp_qplib_cpo3_1e-6",
+   "family": "qp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 19,
+   "run_dir": "raw_shards/scs340_cpo3/qp_qplib_cpo3_1e-6",
+   "sha256": {
+    "results.jsonl": "bd5304aae58de92a98122f47d2cf2147f1029b4dcfaa36510823ab695f0f7711",
+    "manifest.json": "543f4f3a493812f09857598939c681f3649764dda60cddddf44c7220adc07d3f",
+    "host.txt": "05ad595103d92f71c12589f367f638f7e2b19917fa9a40f3ef33298f2c739df2",
+    "events.jsonl": "211687926404cb15d8471a90d94b03e7f616d20a2e6eafee822269bc36c5f1b9"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/qp_qplib_cpo3_1e-6",
+   "verified_results_sha256": "2c4f4a8f120e8b50b571a7288e5ba15c223ce7c71ab1dd4355b00013e892e054"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_kennington_cpo3_1e-4",
+   "family": "lp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 16,
+   "run_dir": "raw_shards/scs340_cpo3/lp_kennington_cpo3_1e-4",
+   "sha256": {
+    "results.jsonl": "597a0a40ed03701793db7a5e6021d5211a55695dbbc07bab20c633750515179e",
+    "manifest.json": "35c987d09ce066bd8d28299c258d6ff102985b605b0ebe15a7881723f0622606",
+    "host.txt": "651c1817758f296a04704358eea131374c32ad4c28eb50be22b96c2bb8abb3f0",
+    "events.jsonl": "007929899df81c160b260aa9b5bc90ea5a8b25377004ab40be675fbb9fb3347e"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_kennington_cpo3_1e-4",
+   "verified_results_sha256": "154137c1ddc35f2fb27c1fd085159c07c4d80abd2cb3832d498a0f5232c3e128"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_kennington_cpo3_1e-6",
+   "family": "lp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 16,
+   "run_dir": "raw_shards/scs340_cpo3/lp_kennington_cpo3_1e-6",
+   "sha256": {
+    "results.jsonl": "56c05713edbcc1494a722cea9f4cbdcf190d2143c9ab6278b14d5f933e89b766",
+    "manifest.json": "c9aa164aeb46d5df7499e1a43bc821259688e03008369387ff51536024773a18",
+    "host.txt": "44deeff2bc772852f5245bed8f44badd8a57c19579ef562b849928e20144ef1b",
+    "events.jsonl": "62db91eddf7091287f07a93eb77cadd024ec2346e1f53b1e368d86dec26110a4"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_kennington_cpo3_1e-6",
+   "verified_results_sha256": "fba4d7ec65b530faf8d9e07c9405809eef83cb4a5b443b49851e8a863325c168"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-4_big6",
+   "family": "lp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 6,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_big6",
+   "sha256": {
+    "results.jsonl": "47cade1bdd2197d9e5ce29ffc9bd25ed1dcad13337b6b0dd70665f61a44678b1",
+    "manifest.json": "5efb739140b7e535489c5b430e395a2fa4f7deb941fe234bdb43ca2ca3189cca",
+    "host.txt": "01345bcace2abc68a60dc841540b0071a7fb28fca8b144a692cfbd936e038b0a",
+    "events.jsonl": "ec5442e62793f21836e014886c58cef4cc758ca69a4a57d96ef6890e701b7352"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_big6",
+   "verified_results_sha256": "44be0d25c572cda0f4220af866d20719fcc0b0dd02bb33b369e586b870883528"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-4_miss4",
+   "family": "lp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 4,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_miss4",
+   "sha256": {
+    "results.jsonl": "8c21bbd02ae1145470e8bf65508777963f12c3f982803b5e4459449bf877b9fe",
+    "manifest.json": "a27eb98d4a4a5c5a69d86b9b6e2dfde46c2fa3038e711e5fb4769359c85fe808",
+    "host.txt": "1d382eb56673a8c2390e8a232fb2efe3319ad00f46e3c998b9d642d7d166a65d",
+    "events.jsonl": "d6b154de5ef47ba927860331a34a7381cff0ad1651be51fb72ebf3d61fd3630d"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_miss4",
+   "verified_results_sha256": "1b068b3e7cb0a46cb6a86699914455118f42c1d9f07e9bbf5a7b603e7dc9818f"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-4_p0",
+   "family": "lp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 78,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_p0",
+   "sha256": {
+    "results.jsonl": "692bd1226d94378763cec92f8fca6dd4d2818867c9db80cf0e2e05a6e220d126",
+    "manifest.json": "503c6da2cc985a9f8cf604d11c074743e13865ad91314a4e1418efb722ce9b30",
+    "host.txt": "25bcb6a9be4a415fd38e1f065306bc49ac9ddc896ef24d3731e46f01dc17ecda",
+    "events.jsonl": "96074d731c3fbb68064000044dcc150d3a280b5678641600ab5d08858fabd3fa"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_p0",
+   "verified_results_sha256": "9387cdfc01ff08f5fce5d77be10cabd042b95b9fec8becc1d08da234899d9b3c"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-4_p1",
+   "family": "lp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 79,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_p1",
+   "sha256": {
+    "results.jsonl": "764d5b4b2d81f6cc898dea4eef4c7f21a0771a02d2fc814f83e1be832b9f974a",
+    "manifest.json": "8d00eb21ca3c6069d3a539b70af00839e832de59890e799528ea86f669086cde",
+    "host.txt": "bf2a6af05565b89215b8052d6d31130344306e83efc96daa4c4cff03d650683b",
+    "events.jsonl": "0f6eace0af4d773717df5453700ada9042cfe997a33d5575c8f12ad099e62c3e"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_p1",
+   "verified_results_sha256": "897e52df5f07f2d0c2ba1d9725717e57b6a5bd88e1cc9cd88592d733c1441074"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-4_p2",
+   "family": "lp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 78,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_p2",
+   "sha256": {
+    "results.jsonl": "e5ffbdafc8d72a063390aa09536338715ebfd8c568421e6761e3259d29687dc1",
+    "manifest.json": "139b2e2864a38d0df833d3708ece779164e5b2ca9c6afc318454a3025ec27f26",
+    "host.txt": "3f510491bb6af68e4f6577a241ce485e4511d44083d12e0a987dbf3df65e41f7",
+    "events.jsonl": "546e8c30142394aad1079c3d4c9c371b34a18fe5f0a1b0b99f7c4d6e6f8d564f"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-4_p2",
+   "verified_results_sha256": "3b5e56890a9aeeac79adbde33a870fc3057d0b59674eee99a8893dc2d2df6a0a"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-6_big6",
+   "family": "lp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 6,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_big6",
+   "sha256": {
+    "results.jsonl": "4c044ef259f5c8910d348d197038c3308c9fdc1ee34f21f60707ea0cd2ece0fc",
+    "manifest.json": "0cdc1603f1181763bf44d9f8e99c7ea521e94732f7fc030975fb34b42cf41439",
+    "host.txt": "59a171323e5cf28d6a1168f88cf7b934a6d2111b66ebff388106cb1e2934a802",
+    "events.jsonl": "10b1d400bb5fcfe481b349cb098fe5dbf85737a63bda353399a1ed510604130a"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_big6",
+   "verified_results_sha256": "3b32bf6ffe8ade007440b99e8929e95f6463f74da6c2ff51f12ea45638035e02"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-6_miss4",
+   "family": "lp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 4,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_miss4",
+   "sha256": {
+    "results.jsonl": "edc868a08dbf9ad568091fc54226c4330f0770fac08c378f398448d2f6e75682",
+    "manifest.json": "33c84a4fe45eff2cd472a733fab202be2e498f8719c84bdc01cd4d79bcd7c540",
+    "host.txt": "4e5ada31a2928fd60537724711aff6f01ed53014534c7563d5325821e7e56d98",
+    "events.jsonl": "a537f3915f25363ee6a3e9180635a45bc7438902d2022bbd6a8ccc8e18429b78"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_miss4",
+   "verified_results_sha256": "6f2050c58f9c45bed61fdc8f85ceae7f8041c8e3e8dc6353fbcb3f15e22646ff"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-6_p0",
+   "family": "lp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 79,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_p0",
+   "sha256": {
+    "results.jsonl": "89ef06fa8f00d879c79026a730b75bc613feba693d29291dd3fd87b4bdd645da",
+    "manifest.json": "8faa104196661a366ab56bd793292062c50b0cc16a9aa95bee122ac8e64d6645",
+    "host.txt": "7fac9b466a8435399a1b27785366fd4633fc219fc5ff9cf4502c93f3b5b19151",
+    "events.jsonl": "f9310cd5a82f8d908338425dfa5f8684415e484e06675aa8868f0c206fe587c5"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_p0",
+   "verified_results_sha256": "7cafebeaa598e1a15b3918354527685cc3583d0f59318185a78c9e49ad6d974e"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-6_p1",
+   "family": "lp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 78,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_p1",
+   "sha256": {
+    "results.jsonl": "52053b8fe7c6a2a35ce44fada165571814c8815aaccd155512fab58b52f9536d",
+    "manifest.json": "67f6b988d6e3b4ed96e8ce4f7126ed66eaa67373b226b48ebbcc3e7e3589504e",
+    "host.txt": "6c04150b19067a0a9188cea5567f19a3996e3d28f990ebb1759402e425bc8a0e",
+    "events.jsonl": "1615ad39aa454923b2ad86014e0f71246c69298f0f042cde9ed6a1ba11f9b3d8"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_p1",
+   "verified_results_sha256": "d36a6cd6120d4c997da95e3ee462004e154cbb8baf289850e77b0ad127dd9b8d"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_miplib_relax_cpo3_1e-6_p2",
+   "family": "lp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 78,
+   "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_p2",
+   "sha256": {
+    "results.jsonl": "58318fc613d0ef0346424815d09fee911f129e69247bfb90538b8a340f45b52d",
+    "manifest.json": "9269e9bf1155a3c82f1737cf1bbeca135db8b74b697e8daae934d45029cfcd76",
+    "host.txt": "7de1d90aab527c61057d8f0b696021e4c32fdc780ceb8f1641274ab2b0a290ad",
+    "events.jsonl": "555c34a2dc5564239d02ebb14807f665020b01751b01c208ba4a0252520d3929"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-6_p2",
+   "verified_results_sha256": "30ce124d089065cdfffa5024fde28047886700e363ea3c70c03754e362ac5aa0"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_netlib_cpo3_1e-4",
+   "family": "lp",
+   "solver_id": "cpo3_1e-4",
+   "rows": 93,
+   "run_dir": "raw_shards/scs340_cpo3/lp_netlib_cpo3_1e-4",
+   "sha256": {
+    "results.jsonl": "00b24100e802e6c5c48af5c5af625c5673cde21b42bbbae3ba1bfde9d3812a02",
+    "manifest.json": "41d2aac4c0a7f9b5a25492519583e50d7b58da6219129d35e6c04606bd257e3f",
+    "host.txt": "37ada30bacaaeae7f2f9204729dbbdfed0e8a751b9d1db8da2605d9dfa4d747e",
+    "events.jsonl": "d446205ccf6423fa28c2d608c3a957a721f0e7b61b314b1a4741b9bb963cfea3"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_netlib_cpo3_1e-4",
+   "verified_results_sha256": "e93f6266d7442c5b0dcdd2e04a5fb9bff3298b13646a34c498923248a3b70427"
+  },
+  {
+   "launch": "c3_lp",
+   "shard": "lp_netlib_cpo3_1e-6",
+   "family": "lp",
+   "solver_id": "cpo3_1e-6",
+   "rows": 93,
+   "run_dir": "raw_shards/scs340_cpo3/lp_netlib_cpo3_1e-6",
+   "sha256": {
+    "results.jsonl": "3d142ae9a68a3aa8d7da2e85c2d459c3e1e21977cc69168581bad3c6eef67648",
+    "manifest.json": "42a0805a36561f310882c335d7762a06caf593b301f8c0d688311aed787125cc",
+    "host.txt": "27aed3b166fce63eb436283c0b16c8446a1896da922227b4b049efe458f01a37",
+    "events.jsonl": "ae3efff42f0e324c77e8c5596062229804947730cb15b1c0197c883f984e1027"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lp_netlib_cpo3_1e-6",
+   "verified_results_sha256": "e37704849816294904ff5d1a9764fc6ed235bdfe3e9fddf2c6442aa644dd5c94"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann0_cpo3_1e-6_p0",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 5,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-6_p0",
+   "sha256": {
+    "results.jsonl": "71912ce6878d17bc69560b3f76490e7389b46570ac7d39545752ad45af42e21d",
+    "manifest.json": "8bcca9ae57eb8170dfd23e46bdbfe2b5360aafa80f4d0ca4f04cd2f4e41156ef",
+    "host.txt": "61d163d746a23c9c8832b9559c40c86909500c0c47139dd9888d00249d4fdfec",
+    "events.jsonl": "d46f7f3a96aa6a5419c8fb97927e90676dfeedcfee06406e2e3ab0cdaf1033e1"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-6_p0",
+   "verified_results_sha256": "3bee9eb24999b791f280651351ce2f8431921d601ea738a4257fd444986be573"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann0_cpo3_1e-6_p1",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 6,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-6_p1",
+   "sha256": {
+    "results.jsonl": "c13dc3d39681f9a0cc3240900217b74b56d257f249c23e36b1dccefbbfd3b9a1",
+    "manifest.json": "cdf22c0f10969bc948f93849d0664c682bd99cd84c3343a51bcd4a94bbc993e6",
+    "host.txt": "e891f1fca3997a04bfde874a47f6002f0f5597fab1b2911e0b82519dd8ee79bf",
+    "events.jsonl": "2b4deb77ef380ded28736741c546281f0d5c35853315536c2be49b75198abe26"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-6_p1",
+   "verified_results_sha256": "e65151c2a544f5e3980f73cae11f18cf0034fb6d9f480ce7a3c426f6dba2685d"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann0_cpo3_1e-6_p2",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-6_p2",
+   "sha256": {
+    "results.jsonl": "e940749f1537803b7ec41b469896580c03d9aad65645812e1e96fd1641692d7d",
+    "manifest.json": "3901b193b3f8eedf0330a53f5b2bfabc88593ab7b8a272346950f8a0006ae7c1",
+    "host.txt": "af43e0be8e581f2db9f1e770127cf07bc01183a35f03ab8a076f6058eadaaf0b",
+    "events.jsonl": "c3d3f9d009291ff14b3dfde69adeb8f97558f47d88124298c5adfc93a099a5fa"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-6_p2",
+   "verified_results_sha256": "4b53840c36146e6403b7c97ac1f6f0d79ce339962cf1ee3e61419d51a06dd984"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann1_cpo3_1e-6_p0",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p0",
+   "sha256": {
+    "results.jsonl": "fe971998d7b8e1b23462bc14b0a4216a3551d09fc4cd5b1a416a0411ac495045",
+    "manifest.json": "18dd9e72c78348f77e26733ec3acfe543d33b61cb2510881d6e8743de68872ab",
+    "host.txt": "837b76ccdce4a6d2aee7f02649e7d536d6f9611b19ac2770de6d35223030fb2f",
+    "events.jsonl": "8e29d25b66d71e0df4556d686ba2f4f5260e53aa3ba1f13c33cc781a88ed6ad5"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p0",
+   "verified_results_sha256": "581f56cfbe6144d47e6a2b6df563d28ec74788478cfaefbbc5257043d5c12d62"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann1_cpo3_1e-6_p1",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p1",
+   "sha256": {
+    "results.jsonl": "e6789a1bffe27a63852c944e597895008fd419da624720a91d51744aa65f7b3b",
+    "manifest.json": "bc56cbd9dae83d49ef7b0185f60d1cc523f0a28fc00effa530d2a68b0d3b8810",
+    "host.txt": "46196a7c48f8e084215fd1def3dbf4b2ef8a02cb0f15a869aa470eb61bf21142",
+    "events.jsonl": "c651a77b2fa158fe20e657d4dd12bc747da425a76aeea7f0bde407ea1f132052"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p1",
+   "verified_results_sha256": "464c63851c5f0f27a24ef2e89905e02bb726b13887417edf012446652cba6c13"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann1_cpo3_1e-6_p2",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 4,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p2",
+   "sha256": {
+    "results.jsonl": "ffacb6c726fe2abc0fb99d2c3b2c1f18fb184796a03bdd3870c3cb2fa2e8df79",
+    "manifest.json": "5a632c1f3c992868c874a4684d4616a251ef48d432a77bc02bd0dfdab6e9a8de",
+    "host.txt": "567a5372a6c74becd610209625cc9fa49f80c6c7ed2806cd2e8a3e1bb0081fc1",
+    "events.jsonl": "fab9e1a1eb7d2119c705dba3cf2bed84e7ed6197b67d7207ddcba20c6b4aa3fe"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p2",
+   "verified_results_sha256": "28aa5a0c53090a2fc04c47b3a79251568a657eb7460a30f228c7b15af9f15faf"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann1_cpo3_1e-6_p3",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 4,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p3",
+   "sha256": {
+    "results.jsonl": "8663164d0584981f9a575e35b6cddd418b76e35db6f321138af64f77b13e7f60",
+    "manifest.json": "450e610da899a83759d77c180e57e5f5781322f74887a16a1d49fe07187856b0",
+    "host.txt": "a5358537bba08e60466e1822291786d641844ad584f8f152edc67e6ff0020326",
+    "events.jsonl": "45b9b083e617651437304b356fb3887beff93d1e85752018125ab55b9a6b4464"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-6_p3",
+   "verified_results_sha256": "994d91590d28d1ff1d21befdf204a48d295876304140c177ff3dfc51c85224cd"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann2_cpo3_1e-6_p0",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_p0",
+   "sha256": {
+    "results.jsonl": "fbc10f8b7f2667d07f9ca46a7b4e9937a4698da5790018a5de2eeb9c0532efe8",
+    "manifest.json": "3b3638bc9db6de2705bd249feb052deb3942385aaccfa7199df22caa9b7e2b91",
+    "host.txt": "a37a74ea91a8de9fe740047180903a429982046b67f54ae6a168f0a5c0485963",
+    "events.jsonl": "7d3a9efb6eb13ba9ed447b829ff8de7e07cec5d2a3e17c2dc5e5e5f328c40d66"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_p0",
+   "verified_results_sha256": "fdf317a903793cffe83c8d19c222dcc6d954bbc6f7b2a9c423b8ea8f9b5717ad"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann2_cpo3_1e-6_p1",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 5,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_p1",
+   "sha256": {
+    "results.jsonl": "53f4256e3b69fd13305763c9624d751aed4398b9141c35edcc0c31e143034db9",
+    "manifest.json": "e2a2dd0be9f4563f71057db614afaff915253ba4c348105c22a77dc1afaa3769",
+    "host.txt": "ca081f1dc559c4a952f55a5c488d52c3afd337ac5d7942f0289446f2425eab0e",
+    "events.jsonl": "2b4a52450d0965833b66a90804b5473d59ad772238cf0b5eec2805784ec8f9af"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_p1",
+   "verified_results_sha256": "8c37709aaaaacffd11ee564e96cf6efdd2352c447f62ed2da39b746c204e2580"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann2_cpo3_1e-6_p2",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 3,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_p2",
+   "sha256": {
+    "results.jsonl": "1e81fdb9dae2d2718412bb1a9a78e85c0ddb2cb2158e57691c996147eef7425f",
+    "manifest.json": "d193075545238056dff4f7168da99389b84d60cec9a1b66332cebdec2700b041",
+    "host.txt": "78b1db506564ceeaad8320d8f81d418077cd355e633e00cec8bad9d141af93dc",
+    "events.jsonl": "9f7ba7171f0c53badee229f31953ee8ff4d3c8c9106b7bbf843a6c095d0ad44c"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_p2",
+   "verified_results_sha256": "e2a462df33dd818046a16940f2c64cc042643d4c2665f0900513936232e03aa9"
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm1000obs",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 0,
+   "out_of_memory": "L1_sixm1000obs",
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm1000obs",
+   "sha256": {
+    "manifest.json": "1e5d1a83f09fe1e4dc874d62f0dbd2f38b6b9555b22fcc3773043f9ff7497ee3",
+    "host.txt": "08bf056a33897284a377beb109a435d70dea08a2fc160c7e1d0a2b540ad47182",
+    "events.jsonl": "23f029fb6134a222eefab61c8cb327ea6497fb48c49086a305af8c4cf20cbde5"
+   }
+  },
+  {
+   "launch": "c3_mitt_6",
+   "shard": "lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm250obs",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-6",
+   "rows": 1,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm250obs",
+   "sha256": {
+    "results.jsonl": "6442610e419caa342c6d696e5bf2105316ee444ae9540b080d02952d7fd7fd58",
+    "manifest.json": "35ead1c454cd1af55543811993ed5dff18594297760eaa938f918d8019189796",
+    "host.txt": "a3154df61ab85cf2be190736dbc8ab5fdb957a69ee98f510af6ab0ea2fe32631",
+    "events.jsonl": "dba53e10d4f32ee21c43ec2c21228743ec9e13d82f870efdc075d5de5c4fbef4"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm250obs",
+   "verified_results_sha256": "8d1a9c648252220454a622a9a84eab8331c99385fe77953a44e7f2ca71919fab"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann0_cpo3_1e-4_p0",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-4_p0",
+   "sha256": {
+    "results.jsonl": "ac18b4427026e3250538520d5fa31dfdf5555b417f83f02e37d58d9691dfa629",
+    "manifest.json": "62aa09b08258e2d2a6770b7198d6f93457d413570d9e081e131a01f67910bc19",
+    "host.txt": "2e9e19392c0100327707767115a430f3d0c7844b04676026e01706877508dd33",
+    "events.jsonl": "49b803a23b745005d62c9b124dd56a0c014faf99d2c223d732cd1e7cb1fe2062"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-4_p0",
+   "verified_results_sha256": "3bae9cc52e118b4c4515360fadcbc63193ae36f690d1f2ff9a4cf63e40e753a5"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann0_cpo3_1e-4_p1",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 4,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-4_p1",
+   "sha256": {
+    "results.jsonl": "d98f50086729f399bbe07f2527b286574491e2bc4f73b9ba375de20f1e091dd6",
+    "manifest.json": "76c20af0cf25322a345c0446837ebc212d54fbd2d7ad112506b23a781d46c184",
+    "host.txt": "b97f9d1583c8bd0ac52077b0186d4393017ea92e462f6b4740adc575510d9c91",
+    "events.jsonl": "32de7a98ccf0b30cb569af49ba09265775f0737e95e742baecda9b88f7008ca9"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-4_p1",
+   "verified_results_sha256": "02bfd531a663f1b80edb1137a43a0f31e5bf413450f884253b50a44ccd1fc6cb"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann0_cpo3_1e-4_p2",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 7,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-4_p2",
+   "sha256": {
+    "results.jsonl": "8676cc8d33b911c429d34b4e8598a2b05af6467ccbd14df4ac5cab6e8d500f26",
+    "manifest.json": "60d389711604df1e241b25f332911f45a8dfeaa3ffc5c7a3c53cc73153af7509",
+    "host.txt": "45d12aceba1e18a7bda3eb9a374c6091a821b8a914363ce762852983548cac26",
+    "events.jsonl": "b0b93efd0f76c1e22f93cc692abbcecf8e95b4779d12bdcc63730980a157251b"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-4_p2",
+   "verified_results_sha256": "6c583ae842ab60e6d976000c934aae14a842d765c3e17c5d0640b9cfca9d0ff8"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann1_cpo3_1e-4_p0",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p0",
+   "sha256": {
+    "results.jsonl": "0ab278235017940268a06117384675a64037d0cdb4bfc079709f748d3db50fee",
+    "manifest.json": "53d666c0ceaee315a92b95bf54f7b1b8350555dac1e8f51089497d9f8331e5c1",
+    "host.txt": "15e36fa7abea86326e0f31393c259e4efff82c21c5e6b8b62d8cf66b8771c053",
+    "events.jsonl": "7f4193cea9fc1afa2bc2645c2c5ae1530e9ae3e4d7bcc7dd0a03c1dbc3d2e874"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p0",
+   "verified_results_sha256": "425ce7a39bbfc3e851ab2adace4d8fe75e5cf5b9f561c06c21a5c48f9fcf84fe"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann1_cpo3_1e-4_p1",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p1",
+   "sha256": {
+    "results.jsonl": "fd96938b83c2c2a68e8e575039fdbb6406d19585edd1cb16e0a90d89ea43091b",
+    "manifest.json": "c01130f2cef17b53c2c23bbedd6e1863950b48b9215d6d7af4f810876a4ea7f0",
+    "host.txt": "5d6c4443ba0012b1e855c36267dd315261a1ffdd43aeeb76e150a0d29dbd725f",
+    "events.jsonl": "a3d2662aa67899d4527584e87d9a37b39ebe93346d3b777555956c1ce0482e29"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p1",
+   "verified_results_sha256": "93a53161f6b5e5fcd956d5871f1f87545d2ad36a6ab1383b908d1c527c0e54c2"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann1_cpo3_1e-4_p2",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 3,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p2",
+   "sha256": {
+    "results.jsonl": "fbafd72d070904b6ceb898f69d98a39d39541310e7ecaa587a6c725d98dccb2c",
+    "manifest.json": "9bddb71448fecd17045bec1080b4beb2ad2e545c4c4c4fa6ff3943d985b104b6",
+    "host.txt": "016625015f5a83253ef651a65f1f3591a19c21c60c9f5e80d98807f5dd2b4755",
+    "events.jsonl": "70e6dd2241551888f8ecd832db398b92340d2138c0f854c951354842cf6b262d"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p2",
+   "verified_results_sha256": "6b07de7278b1c38381ece790d9d9809d04cc8aa9b6d01014097a9b57cd7050df"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann1_cpo3_1e-4_p3",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 5,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p3",
+   "sha256": {
+    "results.jsonl": "7037627f16708b7f645f8f5a56955357b2fa898c4b70d2a49ecc5b6fdc9c923a",
+    "manifest.json": "c6b653d0f2bf5a1520a93232698d7373beb625a40d66dbc88cd3ce77776784b7",
+    "host.txt": "6cd17dd79ae2e27fc31f04555e1788a5a46822712b663bf721136c79e0be55e8",
+    "events.jsonl": "e87e2063b8e6787a86c0bac810a937319969336f27f8a1da749b02a007e6abba"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-4_p3",
+   "verified_results_sha256": "832272f16cc831c0dd861a52cae300aeae9f60ce8e89770a86c52d9902f58498"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann2_cpo3_1e-4_p0",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 2,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_p0",
+   "sha256": {
+    "results.jsonl": "0047b1b4d10e05bdd167fd1ea000ccd58f2b9aed99af09378dfad3d32669b024",
+    "manifest.json": "c2f93f74e179d329404c6163cd67fe393bc19fe2ceaecba0329cfe6f198956b6",
+    "host.txt": "bcbe04da3046494809fe37d7c0824dab12887fa5f3a993cd86a24ce22e71fc24",
+    "events.jsonl": "c70e5e5af6a5c5ba7ea91feee4256f82a3160fe19f993bd3c977e40d59638d5e"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_p0",
+   "verified_results_sha256": "0b58342b2508db7830edf6af482d5544d4bbb065f559faf166c9d5d8319c6887"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann2_cpo3_1e-4_p1",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 5,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_p1",
+   "sha256": {
+    "results.jsonl": "6e042a0683db6a4cc10cd3dfcd0c8dd785b32cd7c48d4b67685653d167102717",
+    "host.txt": "266de9aa49b79b56691c32b921ab5b358391e56d055ce501a8d9f43c631c6873",
+    "events.jsonl": "9ac9877c3b3c57a72b76dbb6b4dd192eb4869d3779a5689b1785bb407b05958d"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_p1",
+   "verified_results_sha256": "69758b30e480b07e46b15b40ab217854b3df5ea2e4168c805730c05850afcb04"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann2_cpo3_1e-4_p2",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 3,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_p2",
+   "sha256": {
+    "results.jsonl": "30bf61cc2b3bff5011f59e83359a74fc322ece715d289bc273d55fe386242ca3",
+    "manifest.json": "a898ba87cfd8713024ab0af8f814b2734211b3adde1bc2e6aac334cb88070439",
+    "host.txt": "709d81b613d0a4493e625922ab6157c7f3e7a2d83ad2a1aebddf690b10f6e317",
+    "events.jsonl": "5075a7317c9924c5cfaac8a85d0770130b08298e632f1581b10a22493e2a3b4a"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_p2",
+   "verified_results_sha256": "f9fa251e006fcc892f3356967f4a27bce19ea0a3404a3dcdb459af600121baf7"
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm1000obs",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 0,
+   "out_of_memory": "L1_sixm1000obs",
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm1000obs",
+   "sha256": {
+    "manifest.json": "af6dbe1602938152fa6c8006b14609ab4563dbdc30038fed6e2c017fecf79f5c",
+    "host.txt": "3dd4482254eac2aa5627d9796ade6fb89f1159c656f85b19ebda62b10e4d88d8",
+    "events.jsonl": "3af0ad972218f2535ce9a3daf606342af118d5a4bdc41949af4b62b1caaa13d8"
+   }
+  },
+  {
+   "launch": "c3_mitt_4",
+   "shard": "lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm250obs",
+   "family": "lpbig",
+   "solver_id": "cpo3_1e-4",
+   "rows": 1,
+   "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm250obs",
+   "sha256": {
+    "results.jsonl": "e125a5782c7c534040da8766933df0bc8c88eaf929ed52f89f783dc548591fd8",
+    "manifest.json": "3d0fc2994d816610cbf8304d55700361b3815df3a22b2fd700b327ce9818449e",
+    "host.txt": "08522228c6ba800c97571de814bc83ca256f0d1580a20bc53026040c9cda23c4",
+    "events.jsonl": "04d42c962dc31e8d47f09075de45151464c2d9941a93bba117484ce0543aac85"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm250obs",
+   "verified_results_sha256": "3a96003a68e27405526a46c115d4bc306d6ef5cd7bb00932c0f95112b15e70e2"
+  },
+  {
+   "launch": "c3_infeas",
+   "shard": "infeas_netlib_infeasible_cpo3_1e-4",
+   "family": "infeas",
+   "solver_id": "cpo3_1e-4",
+   "rows": 29,
+   "run_dir": "raw_shards/scs340_cpo3/infeas_netlib_infeasible_cpo3_1e-4",
+   "sha256": {
+    "results.jsonl": "7db745ec7381a46e81a9d53cf2e76e6143a3aefa23b62f46dfda0d1ccba4f84a",
+    "manifest.json": "874224fcb4f7e76c4f56b39e920c65911ee6dd94701ed18af3bbfec26a5164c6",
+    "host.txt": "37dfe239f1135786becb5e56efb8bba8533dc91ac0a6289e32c6622deafa0ef2",
+    "events.jsonl": "0d2d48f94e6cdc4146129b013295e19f5bd8825cb1d8f486827b9301a7684519"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/infeas_netlib_infeasible_cpo3_1e-4",
+   "verified_results_sha256": "0b985935e4927ec71f57cce19a62a6b32fd3c3e713118530f83bbb42eb26b9e9"
+  },
+  {
+   "launch": "c3_infeas",
+   "shard": "infeas_netlib_infeasible_cpo3_1e-6",
+   "family": "infeas",
+   "solver_id": "cpo3_1e-6",
+   "rows": 29,
+   "run_dir": "raw_shards/scs340_cpo3/infeas_netlib_infeasible_cpo3_1e-6",
+   "sha256": {
+    "results.jsonl": "e940312e21d8acc0d1b6b37356efe8a38f01fb073d2e64a3375dd9c62f983552",
+    "manifest.json": "584c2336c053dda55a2355c62d0f63595352f1a2209cc49da811057dc1b458f2",
+    "host.txt": "897e017ead074afefd7841c05767b003d63665831a5b876722d9754743507d42",
+    "events.jsonl": "782c6bf5799b34b93c003921e2e2a8d792379f12d524659b571584c57209bbc6"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/infeas_netlib_infeasible_cpo3_1e-6",
+   "verified_results_sha256": "9edcd55bb6eae5d763fe04fb4943d6a617592054fde49383d27c1e3e9bd02634"
+  },
+  {
+   "launch": "c3_infeas",
+   "shard": "infeas_netlib_infeasible_cpo3_1e-8",
+   "family": "infeas",
+   "solver_id": "cpo3_1e-8",
+   "rows": 29,
+   "run_dir": "raw_shards/scs340_cpo3/infeas_netlib_infeasible_cpo3_1e-8",
+   "sha256": {
+    "results.jsonl": "9bd8996cfed98e9faec413e90f5b6368e55bf25f47ddbd0f9bf168d4692908ef",
+    "manifest.json": "a5cdd45ac5b925f3e5c2ecd167a4bd6d190e5069b5d9ce02635cedcbf2f09c97",
+    "host.txt": "20524a1e1df46096dd8f560a8974bf02deff9ec2973e5da9b56570a5b2cfb465",
+    "events.jsonl": "f37ba1673b7a60d676fd8ba2d4d0e8b99eaf4cdf9ed4fc85485193521ea28034"
+   },
+   "verified_dir": "verified_shards/scs340_cpo3/infeas_netlib_infeasible_cpo3_1e-8",
+   "verified_results_sha256": "5482e09e06a35fd3bba7ef6e76d21cdc3d44f24f6047c5174ebb6f5a68f6710a"
+  }
+ ],
+ "added_rows": [
+  {
+   "family": "lpbig",
+   "dataset": "mittelmann2",
+   "problem": "L1_sixm1000obs",
+   "solver_id": "cpo3_1e-6",
+   "status": "worker_error",
+   "error": "out of memory: shard lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm1000obs has no row (cpo3's 64 GiB cpo3_cpu container ran out of memory on this problem); counted as a failure, like the build's out-of-memory rows"
+  },
+  {
+   "family": "lpbig",
+   "dataset": "mittelmann2",
+   "problem": "L1_sixm1000obs",
+   "solver_id": "cpo3_1e-4",
+   "status": "worker_error",
+   "error": "out of memory: shard lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm1000obs has no row (cpo3's 64 GiB cpo3_cpu container ran out of memory on this problem); counted as a failure, like the build's out-of-memory rows"
+  }
+ ],
+ "merged": {
+  "qp": {
+   "rows": 5181,
+   "build_rows": 4867,
+   "cpo3_rows": 314,
+   "cpo3_series": {
+    "cpo3_1e-4": 157,
+    "cpo3_1e-6": 157
+   },
+   "build_merged_sha256": "733cd4ac4795697ab2db9a90755a9f0a80090164ea647865bca623c916b7e5cb",
+   "sha256": "674da802f54a13cbf816dd6844db7803da225a7f3726562d2140f149b60e099a"
+  },
+  "lp": {
+   "rows": 12390,
+   "build_rows": 11682,
+   "cpo3_rows": 708,
+   "cpo3_series": {
+    "cpo3_1e-4": 354,
+    "cpo3_1e-6": 354
+   },
+   "build_merged_sha256": "28aeb24fb91d56fafb8febdcc05bedf130a512b224d7c7fb558f10aef30aa526",
+   "sha256": "fd103fc21eb4cbfd36e9a9de07c0147e19704f1dbbfedb2d6c906b2f0e93e729"
+  },
+  "lpbig": {
+   "rows": 999,
+   "build_rows": 925,
+   "cpo3_rows": 74,
+   "cpo3_series": {
+    "cpo3_1e-4": 37,
+    "cpo3_1e-6": 37
+   },
+   "build_merged_sha256": "e2a32f8ad30e4c7a8de151746a11994e0098bef56a71844f4757ab4cd1bd95e6",
+   "sha256": "94584a052327bfb7ff71bd5059eaccc15358070a0486c52fa6fecb4efbf61aa9"
+  },
+  "infeas": {
+   "rows": 1102,
+   "build_rows": 1015,
+   "cpo3_rows": 87,
+   "cpo3_series": {
+    "cpo3_1e-4": 29,
+    "cpo3_1e-6": 29,
+    "cpo3_1e-8": 29
+   },
+   "build_merged_sha256": "89328dd6563ed3cc1750dd44fe1103eac10fb518ec347a6f89e0d57063c9d85f",
+   "sha256": "59f2d2659bbec6fdd41b1714e518ecc5daee2eb2b64fe4e44bc6a6258118ce4f"
+  }
+ },
+ "verified": {
+  "qp_1e-4": {
+   "tol": 0.001,
+   "rows": 5181,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "optimal": 154,
+     "max_iter_reached": 2,
+     "time_limit": 1
+    },
+    "cpo3_1e-6": {
+     "optimal": 152,
+     "max_iter_reached": 3,
+     "time_limit": 2
+    }
+   },
+   "sha256": "0fed02228b5eaaf4f5def4930d141b138f8059ef774638d62da7e67cd2795aab"
+  },
+  "qp_1e-5": {
+   "tol": 0.0001,
+   "rows": 5181,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "optimal": 154,
+     "max_iter_reached": 2,
+     "time_limit": 1
+    },
+    "cpo3_1e-6": {
+     "optimal": 152,
+     "max_iter_reached": 3,
+     "time_limit": 2
+    }
+   },
+   "sha256": "0559870a5cd525bf880801c93072e9a921b681a9c6332db1ccf5b7822b22b3f9"
+  },
+  "qp_1e-6": {
+   "tol": 9.999999999999999e-06,
+   "rows": 5181,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "optimal": 60,
+     "optimal_inaccurate": 94,
+     "max_iter_reached": 2,
+     "time_limit": 1
+    },
+    "cpo3_1e-6": {
+     "optimal": 152,
+     "max_iter_reached": 3,
+     "time_limit": 2
+    }
+   },
+   "sha256": "a95fb2877bb85f356e86e7bd472b3991cf6b4f11c7724be619f9dbcbca951ddd"
+  },
+  "lp_1e-4": {
+   "tol": 0.001,
+   "rows": 12390,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "optimal": 349,
+     "time_limit": 4,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-6": {
+     "optimal": 348,
+     "time_limit": 4,
+     "max_iter_reached": 2
+    }
+   },
+   "sha256": "7372383cfa723e9341c3ba4ddc00396ce9dd47ad0a6b0c70fe121c767fa708ef"
+  },
+  "lp_1e-5": {
+   "tol": 0.0001,
+   "rows": 12390,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "optimal": 349,
+     "time_limit": 4,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-6": {
+     "optimal": 348,
+     "time_limit": 4,
+     "max_iter_reached": 2
+    }
+   },
+   "sha256": "4a9b6dfa9041df2b18c387ee3945e0a6be0bdffb298c67cd217c23052966b26e"
+  },
+  "lp_1e-6": {
+   "tol": 9.999999999999999e-06,
+   "rows": 12390,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "optimal_inaccurate": 250,
+     "optimal": 99,
+     "time_limit": 4,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-6": {
+     "optimal": 348,
+     "time_limit": 4,
+     "max_iter_reached": 2
+    }
+   },
+   "sha256": "1c18ef49b31507cf2273cf195fce80d4f87612e659e913b96cc099842838ea9f"
+  },
+  "lpbig_1e-4": {
+   "tol": 0.001,
+   "rows": 999,
+   "cpo3": {
+    "cpo3_1e-6": {
+     "optimal": 28,
+     "time_limit": 7,
+     "max_iter_reached": 1,
+     "worker_error": 1
+    },
+    "cpo3_1e-4": {
+     "time_limit": 7,
+     "optimal": 28,
+     "max_iter_reached": 1,
+     "worker_error": 1
+    }
+   },
+   "sha256": "20476cd9e4b272d82ff8fcda113aaa66ea81fa7b9171e2f4e2058d69931ce3fc"
+  },
+  "lpbig_1e-5": {
+   "tol": 0.0001,
+   "rows": 999,
+   "cpo3": {
+    "cpo3_1e-6": {
+     "optimal": 26,
+     "time_limit": 8,
+     "max_iter_reached": 2,
+     "worker_error": 1
+    },
+    "cpo3_1e-4": {
+     "time_limit": 8,
+     "optimal": 27,
+     "max_iter_reached": 1,
+     "worker_error": 1
+    }
+   },
+   "sha256": "d6810bd645793140022e7717bb38d8cc079c9544e83b0408192e10d0ee2a2476"
+  },
+  "infeas_1e-4": {
+   "tol": 0.001,
+   "rows": 1102,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "primal_infeasible": 27,
+     "optimal": 1,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-6": {
+     "primal_infeasible": 27,
+     "optimal": 1,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-8": {
+     "primal_infeasible": 27,
+     "max_iter_reached": 2
+    }
+   },
+   "sha256": "8f72049115ac9fe5ff3b5d271223cc953ca405b32589017d26272ead94061708"
+  },
+  "infeas_1e-6": {
+   "tol": 9.999999999999999e-06,
+   "rows": 1102,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "primal_infeasible": 27,
+     "optimal_inaccurate": 1,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-6": {
+     "primal_infeasible": 27,
+     "optimal": 1,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-8": {
+     "primal_infeasible": 27,
+     "max_iter_reached": 2
+    }
+   },
+   "sha256": "9753828afba596bed277d558cac710bbc355773b4927cfcd548802d023816292"
+  },
+  "infeas_1e-8": {
+   "tol": 1e-07,
+   "rows": 1102,
+   "cpo3": {
+    "cpo3_1e-4": {
+     "primal_infeasible": 27,
+     "optimal_inaccurate": 1,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-6": {
+     "primal_infeasible": 27,
+     "optimal_inaccurate": 1,
+     "max_iter_reached": 1
+    },
+    "cpo3_1e-8": {
+     "primal_infeasible": 27,
+     "max_iter_reached": 2
+    }
+   },
+   "sha256": "faa1ab88aadb9051f14179d427d87af57857c571020d5a748433335b7d408a0c"
+  }
+ },
+ "figure_inputs": {
+  "infeas_1e-4": {
+   "family": "infeas",
+   "results_sha256": "a7112dad6a5e551fcfbb9ca3971d47702b67a244497c51789e52d0635d696c61",
+   "rows": 319,
+   "series": {
+    "clarabel": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 29,
+     "run": "1e-4",
+     "source": "cuopt_1e-4",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 29,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 29,
+     "run": "1e-4",
+     "source": "osqp_1e-4",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 29,
+     "run": "1e-4",
+     "source": "pdlp_1e-4",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "scs332_cpu": {
+     "rows": 29,
+     "run": "1e-4",
+     "source": "scs332_cpu_1e-4",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 29,
+     "run": "1e-4",
+     "source": "scs332_cudss_1e-4",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 29,
+     "run": "1e-4",
+     "source": "scs333_cpu_1e-4",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 29,
+     "run": "1e-4",
+     "source": "scs333_cudss_1e-4",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-4",
+     "rows": 29,
+     "run": "1e-4",
+     "use_run": null
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/infeas_1e-4/results.jsonl",
+   "source_sha256": "8f72049115ac9fe5ff3b5d271223cc953ca405b32589017d26272ead94061708",
+   "target": "1e-4",
+   "built_on": {
+    "figin": "build/figin/infeas_1e-4",
+    "results_sha256": "471f691c0b96b9a7519f1eddeee3656c52622386c268ea1acc26d29b09e5bab4"
+   }
+  },
+  "infeas_1e-6": {
+   "family": "infeas",
+   "results_sha256": "31ec23106d004d279a7bacad885165e490bb98420af45605586a79ca702cd365",
+   "rows": 319,
+   "series": {
+    "clarabel": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 29,
+     "run": "1e-6",
+     "source": "cuopt_1e-6",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 29,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 29,
+     "run": "1e-6",
+     "source": "osqp_1e-6",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 29,
+     "run": "1e-6",
+     "source": "pdlp_1e-6",
+     "use_run": null
+    },
+    "piqp_dflt_inf6": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "piqp_dflt_inf6_1e-8",
+     "use_run": "piqp_dflt_inf6=1e-8"
+    },
+    "scs332_cpu": {
+     "rows": 29,
+     "run": "1e-6",
+     "source": "scs332_cpu_1e-6",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 29,
+     "run": "1e-6",
+     "source": "scs332_cudss_1e-6",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 29,
+     "run": "1e-6",
+     "source": "scs333_cpu_1e-6",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 29,
+     "run": "1e-6",
+     "source": "scs333_cudss_1e-6",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 29,
+     "run": "1e-6",
+     "use_run": null
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/infeas_1e-6/results.jsonl",
+   "source_sha256": "9753828afba596bed277d558cac710bbc355773b4927cfcd548802d023816292",
+   "target": "1e-6",
+   "built_on": {
+    "figin": "build/figin/infeas_1e-6",
+    "results_sha256": "436afa21c85fb7fa870afb8881ca11918e92fa933dc3b6eb66b6748da7f8faea"
+   }
+  },
+  "infeas_1e-8": {
+   "family": "infeas",
+   "results_sha256": "a90c7e7b709ba6e3052cc54edde03a081bb4fbb262c5229c42c7d3017aac5c17",
+   "rows": 319,
+   "series": {
+    "clarabel": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": null
+    },
+    "cuopt": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "cuopt_1e-8",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "highs_1e-8",
+     "use_run": null
+    },
+    "osqp": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "osqp_1e-8",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "pdlp_1e-8",
+     "use_run": null
+    },
+    "piqp_dflt_inf8": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "piqp_dflt_inf8_1e-8",
+     "use_run": null
+    },
+    "scs332_cpu": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "scs332_cpu_1e-8",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "scs332_cudss_1e-8",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "scs333_cpu_1e-8",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 29,
+     "run": "1e-8",
+     "source": "scs333_cudss_1e-8",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-8",
+     "rows": 29,
+     "run": "1e-8",
+     "use_run": null
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/infeas_1e-8/results.jsonl",
+   "source_sha256": "faa1ab88aadb9051f14179d427d87af57857c571020d5a748433335b7d408a0c",
+   "target": "1e-8",
+   "built_on": {
+    "figin": "build/figin/infeas_1e-8",
+    "results_sha256": "bdbcd29ef97a684883826dcf78acddabc0502184d734437689f8a4bc211a05b4"
+   }
+  },
+  "lp_1e-4": {
+   "family": "lp",
+   "results_sha256": "5cd503c4076af12f6d8476eefd35484f5594dbb0d2553dff74e0903cccc76630",
+   "rows": 4248,
+   "series": {
+    "clarabel": {
+     "rows": 354,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "cuopt_1e-4",
+     "use_run": null
+    },
+    "cuopt_pdlp": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "cuopt_pdlp_1e-4",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 354,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "osqp_1e-4",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "pdlp_1e-4",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 354,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "scs332_cpu": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "scs332_cpu_1e-4",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "scs332_cudss_1e-4",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "scs333_cpu_1e-4",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 354,
+     "run": "1e-4",
+     "source": "scs333_cudss_1e-4",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 354,
+     "run": "1e-6",
+     "use_run": "cpo3=1e-6"
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/lp_1e-4/results.jsonl",
+   "source_sha256": "7372383cfa723e9341c3ba4ddc00396ce9dd47ad0a6b0c70fe121c767fa708ef",
+   "target": "1e-4",
+   "built_on": {
+    "figin": "build/figin/lp_1e-4",
+    "results_sha256": "17192d3f7616ab99f58e8a54762c3b8e4fb865a0a2dedf2ad79f2e3f6ba34241"
+   }
+  },
+  "lp_1e-5": {
+   "family": "lp",
+   "results_sha256": "29064f23df84059cb764300c8baa41338c29d1cfacc79b9790a9cd03abcefb08",
+   "rows": 4248,
+   "series": {
+    "clarabel": {
+     "rows": 354,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "cuopt_1e-5",
+     "use_run": null
+    },
+    "cuopt_pdlp": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "cuopt_pdlp_1e-5",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 354,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "osqp_1e-5",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "pdlp_1e-5",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 354,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "scs332_cpu": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "scs332_cpu_1e-5",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "scs332_cudss_1e-5",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "scs333_cpu_1e-5",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 354,
+     "run": "1e-5",
+     "source": "scs333_cudss_1e-5",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 354,
+     "run": "1e-6",
+     "use_run": "cpo3=1e-6"
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/lp_1e-5/results.jsonl",
+   "source_sha256": "4a9b6dfa9041df2b18c387ee3945e0a6be0bdffb298c67cd217c23052966b26e",
+   "target": "1e-5",
+   "built_on": {
+    "figin": "build/figin/lp_1e-5",
+    "results_sha256": "876a6b9f28be3c449e44f0e69df8eed6eff86c7a87a76ae1b4dc295540dc0ee1"
+   }
+  },
+  "lp_1e-6": {
+   "family": "lp",
+   "results_sha256": "214c41829050e5d3ee813d8db87ffda01b23538cf780d7bfb7c0d0ab6f8da37e",
+   "rows": 4248,
+   "series": {
+    "clarabel": {
+     "rows": 354,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "cuopt_1e-6",
+     "use_run": null
+    },
+    "cuopt_pdlp": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "cuopt_pdlp_1e-6",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 354,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "osqp_1e-6",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "pdlp_1e-6",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 354,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "scs332_cpu": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "scs332_cpu_1e-6",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "scs332_cudss_1e-6",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "scs333_cpu_1e-6",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 354,
+     "run": "1e-6",
+     "source": "scs333_cudss_1e-6",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 354,
+     "run": "1e-6",
+     "use_run": null
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/lp_1e-6/results.jsonl",
+   "source_sha256": "1c18ef49b31507cf2273cf195fce80d4f87612e659e913b96cc099842838ea9f",
+   "target": "1e-6",
+   "built_on": {
+    "figin": "build/figin/lp_1e-6",
+    "results_sha256": "57e25e2dcc4b3747db54fb74a0f1cf8f208440c2c44f8a6fb52c6cc2317ec726"
+   }
+  },
+  "lpbig_1e-4": {
+   "family": "lpbig",
+   "results_sha256": "1c1d55c3395530b4b1bfdeee98638f6f023997de1dc4881a07f81987042c93c8",
+   "rows": 444,
+   "series": {
+    "clarabel": {
+     "rows": 37,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "cuopt_1e-4",
+     "use_run": null
+    },
+    "cuopt_pdlp": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "cuopt_pdlp_1e-4",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 37,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "osqp_1e-4",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "pdlp_1e-4",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 37,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "scs332_cpu": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "scs332_cpu_1e-4",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "scs332_cudss_1e-4",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "scs333_cpu_1e-4",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 37,
+     "run": "1e-4",
+     "source": "scs333_cudss_1e-4",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 37,
+     "run": "1e-6",
+     "use_run": "cpo3=1e-6"
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/lpbig_1e-4/results.jsonl",
+   "source_sha256": "20476cd9e4b272d82ff8fcda113aaa66ea81fa7b9171e2f4e2058d69931ce3fc",
+   "target": "1e-4",
+   "built_on": {
+    "figin": "build/figin/lpbig_1e-4",
+    "results_sha256": "79660f2490ed0910e58e37839df9c9c1fb960da0474325a6a93cd6ac6a8a0546"
+   }
+  },
+  "lpbig_1e-5": {
+   "family": "lpbig",
+   "results_sha256": "4d2396c2b9c8bfd6f969e7a21e01df6636225732aab886b63800dd976ff82828",
+   "rows": 444,
+   "series": {
+    "clarabel": {
+     "rows": 37,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "cuopt_1e-5",
+     "use_run": null
+    },
+    "cuopt_pdlp": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "cuopt_pdlp_1e-5",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 37,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "osqp_1e-5",
+     "use_run": null
+    },
+    "pdlp": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "pdlp_1e-5",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 37,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "scs332_cpu": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "scs332_cpu_1e-5",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "scs332_cudss_1e-5",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "scs333_cpu_1e-5",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 37,
+     "run": "1e-5",
+     "source": "scs333_cudss_1e-5",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 37,
+     "run": "1e-6",
+     "use_run": "cpo3=1e-6"
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/lpbig_1e-5/results.jsonl",
+   "source_sha256": "d6810bd645793140022e7717bb38d8cc079c9544e83b0408192e10d0ee2a2476",
+   "target": "1e-5",
+   "built_on": {
+    "figin": "build/figin/lpbig_1e-5",
+    "results_sha256": "3656c171b11894e78cbb104f4309039d731f7f83a30c15f8ddbfb87940c457fc"
+   }
+  },
+  "qp_1e-4": {
+   "family": "qp",
+   "results_sha256": "1c4f935cd23cec061fd2db91d7caa9ca52c7a1b60efdac4139cff59bc1483988",
+   "rows": 1884,
+   "series": {
+    "clarabel": {
+     "rows": 157,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "cuopt_1e-4",
+     "use_run": null
+    },
+    "cuopt_barrier": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "cuopt_barrier_1e-4",
+     "use_run": null
+    },
+    "highs": {
+     "rows": 157,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "osqp_1e-4",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 157,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "proxqp": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "proxqp_1e-4",
+     "use_run": null
+    },
+    "scs332_cpu": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "scs332_cpu_1e-4",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "scs332_cudss_1e-4",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "scs333_cpu_1e-4",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "scs333_cudss_1e-4",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 157,
+     "run": "1e-6",
+     "use_run": "cpo3=1e-6"
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/qp_1e-4/results.jsonl",
+   "source_sha256": "0fed02228b5eaaf4f5def4930d141b138f8059ef774638d62da7e67cd2795aab",
+   "target": "1e-4",
+   "built_on": {
+    "figin": "build/figin/qp_1e-4",
+    "results_sha256": "40de923ca97dc2417e5b58b491597a959e709b2fc650befcb2c6a63850cf1d63"
+   }
+  },
+  "qp_1e-5": {
+   "family": "qp",
+   "results_sha256": "0cf0eb63877b7b5a62deab512edbbe96776fc751d7a0de95f1cdcc0567f9d70b",
+   "rows": 1884,
+   "series": {
+    "clarabel": {
+     "rows": 157,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 157,
+     "run": "1e-5",
+     "source": "cuopt_1e-5",
+     "use_run": null
+    },
+    "cuopt_barrier": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "cuopt_barrier_1e-4",
+     "use_run": "cuopt_barrier=1e-4"
+    },
+    "highs": {
+     "rows": 157,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 157,
+     "run": "1e-5",
+     "source": "osqp_1e-5",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 157,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "proxqp": {
+     "rows": 157,
+     "run": "1e-5",
+     "source": "proxqp_1e-5",
+     "use_run": null
+    },
+    "scs332_cpu": {
+     "rows": 157,
+     "run": "1e-5",
+     "source": "scs332_cpu_1e-5",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 157,
+     "run": "1e-5",
+     "source": "scs332_cudss_1e-5",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 157,
+     "run": "1e-5",
+     "source": "scs333_cpu_1e-5",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 157,
+     "run": "1e-5",
+     "source": "scs333_cudss_1e-5",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 157,
+     "run": "1e-6",
+     "use_run": "cpo3=1e-6"
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/qp_1e-5/results.jsonl",
+   "source_sha256": "0559870a5cd525bf880801c93072e9a921b681a9c6332db1ccf5b7822b22b3f9",
+   "target": "1e-5",
+   "built_on": {
+    "figin": "build/figin/qp_1e-5",
+    "results_sha256": "98025d3c16526cd9cfcad3c07af5db2e137a85dcd9f56acd9263546faf98b928"
+   }
+  },
+  "qp_1e-6": {
+   "family": "qp",
+   "results_sha256": "9055e28b13f38f2c0e3976aad1f7b0fab14d32ad0c8b086b8dfbd98f61fd3b9c",
+   "rows": 1884,
+   "series": {
+    "clarabel": {
+     "rows": 157,
+     "run": "1e-8",
+     "source": "clarabel_1e-8",
+     "use_run": "clarabel=1e-8"
+    },
+    "cuopt": {
+     "rows": 157,
+     "run": "1e-6",
+     "source": "cuopt_1e-6",
+     "use_run": null
+    },
+    "cuopt_barrier": {
+     "rows": 157,
+     "run": "1e-4",
+     "source": "cuopt_barrier_1e-4",
+     "use_run": "cuopt_barrier=1e-4"
+    },
+    "highs": {
+     "rows": 157,
+     "run": "1e-7",
+     "source": "highs_1e-7",
+     "use_run": "highs=1e-7"
+    },
+    "osqp": {
+     "rows": 157,
+     "run": "1e-6",
+     "source": "osqp_1e-6",
+     "use_run": null
+    },
+    "piqp_dflt": {
+     "rows": 157,
+     "run": "1e-8",
+     "source": "piqp_dflt_1e-8",
+     "use_run": "piqp_dflt=1e-8"
+    },
+    "proxqp": {
+     "rows": 157,
+     "run": "1e-6",
+     "source": "proxqp_1e-6",
+     "use_run": null
+    },
+    "scs332_cpu": {
+     "rows": 157,
+     "run": "1e-6",
+     "source": "scs332_cpu_1e-6",
+     "use_run": null
+    },
+    "scs332_cudss": {
+     "rows": 157,
+     "run": "1e-6",
+     "source": "scs332_cudss_1e-6",
+     "use_run": null
+    },
+    "scs333_cpu": {
+     "rows": 157,
+     "run": "1e-6",
+     "source": "scs333_cpu_1e-6",
+     "use_run": null
+    },
+    "scs333_cudss": {
+     "rows": 157,
+     "run": "1e-6",
+     "source": "scs333_cudss_1e-6",
+     "use_run": null
+    },
+    "cpo3": {
+     "source": "cpo3_1e-6",
+     "rows": 157,
+     "run": "1e-6",
+     "use_run": null
+    }
+   },
+   "size_carriers": [],
+   "source": "build_cpo3/verified/qp_1e-6/results.jsonl",
+   "source_sha256": "a95fb2877bb85f356e86e7bd472b3991cf6b4f11c7724be619f9dbcbca951ddd",
+   "target": "1e-6",
+   "built_on": {
+    "figin": "build/figin/qp_1e-6",
+    "results_sha256": "590523dab9e5f36244dac39f5013ae5ba536c806ec7ec5342381958a45b8f0d5"
+   }
+  }
+ },
+ "figure_calls": [
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig/1e-4",
+   "qp=<stage>/figin/qp_1e-4",
+   "lp=<stage>/figin/lp_1e-4",
+   "lpbig=<stage>/figin/lpbig_1e-4",
+   "sdp=<build>/figin/sdp_1e-4",
+   "--tol-tag",
+   "1e-4",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--grid",
+   "<stage>/fig/1e-4/landing_grid.png"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig/1e-5",
+   "qp=<stage>/figin/qp_1e-5",
+   "lp=<stage>/figin/lp_1e-5",
+   "lpbig=<stage>/figin/lpbig_1e-5",
+   "--tol-tag",
+   "1e-5",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--grid",
+   "<stage>/fig/1e-5/landing_grid_1e-5.png"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig/1e-6",
+   "qp=<stage>/figin/qp_1e-6",
+   "lp=<stage>/figin/lp_1e-6",
+   "sdp=<build>/figin/sdp_1e-6",
+   "--tol-tag",
+   "1e-6",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig/infeas_1e-4",
+   "infeas=<stage>/figin/infeas_1e-4",
+   "--tol-tag",
+   "1e-4",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig/infeas_1e-6",
+   "infeas=<stage>/figin/infeas_1e-6",
+   "--tol-tag",
+   "1e-6",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt_inf6=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig/infeas_1e-8",
+   "infeas=<stage>/figin/infeas_1e-8",
+   "--tol-tag",
+   "1e-8",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig/infsdp_1e-4",
+   "infsdp=<build>/figin/infsdp_1e-4",
+   "--tol-tag",
+   "1e-4",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_cpu/1e-4",
+   "qp=<stage>/figin/qp_1e-4",
+   "lp=<stage>/figin/lp_1e-4",
+   "lpbig=<stage>/figin/lpbig_1e-4",
+   "sdp=<build>/figin/sdp_1e-4",
+   "--tol-tag",
+   "1e-4",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--grid",
+   "<stage>/fig_cpu/1e-4/landing_grid.png",
+   "--exclude-solver",
+   "scs333_cudss",
+   "--exclude-solver",
+   "scs332_cudss",
+   "--exclude-solver",
+   "cuopt",
+   "--exclude-solver",
+   "cuopt_pdlp",
+   "--exclude-solver",
+   "cuopt_barrier"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_cpu/1e-5",
+   "qp=<stage>/figin/qp_1e-5",
+   "lp=<stage>/figin/lp_1e-5",
+   "lpbig=<stage>/figin/lpbig_1e-5",
+   "--tol-tag",
+   "1e-5",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--grid",
+   "<stage>/fig_cpu/1e-5/landing_grid_1e-5.png",
+   "--exclude-solver",
+   "scs333_cudss",
+   "--exclude-solver",
+   "scs332_cudss",
+   "--exclude-solver",
+   "cuopt",
+   "--exclude-solver",
+   "cuopt_pdlp",
+   "--exclude-solver",
+   "cuopt_barrier"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_cpu/1e-6",
+   "qp=<stage>/figin/qp_1e-6",
+   "lp=<stage>/figin/lp_1e-6",
+   "sdp=<build>/figin/sdp_1e-6",
+   "--tol-tag",
+   "1e-6",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--exclude-solver",
+   "scs333_cudss",
+   "--exclude-solver",
+   "scs332_cudss",
+   "--exclude-solver",
+   "cuopt",
+   "--exclude-solver",
+   "cuopt_pdlp",
+   "--exclude-solver",
+   "cuopt_barrier"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_cpu/infeas_1e-4",
+   "infeas=<stage>/figin/infeas_1e-4",
+   "--tol-tag",
+   "1e-4",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--exclude-solver",
+   "scs333_cudss",
+   "--exclude-solver",
+   "scs332_cudss",
+   "--exclude-solver",
+   "cuopt",
+   "--exclude-solver",
+   "cuopt_pdlp",
+   "--exclude-solver",
+   "cuopt_barrier"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_cpu/infeas_1e-6",
+   "infeas=<stage>/figin/infeas_1e-6",
+   "--tol-tag",
+   "1e-6",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt_inf6=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--exclude-solver",
+   "scs333_cudss",
+   "--exclude-solver",
+   "scs332_cudss",
+   "--exclude-solver",
+   "cuopt",
+   "--exclude-solver",
+   "cuopt_pdlp",
+   "--exclude-solver",
+   "cuopt_barrier"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_cpu/infeas_1e-8",
+   "infeas=<stage>/figin/infeas_1e-8",
+   "--tol-tag",
+   "1e-8",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--exclude-solver",
+   "scs333_cudss",
+   "--exclude-solver",
+   "scs332_cudss",
+   "--exclude-solver",
+   "cuopt",
+   "--exclude-solver",
+   "cuopt_pdlp",
+   "--exclude-solver",
+   "cuopt_barrier"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_cpu/infsdp_1e-4",
+   "infsdp=<build>/figin/infsdp_1e-4",
+   "--tol-tag",
+   "1e-4",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup",
+   "--exclude-solver",
+   "scs333_cudss",
+   "--exclude-solver",
+   "scs332_cudss",
+   "--exclude-solver",
+   "cuopt",
+   "--exclude-solver",
+   "cuopt_pdlp",
+   "--exclude-solver",
+   "cuopt_barrier"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_lp354/1e-4",
+   "lp=<stage>/figin/lp_1e-4",
+   "--lp-all",
+   "--tol-tag",
+   "1e-4",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_lp354/1e-5",
+   "lp=<stage>/figin/lp_1e-5",
+   "--lp-all",
+   "--tol-tag",
+   "1e-5",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ],
+  [
+   "build_tools/mkfig.py",
+   "<stage>/fig_lp354/1e-6",
+   "lp=<stage>/figin/lp_1e-6",
+   "--lp-all",
+   "--tol-tag",
+   "1e-6",
+   "--use-run",
+   "clarabel=1e-8",
+   "--use-run",
+   "piqp_dflt=1e-8",
+   "--use-run",
+   "highs=1e-7",
+   "--use-run",
+   "sdpa=1e-7",
+   "--use-run",
+   "cvxopt_dflt=1e-6",
+   "--use-run",
+   "cuopt_barrier=1e-4",
+   "--use-run",
+   "cpo3=1e-6",
+   "--exclude-solver",
+   "qtqp_mkl",
+   "--exclude-solver",
+   "qtqp_cudss",
+   "--exclude-solver",
+   "qpo3",
+   "--solved-panel",
+   "--no-size-lookup"
+  ]
+ ],
+ "figin_sha256": {
+  "infeas_1e-4": {
+   "results": "a7112dad6a5e551fcfbb9ca3971d47702b67a244497c51789e52d0635d696c61",
+   "manifest": "ac26d0b53cbc92df2b503ed9b44aa5aeea53e99d581d2ab8fea8886040d0bb6b",
+   "figin_json": "b936d707bc423da5e38a260edbf44a06b26e42a6864f3f150797e0545ebaa2b8",
+   "build_results": "471f691c0b96b9a7519f1eddeee3656c52622386c268ea1acc26d29b09e5bab4"
+  },
+  "infeas_1e-6": {
+   "results": "31ec23106d004d279a7bacad885165e490bb98420af45605586a79ca702cd365",
+   "manifest": "31379c99a68ee11eeaae8d08bd7fc91feea61181961c21d9612a5a51659f09f3",
+   "figin_json": "fda3f56e87239ae27e20366051d9a4cc22e680715626fda9a41f52a6f428b162",
+   "build_results": "436afa21c85fb7fa870afb8881ca11918e92fa933dc3b6eb66b6748da7f8faea"
+  },
+  "infeas_1e-8": {
+   "results": "a90c7e7b709ba6e3052cc54edde03a081bb4fbb262c5229c42c7d3017aac5c17",
+   "manifest": "6adcc70817516b10eddb9bfda5f48409d20df99a62c964d074b6120b8c5d537d",
+   "figin_json": "8a93e7bfc96cbcf3f529772f102ff6570c6e0e9bd31db133a99a3cc93728d8af",
+   "build_results": "bdbcd29ef97a684883826dcf78acddabc0502184d734437689f8a4bc211a05b4"
+  },
+  "lp_1e-4": {
+   "results": "5cd503c4076af12f6d8476eefd35484f5594dbb0d2553dff74e0903cccc76630",
+   "manifest": "a02c4b192fd9cc438711bab866666158ea6ddcc3a01117d63bf3bee5fa00167b",
+   "figin_json": "9109270426fa9d4d88f98392190fb76ff7bf0df7571e0ad57ce07bb44fa9d394",
+   "build_results": "17192d3f7616ab99f58e8a54762c3b8e4fb865a0a2dedf2ad79f2e3f6ba34241"
+  },
+  "lp_1e-5": {
+   "results": "29064f23df84059cb764300c8baa41338c29d1cfacc79b9790a9cd03abcefb08",
+   "manifest": "c7c713b614abdce517e4e444d4f34d05dabc400e0ce6f1b9cb8759357154cfa7",
+   "figin_json": "37064da1765b2fa3da27801bc45c3287c15617706c651b7e43fdbe56a89b4879",
+   "build_results": "876a6b9f28be3c449e44f0e69df8eed6eff86c7a87a76ae1b4dc295540dc0ee1"
+  },
+  "lp_1e-6": {
+   "results": "214c41829050e5d3ee813d8db87ffda01b23538cf780d7bfb7c0d0ab6f8da37e",
+   "manifest": "895d8a5c48d8f29204080fa399dc55dfa67946c2cddcd6d1e3e37e1cc720b355",
+   "figin_json": "11d5d116e05edc5c2c728932a9d576ee3e572a6f1c6d2ad0c42ff95bba61490c",
+   "build_results": "57e25e2dcc4b3747db54fb74a0f1cf8f208440c2c44f8a6fb52c6cc2317ec726"
+  },
+  "lpbig_1e-4": {
+   "results": "1c1d55c3395530b4b1bfdeee98638f6f023997de1dc4881a07f81987042c93c8",
+   "manifest": "f05c13bca41d7b16b15f436097c2afb6c1212c76c06827504edffa8d2ad112d8",
+   "figin_json": "8554bf18d21fa7ea2e83f1da3b8efa7a3c558dc26069d5f2ca120a974429342c",
+   "build_results": "79660f2490ed0910e58e37839df9c9c1fb960da0474325a6a93cd6ac6a8a0546"
+  },
+  "lpbig_1e-5": {
+   "results": "4d2396c2b9c8bfd6f969e7a21e01df6636225732aab886b63800dd976ff82828",
+   "manifest": "e429da9997a61762e7982df8c7fea97f628a00c4ae41c5dd14aac2e42999a16a",
+   "figin_json": "efe819c3ba023d965519b49523bd1c0ce1a8315776871a58baeb9c240557c4b8",
+   "build_results": "3656c171b11894e78cbb104f4309039d731f7f83a30c15f8ddbfb87940c457fc"
+  },
+  "qp_1e-4": {
+   "results": "1c4f935cd23cec061fd2db91d7caa9ca52c7a1b60efdac4139cff59bc1483988",
+   "manifest": "f70ef8502dcbc70bcb16b64c5bc2ec930293e7207f605942763d6f8825878f50",
+   "figin_json": "803ddeb9d45e63a76bf9dec79950a819db791afee185017053a9185bec99876e",
+   "build_results": "40de923ca97dc2417e5b58b491597a959e709b2fc650befcb2c6a63850cf1d63"
+  },
+  "qp_1e-5": {
+   "results": "0cf0eb63877b7b5a62deab512edbbe96776fc751d7a0de95f1cdcc0567f9d70b",
+   "manifest": "bb32b956ed33f88767fae9892ab8f0c305e25c2daca29a0a0740855ef256393b",
+   "figin_json": "1baa8854180941d4e3ac47da05cc166909f904b2c134ca12635b4c114336184f",
+   "build_results": "98025d3c16526cd9cfcad3c07af5db2e137a85dcd9f56acd9263546faf98b928"
+  },
+  "qp_1e-6": {
+   "results": "9055e28b13f38f2c0e3976aad1f7b0fab14d32ad0c8b086b8dfbd98f61fd3b9c",
+   "manifest": "f62d2f7790b3c179a91219d99db800869ab1f18ad3fb9a506ab9b367fc681411",
+   "figin_json": "350a97f2182b56761619aed6533149d924e9ab74bfd9b3da1043af14ece90bd4",
+   "build_results": "590523dab9e5f36244dac39f5013ae5ba536c806ec7ec5342381958a45b8f0d5"
+  }
+ },
+ "figures": {
+  "fig/1e-4": {
+   "png": 25,
+   "png_byte_equal_to_build": 6
+  },
+  "fig/1e-5": {
+   "png": 19,
+   "png_byte_equal_to_build": 0
+  },
+  "fig/1e-6": {
+   "png": 18,
+   "png_byte_equal_to_build": 6
+  },
+  "fig/infeas_1e-4": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig/infeas_1e-6": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig/infeas_1e-8": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig/infsdp_1e-4": {
+   "png": 6,
+   "png_byte_equal_to_build": 6
+  },
+  "fig_cpu/1e-4": {
+   "png": 25,
+   "png_byte_equal_to_build": 6
+  },
+  "fig_cpu/1e-5": {
+   "png": 19,
+   "png_byte_equal_to_build": 0
+  },
+  "fig_cpu/1e-6": {
+   "png": 18,
+   "png_byte_equal_to_build": 6
+  },
+  "fig_cpu/infeas_1e-4": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig_cpu/infeas_1e-6": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig_cpu/infeas_1e-8": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig_cpu/infsdp_1e-4": {
+   "png": 6,
+   "png_byte_equal_to_build": 6
+  },
+  "fig_lp354/1e-4": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig_lp354/1e-5": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  },
+  "fig_lp354/1e-6": {
+   "png": 6,
+   "png_byte_equal_to_build": 0
+  }
+ },
+ "counts": {
+  "cpo3_shards": 45,
+  "cpo3_rows": {
+   "qp": 314,
+   "lp": 708,
+   "lpbig": 74,
+   "infeas": 87
+  },
+  "merged_rows": {
+   "qp": 5181,
+   "lp": 12390,
+   "lpbig": 999,
+   "infeas": 1102
+  },
+  "added_rows": 2,
+  "figure_input_rows": {
+   "infeas_1e-4": 319,
+   "infeas_1e-6": 319,
+   "infeas_1e-8": 319,
+   "lp_1e-4": 4248,
+   "lp_1e-5": 4248,
+   "lp_1e-6": 4248,
+   "lpbig_1e-4": 444,
+   "lpbig_1e-5": 444,
+   "qp_1e-4": 1884,
+   "qp_1e-5": 1884,
+   "qp_1e-6": 1884
+  }
+ },
+ "checks": [
+  "PASS  A qp_maros_meszaros_cpo3_1e-4: 138 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A qp_maros_meszaros_cpo3_1e-6: 138 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A qp_qplib_cpo3_1e-4: 19 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A qp_qplib_cpo3_1e-6: 19 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_kennington_cpo3_1e-4: 16 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_kennington_cpo3_1e-6: 16 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-4_big6: 6 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-4_miss4: 4 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-4_p0: 78 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-4_p1: 79 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-4_p2: 78 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-6_big6: 6 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-6_miss4: 4 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-6_p0: 79 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-6_p1: 78 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_miplib_relax_cpo3_1e-6_p2: 78 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_netlib_cpo3_1e-4: 93 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lp_netlib_cpo3_1e-6: 93 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann0_cpo3_1e-6_p0: 5 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann0_cpo3_1e-6_p1: 6 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann0_cpo3_1e-6_p2: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-6_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-6_p1: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-6_p2: 4 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-6_p3: 4 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-6_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-6_p1: 5 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-6_p2: 3 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm1000obs: no row (out of memory), one-problem shard with a container record: problem L1_sixm1000obs, 19 container blocks in host.txt",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm250obs: 1 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann0_cpo3_1e-4_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann0_cpo3_1e-4_p1: 4 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann0_cpo3_1e-4_p2: 7 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-4_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-4_p1: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-4_p2: 3 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann1_cpo3_1e-4_p3: 5 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-4_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-4_p1: 5 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-4_p2: 3 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm1000obs: no row (out of memory), one-problem shard with a container record: problem L1_sixm1000obs, 10 container blocks in host.txt",
+  "PASS  A lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm250obs: 1 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A infeas_netlib_infeasible_cpo3_1e-4: 29 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A infeas_netlib_infeasible_cpo3_1e-6: 29 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  A infeas_netlib_infeasible_cpo3_1e-8: 29 rows, solver id, datasets, time limit, cpo3 commit, threads",
+  "PASS  B merged/qp: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []",
+  "PASS  B merged/qp: the build's 4867 rows first, byte for byte",
+  "PASS  B merged/qp: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6'] each one row per problem of the family's 157: series without exactly the family's problems: {}",
+  "PASS  B merged/lp: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []",
+  "PASS  B merged/lp: the build's 11682 rows first, byte for byte",
+  "PASS  B merged/lp: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6'] each one row per problem of the family's 354: series without exactly the family's problems: {}",
+  "PASS  B merged/lpbig: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []",
+  "PASS  B merged/lpbig: the build's 925 rows first, byte for byte",
+  "PASS  B merged/lpbig: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6'] each one row per problem of the family's 37: series without exactly the family's problems: {}",
+  "PASS  B merged/infeas: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []",
+  "PASS  B merged/infeas: the build's 1015 rows first, byte for byte",
+  "PASS  B merged/infeas: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6', 'cpo3_1e-8'] each one row per problem of the family's 29: series without exactly the family's problems: {}",
+  "PASS  C verified/qp_1e-4: every row that is not cpo3's byte for byte the build's: 4867 rows",
+  "PASS  C verified/qp_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 157 of 157 rows",
+  "PASS  C verified/qp_1e-5: every row that is not cpo3's byte for byte the build's: 4867 rows",
+  "PASS  C verified/qp_1e-6: every row that is not cpo3's byte for byte the build's: 4867 rows",
+  "PASS  C verified/qp_1e-6: every cpo3_1e-6 row has the status the per-shard verification gave it (same tolerance): 157 of 157 rows",
+  "PASS  C verified/lp_1e-4: every row that is not cpo3's byte for byte the build's: 11682 rows",
+  "PASS  C verified/lp_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 354 of 354 rows",
+  "PASS  C verified/lp_1e-5: every row that is not cpo3's byte for byte the build's: 11682 rows",
+  "PASS  C verified/lp_1e-6: every row that is not cpo3's byte for byte the build's: 11682 rows",
+  "PASS  C verified/lp_1e-6: every cpo3_1e-6 row has the status the per-shard verification gave it (same tolerance): 354 of 354 rows",
+  "PASS  C verified/lpbig_1e-4: every row that is not cpo3's byte for byte the build's: 925 rows",
+  "PASS  C verified/lpbig_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 36 of 36 rows",
+  "PASS  C verified/lpbig_1e-4: the added out-of-memory rows, and only they, are there, each still worker_error: 2 rows (L1_sixm1000obs cpo3_1e-4, L1_sixm1000obs cpo3_1e-6)",
+  "PASS  C verified/lpbig_1e-5: every row that is not cpo3's byte for byte the build's: 925 rows",
+  "PASS  C verified/lpbig_1e-5: the added out-of-memory rows, and only they, are there, each still worker_error: 2 rows (L1_sixm1000obs cpo3_1e-4, L1_sixm1000obs cpo3_1e-6)",
+  "PASS  C verified/infeas_1e-4: every row that is not cpo3's byte for byte the build's: 1015 rows",
+  "PASS  C verified/infeas_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 29 of 29 rows",
+  "PASS  C verified/infeas_1e-6: every row that is not cpo3's byte for byte the build's: 1015 rows",
+  "PASS  C verified/infeas_1e-6: every cpo3_1e-6 row has the status the per-shard verification gave it (same tolerance): 29 of 29 rows",
+  "PASS  C verified/infeas_1e-8: every row that is not cpo3's byte for byte the build's: 1015 rows",
+  "PASS  C verified/infeas_1e-8: every cpo3_1e-8 row has the status the per-shard verification gave it (same tolerance): 29 of 29 rows",
+  "PASS  D0 figin/infeas_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family infeas, target 1e-4, 290 rows",
+  "PASS  D0 figin/infeas_1e-4: cpo3_1e-4 has one row per problem of the family's 29: 29 rows, 29 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/infeas_1e-4: exactly one cpo3 series in the input, cpo3_1e-4: found ['cpo3_1e-4']",
+  "PASS  D0 figin/infeas_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-4; differ: []",
+  "PASS  D0 figin/infeas_1e-4: for fig/ every problem's size is the one the build's input gives it: 29 problems compared",
+  "PASS  D0 figin/infeas_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-4; differ: []",
+  "PASS  D0 figin/infeas_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 29 problems compared",
+  "PASS  D0 figin/infeas_1e-6: the build's figure input is the one its figin.json records (family, target, sha256): family infeas, target 1e-6, 290 rows",
+  "PASS  D0 figin/infeas_1e-6: cpo3_1e-6 has one row per problem of the family's 29: 29 rows, 29 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/infeas_1e-6: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/infeas_1e-6: for fig/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-6; differ: []",
+  "PASS  D0 figin/infeas_1e-6: for fig/ every problem's size is the one the build's input gives it: 29 problems compared",
+  "PASS  D0 figin/infeas_1e-6: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-6; differ: []",
+  "PASS  D0 figin/infeas_1e-6: for fig_cpu/ every problem's size is the one the build's input gives it: 29 problems compared",
+  "PASS  D0 figin/infeas_1e-8: the build's figure input is the one its figin.json records (family, target, sha256): family infeas, target 1e-8, 290 rows",
+  "PASS  D0 figin/infeas_1e-8: cpo3_1e-8 has one row per problem of the family's 29: 29 rows, 29 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/infeas_1e-8: exactly one cpo3 series in the input, cpo3_1e-8: found ['cpo3_1e-8']",
+  "PASS  D0 figin/infeas_1e-8: for fig/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-8; differ: []",
+  "PASS  D0 figin/infeas_1e-8: for fig/ every problem's size is the one the build's input gives it: 29 problems compared",
+  "PASS  D0 figin/infeas_1e-8: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-8; differ: []",
+  "PASS  D0 figin/infeas_1e-8: for fig_cpu/ every problem's size is the one the build's input gives it: 29 problems compared",
+  "PASS  D0 figin/lp_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family lp, target 1e-4, 3894 rows",
+  "PASS  D0 figin/lp_1e-4: cpo3_1e-6 has one row per problem of the family's 354: 354 rows, 354 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/lp_1e-4: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/lp_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-4; differ: []",
+  "PASS  D0 figin/lp_1e-4: for fig/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-4; differ: []",
+  "PASS  D0 figin/lp_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-4: for fig_lp354/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-4; differ: []",
+  "PASS  D0 figin/lp_1e-4: for fig_lp354/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-5: the build's figure input is the one its figin.json records (family, target, sha256): family lp, target 1e-5, 3894 rows",
+  "PASS  D0 figin/lp_1e-5: cpo3_1e-6 has one row per problem of the family's 354: 354 rows, 354 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/lp_1e-5: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/lp_1e-5: for fig/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-5; differ: []",
+  "PASS  D0 figin/lp_1e-5: for fig/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-5: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-5; differ: []",
+  "PASS  D0 figin/lp_1e-5: for fig_cpu/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-5: for fig_lp354/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-5; differ: []",
+  "PASS  D0 figin/lp_1e-5: for fig_lp354/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-6: the build's figure input is the one its figin.json records (family, target, sha256): family lp, target 1e-6, 3894 rows",
+  "PASS  D0 figin/lp_1e-6: cpo3_1e-6 has one row per problem of the family's 354: 354 rows, 354 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/lp_1e-6: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/lp_1e-6: for fig/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-6; differ: []",
+  "PASS  D0 figin/lp_1e-6: for fig/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-6: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-6; differ: []",
+  "PASS  D0 figin/lp_1e-6: for fig_cpu/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lp_1e-6: for fig_lp354/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-6; differ: []",
+  "PASS  D0 figin/lp_1e-6: for fig_lp354/ every problem's size is the one the build's input gives it: 354 problems compared",
+  "PASS  D0 figin/lpbig_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family lpbig, target 1e-4, 407 rows",
+  "PASS  D0 figin/lpbig_1e-4: cpo3_1e-6 has one row per problem of the family's 37: 37 rows, 37 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/lpbig_1e-4: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/lpbig_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-4; differ: []",
+  "PASS  D0 figin/lpbig_1e-4: for fig/ every problem's size is the one the build's input gives it: 37 problems compared",
+  "PASS  D0 figin/lpbig_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-4; differ: []",
+  "PASS  D0 figin/lpbig_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 37 problems compared",
+  "PASS  D0 figin/lpbig_1e-5: the build's figure input is the one its figin.json records (family, target, sha256): family lpbig, target 1e-5, 407 rows",
+  "PASS  D0 figin/lpbig_1e-5: cpo3_1e-6 has one row per problem of the family's 37: 37 rows, 37 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/lpbig_1e-5: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/lpbig_1e-5: for fig/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-5; differ: []",
+  "PASS  D0 figin/lpbig_1e-5: for fig/ every problem's size is the one the build's input gives it: 37 problems compared",
+  "PASS  D0 figin/lpbig_1e-5: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-5; differ: []",
+  "PASS  D0 figin/lpbig_1e-5: for fig_cpu/ every problem's size is the one the build's input gives it: 37 problems compared",
+  "PASS  D0 figin/qp_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family qp, target 1e-4, 1727 rows",
+  "PASS  D0 figin/qp_1e-4: cpo3_1e-6 has one row per problem of the family's 157: 157 rows, 157 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/qp_1e-4: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/qp_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-4; differ: []",
+  "PASS  D0 figin/qp_1e-4: for fig/ every problem's size is the one the build's input gives it: 157 problems compared",
+  "PASS  D0 figin/qp_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-4; differ: []",
+  "PASS  D0 figin/qp_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 157 problems compared",
+  "PASS  D0 figin/qp_1e-5: the build's figure input is the one its figin.json records (family, target, sha256): family qp, target 1e-5, 1727 rows",
+  "PASS  D0 figin/qp_1e-5: cpo3_1e-6 has one row per problem of the family's 157: 157 rows, 157 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/qp_1e-5: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/qp_1e-5: for fig/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-5; differ: []",
+  "PASS  D0 figin/qp_1e-5: for fig/ every problem's size is the one the build's input gives it: 157 problems compared",
+  "PASS  D0 figin/qp_1e-5: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-5; differ: []",
+  "PASS  D0 figin/qp_1e-5: for fig_cpu/ every problem's size is the one the build's input gives it: 157 problems compared",
+  "PASS  D0 figin/qp_1e-6: the build's figure input is the one its figin.json records (family, target, sha256): family qp, target 1e-6, 1727 rows",
+  "PASS  D0 figin/qp_1e-6: cpo3_1e-6 has one row per problem of the family's 157: 157 rows, 157 problems, 0 of the build's input's problems missing",
+  "PASS  D0 figin/qp_1e-6: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']",
+  "PASS  D0 figin/qp_1e-6: for fig/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-6; differ: []",
+  "PASS  D0 figin/qp_1e-6: for fig/ every problem's size is the one the build's input gives it: 157 problems compared",
+  "PASS  D0 figin/qp_1e-6: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-6; differ: []",
+  "PASS  D0 figin/qp_1e-6: for fig_cpu/ every problem's size is the one the build's input gives it: 157 problems compared",
+  "PASS  E figin/infeas_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 1019205 bytes",
+  "PASS  E figin/infeas_1e-4/results.jsonl: after it, only cpo3_1e-4, one row per problem: 29 rows of ['cpo3_1e-4']",
+  "PASS  E figin/infeas_1e-4/manifest.json: the build's",
+  "PASS  E figin/infeas_1e-6/results.jsonl: starts with the build's figure input, byte for byte: 1025189 bytes",
+  "PASS  E figin/infeas_1e-6/results.jsonl: after it, only cpo3_1e-6, one row per problem: 29 rows of ['cpo3_1e-6']",
+  "PASS  E figin/infeas_1e-6/manifest.json: the build's",
+  "PASS  E figin/infeas_1e-8/results.jsonl: starts with the build's figure input, byte for byte: 1022019 bytes",
+  "PASS  E figin/infeas_1e-8/results.jsonl: after it, only cpo3_1e-8, one row per problem: 29 rows of ['cpo3_1e-8']",
+  "PASS  E figin/infeas_1e-8/manifest.json: the build's",
+  "PASS  E figin/lp_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 14709442 bytes",
+  "PASS  E figin/lp_1e-4/results.jsonl: after it, only cpo3_1e-6, one row per problem: 354 rows of ['cpo3_1e-6']",
+  "PASS  E figin/lp_1e-4/manifest.json: the build's",
+  "PASS  E figin/lp_1e-5/results.jsonl: starts with the build's figure input, byte for byte: 14721861 bytes",
+  "PASS  E figin/lp_1e-5/results.jsonl: after it, only cpo3_1e-6, one row per problem: 354 rows of ['cpo3_1e-6']",
+  "PASS  E figin/lp_1e-5/manifest.json: the build's",
+  "PASS  E figin/lp_1e-6/results.jsonl: starts with the build's figure input, byte for byte: 14796584 bytes",
+  "PASS  E figin/lp_1e-6/results.jsonl: after it, only cpo3_1e-6, one row per problem: 354 rows of ['cpo3_1e-6']",
+  "PASS  E figin/lp_1e-6/manifest.json: the build's",
+  "PASS  E figin/lpbig_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 1428075 bytes",
+  "PASS  E figin/lpbig_1e-4/results.jsonl: after it, only cpo3_1e-6, one row per problem: 37 rows of ['cpo3_1e-6']",
+  "PASS  E figin/lpbig_1e-4/manifest.json: the build's",
+  "PASS  E figin/lpbig_1e-5/results.jsonl: starts with the build's figure input, byte for byte: 1435835 bytes",
+  "PASS  E figin/lpbig_1e-5/results.jsonl: after it, only cpo3_1e-6, one row per problem: 37 rows of ['cpo3_1e-6']",
+  "PASS  E figin/lpbig_1e-5/manifest.json: the build's",
+  "PASS  E figin/qp_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 6443492 bytes",
+  "PASS  E figin/qp_1e-4/results.jsonl: after it, only cpo3_1e-6, one row per problem: 157 rows of ['cpo3_1e-6']",
+  "PASS  E figin/qp_1e-4/manifest.json: the build's",
+  "PASS  E figin/qp_1e-5/results.jsonl: starts with the build's figure input, byte for byte: 6447403 bytes",
+  "PASS  E figin/qp_1e-5/results.jsonl: after it, only cpo3_1e-6, one row per problem: 157 rows of ['cpo3_1e-6']",
+  "PASS  E figin/qp_1e-5/manifest.json: the build's",
+  "PASS  E figin/qp_1e-6/results.jsonl: starts with the build's figure input, byte for byte: 6476439 bytes",
+  "PASS  E figin/qp_1e-6/results.jsonl: after it, only cpo3_1e-6, one row per problem: 157 rows of ['cpo3_1e-6']",
+  "PASS  E figin/qp_1e-6/manifest.json: the build's",
+  "PASS  E fig/1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows",
+  "PASS  E fig/1e-5/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows",
+  "PASS  E fig/1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 4 cpo3 rows",
+  "PASS  E fig/infeas_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig/infeas_1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig/infeas_1e-8/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig/infsdp_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 0 cpo3 rows",
+  "PASS  E fig_cpu/1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows",
+  "PASS  E fig_cpu/1e-5/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows",
+  "PASS  E fig_cpu/1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 4 cpo3 rows",
+  "PASS  E fig_cpu/infeas_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig_cpu/infeas_1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig_cpu/infeas_1e-8/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig_cpu/infsdp_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 0 cpo3 rows",
+  "PASS  E fig_lp354/1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig_lp354/1e-5/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig_lp354/1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows",
+  "PASS  E fig/1e-4: the build's file names",
+  "PASS  E fig/1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 80 rows; in the same order: True",
+  "PASS  E fig/1e-4/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig/1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 40 rows; in the same order: True",
+  "PASS  E fig/1e-4/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig/1e-5: the build's file names",
+  "PASS  E fig/1e-5/geomean_summary.csv: every row that is not cpo3's equals the build's: 66 rows; in the same order: True",
+  "PASS  E fig/1e-5/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig/1e-5/verification_summary.csv: every row that is not cpo3's equals the build's: 33 rows; in the same order: True",
+  "PASS  E fig/1e-5/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig/1e-6: the build's file names",
+  "PASS  E fig/1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 58 rows; in the same order: True",
+  "PASS  E fig/1e-6/geomean_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']",
+  "PASS  E fig/1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 29 rows; in the same order: True",
+  "PASS  E fig/1e-6/verification_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']",
+  "PASS  E fig/infeas_1e-4: the build's file names",
+  "PASS  E fig/infeas_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 20 rows; in the same order: True",
+  "PASS  E fig/infeas_1e-4/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig/infeas_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True",
+  "PASS  E fig/infeas_1e-4/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig/infeas_1e-6: the build's file names",
+  "PASS  E fig/infeas_1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 20 rows; in the same order: True",
+  "PASS  E fig/infeas_1e-6/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig/infeas_1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True",
+  "PASS  E fig/infeas_1e-6/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig/infeas_1e-8: the build's file names",
+  "PASS  E fig/infeas_1e-8/geomean_summary.csv: every row that is not cpo3's equals the build's: 20 rows; in the same order: True",
+  "PASS  E fig/infeas_1e-8/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig/infeas_1e-8/verification_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True",
+  "PASS  E fig/infeas_1e-8/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig/infsdp_1e-4: the build's file names",
+  "PASS  E fig/infsdp_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True",
+  "PASS  E fig/infsdp_1e-4/geomean_summary.csv: cpo3 rows on exactly no family: found []",
+  "PASS  E fig/infsdp_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True",
+  "PASS  E fig/infsdp_1e-4/verification_summary.csv: cpo3 rows on exactly no family: found []",
+  "PASS  E fig_cpu/1e-4: the build's file names",
+  "PASS  E fig_cpu/1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 52 rows; in the same order: True",
+  "PASS  E fig_cpu/1e-4/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig_cpu/1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 26 rows; in the same order: True",
+  "PASS  E fig_cpu/1e-4/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig_cpu/1e-5: the build's file names",
+  "PASS  E fig_cpu/1e-5/geomean_summary.csv: every row that is not cpo3's equals the build's: 42 rows; in the same order: True",
+  "PASS  E fig_cpu/1e-5/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig_cpu/1e-5/verification_summary.csv: every row that is not cpo3's equals the build's: 21 rows; in the same order: True",
+  "PASS  E fig_cpu/1e-5/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']",
+  "PASS  E fig_cpu/1e-6: the build's file names",
+  "PASS  E fig_cpu/1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 38 rows; in the same order: True",
+  "PASS  E fig_cpu/1e-6/geomean_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']",
+  "PASS  E fig_cpu/1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 19 rows; in the same order: True",
+  "PASS  E fig_cpu/1e-6/verification_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']",
+  "PASS  E fig_cpu/infeas_1e-4: the build's file names",
+  "PASS  E fig_cpu/infeas_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True",
+  "PASS  E fig_cpu/infeas_1e-4/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig_cpu/infeas_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True",
+  "PASS  E fig_cpu/infeas_1e-4/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig_cpu/infeas_1e-6: the build's file names",
+  "PASS  E fig_cpu/infeas_1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True",
+  "PASS  E fig_cpu/infeas_1e-6/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig_cpu/infeas_1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True",
+  "PASS  E fig_cpu/infeas_1e-6/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig_cpu/infeas_1e-8: the build's file names",
+  "PASS  E fig_cpu/infeas_1e-8/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True",
+  "PASS  E fig_cpu/infeas_1e-8/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig_cpu/infeas_1e-8/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True",
+  "PASS  E fig_cpu/infeas_1e-8/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']",
+  "PASS  E fig_cpu/infsdp_1e-4: the build's file names",
+  "PASS  E fig_cpu/infsdp_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True",
+  "PASS  E fig_cpu/infsdp_1e-4/geomean_summary.csv: cpo3 rows on exactly no family: found []",
+  "PASS  E fig_cpu/infsdp_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 5 rows; in the same order: True",
+  "PASS  E fig_cpu/infsdp_1e-4/verification_summary.csv: cpo3 rows on exactly no family: found []",
+  "PASS  E fig_lp354/1e-4: the build's file names",
+  "PASS  E fig_lp354/1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 22 rows; in the same order: True",
+  "PASS  E fig_lp354/1e-4/geomean_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']",
+  "PASS  E fig_lp354/1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 11 rows; in the same order: True",
+  "PASS  E fig_lp354/1e-4/verification_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']",
+  "PASS  E fig_lp354/1e-5: the build's file names",
+  "PASS  E fig_lp354/1e-5/geomean_summary.csv: every row that is not cpo3's equals the build's: 22 rows; in the same order: True",
+  "PASS  E fig_lp354/1e-5/geomean_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']",
+  "PASS  E fig_lp354/1e-5/verification_summary.csv: every row that is not cpo3's equals the build's: 11 rows; in the same order: True",
+  "PASS  E fig_lp354/1e-5/verification_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']",
+  "PASS  E fig_lp354/1e-6: the build's file names",
+  "PASS  E fig_lp354/1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 22 rows; in the same order: True",
+  "PASS  E fig_lp354/1e-6/geomean_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']",
+  "PASS  E fig_lp354/1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 11 rows; in the same order: True",
+  "PASS  E fig_lp354/1e-6/verification_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']"
+ ]
+}

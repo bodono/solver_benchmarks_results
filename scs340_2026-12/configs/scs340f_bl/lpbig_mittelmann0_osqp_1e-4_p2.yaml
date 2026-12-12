@@ -1,0 +1,29 @@
+run:
+  name: lpbig_mittelmann0_osqp_1e-4_p2
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann0
+    include:
+    - bdry2
+    - chromaticindex1024-7
+    - ex10
+    - graph40-40
+    - neos-3025225
+    - neos-5251015
+    - qap15
+    - scpm1
+    - supportcase19
+solvers:
+- id: osqp_1e-4
+  solver: osqp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    max_iter: 1000000
+    time_limit: 1800.0
+    eps_prim_inf: 0.0001
+    eps_dual_inf: 0.0001

@@ -1,0 +1,28 @@
+run:
+  name: lpbig_mittelmann1_cpo3_1e-4_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann1
+    include:
+    - datt256_lp
+    - irish-electricity
+    - neos-5052403-cygnet
+    - physiciansched3-3
+    - supportcase10
+solvers:
+- id: cpo3_1e-4
+  solver: cpo3
+  settings:
+    tol_feas: 0.0001
+    tol_gap_abs: 0.0001
+    tol_gap_rel: 0.0001
+    max_iters: 200
+    time_limit: 1800.0
+    verbose: false
+    tol_infeas_abs: 0.0001
+    tol_infeas_rel: 1.0e-08
+    threads: 1

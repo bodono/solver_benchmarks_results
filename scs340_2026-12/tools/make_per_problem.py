@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Write per_problem/*.csv: per problem, each solver run's wall-clock time and KKT-verified status.
 
-Usage: python3 -I -B tools/make_per_problem.py BUILD_DIR OUT_DIR
+Usage: python3 -I -B tools/make_per_problem.py BUILD_DIR OUT_DIR [--cpo3 CPO3_DIR]
 
 BUILD_DIR is the build directory: `build/` in the release archive. It reads BUILD_DIR/verified/<family>_<target>/
-results.jsonl, the family's rows verified by the harness at 10 x the target (status = the verified status). One
+results.jsonl, the family's rows verified by the harness at 10 x the target (status = the verified status). With
+--cpo3 (the cpo3 stage, `build_cpo3/` in the release archive), a family the stage verified again with cpo3's rows
+(qp, lp, Mittelmann, Netlib infeasible) is read from CPO3_DIR/verified/<family>_<target>/ instead: the build's rows
+byte for byte, then cpo3's, so those files gain cpo3's columns and nothing else changes. One
 CSV per verified copy: dataset, problem, n, m, nnz_a, nnz_p, one time column per solver id (run_time_seconds,
 3 decimals), then one status column per solver id (<solver id>_status). Every solver id of the family has a column,
 whatever run the figures show it from. The 1.01 x time-limit rule of the figures is not applied here: a verified
@@ -47,12 +50,23 @@ def table(results):
 
 
 def main():
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    cpo3 = None
+    if "--cpo3" in args:
+        i = args.index("--cpo3")
+        if i + 1 >= len(args):
+            raise SystemExit(__doc__)
+        cpo3 = Path(args[i + 1])
+        del args[i:i + 2]
+    if len(args) != 2:
         raise SystemExit(__doc__)
-    build, out = Path(sys.argv[1]), Path(sys.argv[2])
+    build, out = Path(args[0]), Path(args[1])
     out.mkdir(parents=True, exist_ok=True)
     for name, vdir in SETS:
-        probs, solvers = table(build / "verified" / vdir / "results.jsonl")
+        src = build / "verified" / vdir / "results.jsonl"
+        if cpo3 is not None and (cpo3 / "verified" / vdir / "results.jsonl").is_file():
+            src = cpo3 / "verified" / vdir / "results.jsonl"
+        probs, solvers = table(src)
         with open(out / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(["dataset", "problem", *SIZE, *solvers, *[s + "_status" for s in solvers]])

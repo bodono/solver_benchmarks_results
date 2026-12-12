@@ -1,8 +1,8 @@
 # Solver benchmark campaign, December 2026 (SCS 3.4.0)
 
-SCS 3.4.0 and SCS 3.3.2 (each on the CPU with MKL Pardiso and on the GPU with cuDSS), Clarabel, CVXOPT, cuOpt, HiGHS, OSQP, PDLP (OR-Tools), PIQP, ProxQP and SDPA on standard QP, LP, SDP and infeasible test sets, run on Modal from 2026-12-01 to 2026-12-10. Every solver ran on the same hardware: the CPU solvers with 4 threads on AMD EPYC Zen 3 hosts (cpu family 25 model 1), the GPU solvers (SCS with cuDSS, cuOpt) on an NVIDIA A100-SXM4-80GB with a Zen 3 host; a container on other hardware handed its job back, and each container's CPU, GPU and solver versions are recorded with its rows. Every row was produced in this campaign, for every solver; nothing is carried over from November.
+SCS 3.4.0 and SCS 3.3.2 (each on the CPU with MKL Pardiso and on the GPU with cuDSS), Clarabel, cpo3, CVXOPT, cuOpt, HiGHS, OSQP, PDLP (OR-Tools), PIQP, ProxQP and SDPA on standard QP, LP, SDP and infeasible test sets, run on Modal from 2026-12-01 to 2026-12-12 (cpo3 on 2026-12-11; see [cpo3](#cpo3)). Every solver ran on the same hardware: the CPU solvers in 4-thread containers on AMD EPYC Zen 3 hosts (cpu family 25 model 1; cpo3 with its `threads` setting at 1), the GPU solvers (SCS with cuDSS, cuOpt) on an NVIDIA A100-SXM4-80GB with a Zen 3 host; a container on other hardware handed its job back, and each container's CPU, GPU and solver versions are recorded with its rows. Every row was produced in this campaign, for every solver; nothing is carried over from November.
 
-Every solve is re-verified from the problem data against the KKT conditions at ten times the plot's target tolerance (an infeasibility claim needs a verified certificate), so a "solve" below means a verified solution, whatever the solver reported; time- or iteration-limited points that pass the check count as solves, and raw solver statuses are never used. A solve whose run time exceeds 1.01 x the time limit counts as a failure. Times are shifted geometric means of wall-clock time (shift 10 s), with each failure charged three times the time limit. Each solver ran with the same general settings on every problem, infeasibility detection on; only the tolerance varies. Every run is held to the plot's target, but some solvers are shown from another of their runs: Clarabel, PIQP, SDPA and CVXOPT from their 1e-6 runs (Clarabel from its 1e-8 run on SDP), HiGHS from its 1e-7 run, and PDLP and ProxQP from their 1e-5 runs at 1e-4 and their 1e-6 runs at 1e-5 where they have one; on the Netlib infeasible LPs only Clarabel, PIQP and HiGHS, at 1e-4 and 1e-6. SCS, OSQP and cuOpt are always from the run at the plot's tolerance. The "runs" column of each table names the run of each column. Each SCS version ran once per problem and tolerance, so run-to-run noise is not measured: a difference of a few solves, or a few percent of time, may be noise.
+Every solve is re-verified from the problem data against the KKT conditions at ten times the plot's target tolerance (an infeasibility claim needs a verified certificate), so a "solve" below means a verified solution, whatever the solver reported; time- or iteration-limited points that pass the check count as solves, and raw solver statuses are never used. A solve whose run time exceeds 1.01 x the time limit counts as a failure. Times are shifted geometric means of wall-clock time (shift 10 s), with each failure charged three times the time limit. Each run used the same general settings on every problem, infeasibility detection on; across a solver's runs only the tolerance varies. Every run is held to the plot's target. First-order solvers (SCS, OSQP, ProxQP, PDLP and cuOpt with its method forced to PDLP) are shown from their run at the plot's target; SCS, OSQP and ProxQP have their iteration limits raised to 10^6. Interior-point and simplex solvers are shown from their runs at their defaults, which for Clarabel (1e-8), PIQP, HiGHS (1e-7), SDPA (1e-7) and CVXOPT are at least as tight as every optimality target; cuOpt with its method forced to barrier ran once on the QPs, at its default tolerances, and that run is shown at every QP target. cpo3, which has no run at its defaults on these sets, is shown from its 1e-6 run (see [cpo3](#cpo3)). Certificate tolerances are at the tighter of the target and the solver's default. On the Netlib infeasible LPs, PIQP is shown from its default run at 1e-4 and from its runs with the infeasibility tolerance at 1e-6 and 1e-8 at those targets; HiGHS from its 1e-7 run at 1e-4 and 1e-6 and from its 1e-8 run at 1e-8; cpo3 from its run at each target; and Clarabel from its default run throughout. cuOpt in its default concurrent mode, which races several methods on an LP, is shown in `figures/all/` and `figures/lp354/` as "cuOpt concurrent (GPU)"; the SCS documentation shows cuOpt only with its method forced. The "runs" column of each table names the run of each column. Each SCS version ran once per problem and tolerance, so run-to-run noise is not measured: a difference of a few solves, or a few percent of time, may be noise.
 
 See [MANIFEST.md](MANIFEST.md) for versions, commits, hardware, the re-runs and every check; [CHECKS.txt](CHECKS.txt) for the checks of this folder. The earlier campaigns have errata: [`../scs332_2026-11/ERRATA.md`](../scs332_2026-11/ERRATA.md) (November 2026, SCS 3.3.2) and [`../scs33_2026-09/ERRATA.md`](../scs33_2026-09/ERRATA.md) (September 2026, SCS 3.3.1).
 
@@ -10,14 +10,14 @@ Table cells read *verified solves / problems · shifted geometric mean time*. "L
 
 ## Two harness fixes in this campaign
 
-- **QPLIB objectives** ([bodono/solver_benchmarks#162](https://github.com/bodono/solver_benchmarks/pull/162)). The harness's QPLIB loader counted every listed off-diagonal entry of the objective matrix twice; qplib.zib.de counts each once. 8 of the 19 QPLIB instances list such entries (8515, 8559, 8567, 8790, 8792, 8845, 8906 and 8991). Every solver was run again on the 8 at every tolerance with the fixed loader (shards with the suffix `_d60`), and those rows are the ones used here. Posed the old way, 8559 and 8567 were copies of the Maros-Meszaros problems CVXQP1_L and CVXQP3_L, and 8515 was nonconvex; posed as on qplib.zib.de they are the QPLIB problems.
-- **cuOpt free rows** ([bodono/solver_benchmarks#161](https://github.com/bodono/solver_benchmarks/pull/161)). The cuOpt adapter passed cuOpt constraint rows with no finite bound, and cuOpt stopped with a numerical error at iteration 0 on each of the 46 QPs that have one. cuOpt was run again on those 46 at every tolerance with the fixed adapter (shards with the suffix `_fr`): it verifies all 46 at every tolerance, and its QP counts go from 108 / 108 / 106 to 154 / 154 / 152 of 157 at 1e-4 / 1e-5 / 1e-6.
+- **QPLIB objectives** ([bodono/solver_benchmarks#162](https://github.com/bodono/solver_benchmarks/pull/162)). The harness's QPLIB loader counted every listed off-diagonal entry of the objective matrix twice; qplib.zib.de counts each once. 8 of the 19 QPLIB instances list such entries (8515, 8559, 8567, 8790, 8792, 8845, 8906 and 8991). Every solver was run again on the 8 at every tolerance with the fixed loader (shards with the suffix `_d60`), and those rows are the ones used here. The runs added later (the interior-point solvers' default runs, cuOpt with its method forced, and cpo3) used the fixed loader from the start. Posed the old way, 8559 and 8567 were copies of the Maros-Meszaros problems CVXQP1_L and CVXQP3_L, and 8515 was nonconvex; posed as on qplib.zib.de they are the QPLIB problems.
+- **cuOpt free rows** ([bodono/solver_benchmarks#161](https://github.com/bodono/solver_benchmarks/pull/161)). The cuOpt adapter passed cuOpt constraint rows with no finite bound, and cuOpt stopped with a numerical error at iteration 0 on each of the 46 QPs that have one. cuOpt was run again on those 46 at every tolerance with the fixed adapter (shards with the suffix `_fr`): it verifies all 46 at every tolerance, and its QP counts go from 108 / 108 / 106 to 154 / 154 / 152 of 157 at 1e-4 / 1e-5 / 1e-6. cuOpt's runs with its method forced (barrier on the QPs, PDLP on the LPs and the Mittelmann set) ran later with the fixed adapter.
 
 Both defects also affect the September and November campaigns; their errata (linked above) bound the effect on those folders. [MANIFEST.md](MANIFEST.md) gives the re-run shards, their checksums and the one setting deviation (Clarabel's `tol_infeas_rel` on 16 QPLIB rows, shown not to change them).
 
 ## Headline
 
-The headline figures of the SCS documentation's benchmarks page (SCS 3.4.0 and every other solver): the largest quartile of the QPs (40 problems) and of the LPs (89 of the 354), and the Mittelmann LP set (37), at 1e-4 and then at 1e-5. Each panel pairs a performance profile with the shifted geometric mean time.
+The headline figures of the SCS documentation's benchmarks page (SCS 3.4.0 and every other solver but cpo3, with cuOpt only with its method forced; cpo3 is in the QP, LP, Mittelmann and Netlib-infeasible tables and figures below): the largest quartile of the QPs (40 problems) and of the LPs (89 of the 354), and the Mittelmann LP set (37), at 1e-4 and then at 1e-5. Each row shows a performance profile, the verified solves and the shifted geometric mean time.
 
 ![headline 1e-4](figures/docs/1e-4/landing_grid.png)
 
@@ -44,15 +44,17 @@ Maros-Meszaros (138) and QPLIB continuous convex (19): 157 problems, 300 s limit
 <!-- table:qp -->
 | Solver | runs | 1e-4, all | 1e-4, largest quartile | 1e-5, all | 1e-5, largest quartile | 1e-6, all | 1e-6, largest quartile |
 |---|---|---|---|---|---|---|---|
-| cuOpt (GPU) | 1e-4 / 1e-5 / 1e-6 | 154/157 · 1.28 s | 38/40 · 3.64 s | 154/157 · 1.28 s | 38/40 · 3.67 s | 152/157 · 1.89 s | 37/40 · 5.08 s |
-| PIQP | 1e-6 | 153/157 · 2.55 s | 37/40 · 11.6 s | 153/157 · 2.55 s | 37/40 · 11.6 s | 153/157 · 2.55 s | 37/40 · 11.6 s |
-| Clarabel | 1e-6 | 152/157 · 2.84 s | 37/40 · 10.9 s | 152/157 · 2.84 s | 37/40 · 10.9 s | 149/157 · 3.75 s | 35/40 · 14.4 s |
+| cuOpt concurrent (GPU) | 1e-4 / 1e-5 / 1e-6 | 154/157 · 1.28 s | 38/40 · 3.64 s | 154/157 · 1.28 s | 38/40 · 3.67 s | 152/157 · 1.89 s | 37/40 · 5.08 s |
+| cuOpt barrier (GPU) | 1e-4 | 154/157 · 1.28 s | 38/40 · 3.64 s | 154/157 · 1.28 s | 38/40 · 3.64 s | 153/157 · 1.61 s | 38/40 · 3.64 s |
+| cpo3 | 1e-6 | 152/157 · 2.02 s | 36/40 · 8.28 s | 152/157 · 2.02 s | 36/40 · 8.28 s | 152/157 · 2.02 s | 36/40 · 8.28 s |
+| PIQP default | 1e-8 | 152/157 · 2.75 s | 36/40 · 13.0 s | 152/157 · 2.75 s | 36/40 · 13.0 s | 152/157 · 2.75 s | 36/40 · 13.0 s |
+| Clarabel | 1e-8 | 152/157 · 2.95 s | 37/40 · 11.5 s | 152/157 · 2.95 s | 37/40 · 11.5 s | 151/157 · 3.29 s | 36/40 · 13.8 s |
 | SCS 3.4.0 (CPU, MKL Pardiso) | 1e-4 / 1e-5 / 1e-6 | 152/157 · 3.48 s | 39/40 · 8.32 s | 151/157 · 4.72 s | 38/40 · 12.0 s | 148/157 · 6.09 s | 35/40 · 16.4 s |
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 / 1e-5 / 1e-6 | 152/157 · 3.59 s | 39/40 · 7.44 s | 151/157 · 4.47 s | 38/40 · 9.59 s | 148/157 · 6.15 s | 35/40 · 14.2 s |
 | SCS 3.3.2 (GPU, cuDSS) | 1e-4 / 1e-5 / 1e-6 | 150/157 · 5.26 s | 40/40 · 8.00 s | 146/157 · 6.91 s | 36/40 · 14.5 s | 145/157 · 7.73 s | 35/40 · 14.5 s |
 | SCS 3.3.2 (CPU, MKL Pardiso) | 1e-4 / 1e-5 / 1e-6 | 149/157 · 5.64 s | 38/40 · 12.3 s | 145/157 · 7.47 s | 36/40 · 16.1 s | 142/157 · 9.48 s | 32/40 · 26.0 s |
 | OSQP | 1e-4 / 1e-5 / 1e-6 | 140/157 · 9.70 s | 31/40 · 31.9 s | 137/157 · 12.7 s | 31/40 · 37.0 s | 126/157 · 23.8 s | 31/40 · 41.9 s |
-| ProxQP | 1e-5 / 1e-6 / 1e-6 | 113/157 · 33.7 s | 17/40 · 185 s | 118/157 · 28.2 s | 16/40 · 205 s | 113/157 · 33.1 s | 15/40 · 224 s |
+| ProxQP | 1e-4 / 1e-5 / 1e-6 | 116/157 · 30.0 s | 17/40 · 182 s | 112/157 · 34.9 s | 17/40 · 185 s | 113/157 · 33.1 s | 15/40 · 224 s |
 | HiGHS | 1e-7 | 105/157 · 50.6 s | 12/40 · 363 s | 96/157 · 60.7 s | 9/40 · 412 s | 87/157 · 79.0 s | 8/40 · 459 s |
 <!-- /table:qp -->
 
@@ -78,21 +80,23 @@ Maros-Meszaros (138) and QPLIB continuous convex (19): 157 problems, 300 s limit
 
 ## Linear programs
 
-Netlib feasible (93), Kennington (16) and MIPLIB 2017 relaxations (245): 354 problems, 300 s limit. The table and figures count all 354, as the SCS documentation does; the LP plots of `figures/all/` and `figures/cpu/` show 349, because the figure script's default leaves out the 5 MIPLIB instances that are only on the first version of the benchmark list.
+Netlib feasible (93), Kennington (16) and MIPLIB 2017 relaxations (245): 354 problems, 300 s limit. The table and figures count all 354, as the SCS documentation does; the LP plots of `figures/all/` and `figures/cpu/` show 349, because the figure script's default leaves out the 5 MIPLIB instances that are only on the first version of the benchmark list. cuOpt with its method forced to PDLP (on these LPs and on the Mittelmann set) is scored on the constraint duals it returns, as every solver is scored on what it returns. The harness gives cuOpt each variable bound as a constraint row, so the multiplier of an active bound has to come back as a constraint dual; in cuOpt 26.10.1 the bundled presolver's postsolve can leave such a multiplier in the variables' reduced costs instead, and those answers then fail the dual residual check (the SCS documentation's note on cuOpt gives the counts).
 
 <!-- table:lp -->
 | Solver | runs | 1e-4, all | 1e-4, largest quartile | 1e-5, all | 1e-5, largest quartile | 1e-6, all | 1e-6, largest quartile |
 |---|---|---|---|---|---|---|---|
+| cpo3 | 1e-6 | 348/354 · 3.14 s | 83/89 · 16.4 s | 348/354 · 3.14 s | 83/89 · 16.4 s | 348/354 · 3.14 s | 83/89 · 16.4 s |
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 / 1e-5 / 1e-6 | 344/354 · 5.33 s | 85/89 · 18.5 s | 341/354 · 7.29 s | 82/89 · 25.0 s | 333/354 · 9.81 s | 77/89 · 36.8 s |
 | HiGHS | 1e-7 | 341/354 · 5.28 s | 76/89 · 32.4 s | 341/354 · 5.28 s | 76/89 · 32.4 s | 341/354 · 5.28 s | 76/89 · 32.4 s |
 | SCS 3.4.0 (CPU, MKL Pardiso) | 1e-4 / 1e-5 / 1e-6 | 341/354 · 6.32 s | 82/89 · 26.3 s | 337/354 · 8.47 s | 79/89 · 37.8 s | 331/354 · 10.8 s | 75/89 · 46.8 s |
 | SCS 3.3.2 (GPU, cuDSS) | 1e-4 / 1e-5 / 1e-6 | 338/354 · 5.77 s | 82/89 · 18.7 s | 332/354 · 8.04 s | 81/89 · 24.0 s | 324/354 · 10.8 s | 76/89 · 33.4 s |
 | SCS 3.3.2 (CPU, MKL Pardiso) | 1e-4 / 1e-5 / 1e-6 | 336/354 · 6.83 s | 80/89 · 27.8 s | 328/354 · 9.07 s | 75/89 · 39.0 s | 318/354 · 12.9 s | 70/89 · 53.1 s |
-| Clarabel | 1e-6 | 334/354 · 9.04 s | 74/89 · 60.6 s | 326/354 · 10.8 s | 70/89 · 71.9 s | 320/354 · 12.1 s | 68/89 · 75.7 s |
-| PIQP | 1e-6 | 317/354 · 9.57 s | 62/89 · 55.0 s | 309/354 · 11.5 s | 61/89 · 57.3 s | 292/354 · 16.0 s | 53/89 · 85.1 s |
-| PDLP (OR-Tools) | 1e-5 / 1e-6 / 1e-6 | 305/354 · 23.9 s | 55/89 · 134 s | 291/354 · 30.0 s | 51/89 · 162 s | 266/354 · 38.8 s | 40/89 · 225 s |
-| cuOpt (GPU) | 1e-4 / 1e-5 / 1e-6 | 298/354 · 11.5 s | 52/89 · 63.8 s | 291/354 · 13.3 s | 48/89 · 77.3 s | 282/354 · 16.1 s | 42/89 · 108 s |
+| Clarabel | 1e-8 | 335/354 · 8.74 s | 73/89 · 62.4 s | 334/354 · 8.98 s | 73/89 · 62.4 s | 329/354 · 10.1 s | 72/89 · 64.6 s |
+| PIQP default | 1e-8 | 322/354 · 8.55 s | 61/89 · 56.2 s | 319/354 · 9.12 s | 60/89 · 58.2 s | 315/354 · 9.92 s | 58/89 · 62.7 s |
+| cuOpt concurrent (GPU) | 1e-4 / 1e-5 / 1e-6 | 298/354 · 11.5 s | 52/89 · 63.8 s | 291/354 · 13.3 s | 48/89 · 77.3 s | 282/354 · 16.1 s | 42/89 · 108 s |
+| PDLP (OR-Tools) | 1e-4 / 1e-5 / 1e-6 | 285/354 · 25.7 s | 45/89 · 157 s | 267/354 · 36.2 s | 39/89 · 213 s | 266/354 · 38.8 s | 40/89 · 225 s |
 | OSQP | 1e-4 / 1e-5 / 1e-6 | 263/354 · 41.9 s | 44/89 · 223 s | 222/354 · 73.2 s | 33/89 · 346 s | 178/354 · 129 s | 20/89 · 470 s |
+| cuOpt PDLP (GPU) | 1e-4 / 1e-5 / 1e-6 | 212/354 · 55.5 s | 47/89 · 89.4 s | 224/354 · 47.0 s | 52/89 · 68.5 s | 239/354 · 38.6 s | 51/89 · 75.3 s |
 <!-- /table:lp -->
 
 1e-4, all problems:
@@ -117,20 +121,23 @@ Netlib feasible (93), Kennington (16) and MIPLIB 2017 relaxations (245): 354 pro
 
 ## Large linear programs: the Mittelmann set
 
-Hans Mittelmann's LP benchmark set: 37 problems, 1800 s limit. The runner's clock for a worker started before the problem was loaded, so loading counted against the limit. Loading took long enough to matter only on a few of these problems: on Dual2_5000 and dlr2 a run could be stopped before it had used its full 1800 s, and possibly on L2CTA3D and thk_48. The rows stand as recorded; the harness gives later campaigns the full limit ([bodono/solver_benchmarks#158](https://github.com/bodono/solver_benchmarks/pull/158)).
+Hans Mittelmann's LP benchmark set: 37 problems, 1800 s limit. The runner's clock for a worker started before the problem was loaded, so loading counted against the limit. Loading took long enough to matter only on a few of these problems: on Dual2_5000 and dlr2 a run could be stopped before it had used its full 1800 s, and possibly on L2CTA3D and thk_48. The rows stand as recorded; the harness gives later campaigns the full limit ([bodono/solver_benchmarks#158](https://github.com/bodono/solver_benchmarks/pull/158)). The runs added later on this set (Clarabel and PIQP at their defaults, OSQP, and cuOpt with its method forced to PDLP) ran on the same runner as the earlier rows, so loading counted against their limit too; cpo3's rows, run on a later harness, had the full limit ([cpo3](#cpo3)). OSQP ran on this set at 1e-4 and 1e-5. Five one-problem runs have no row because their container ran out of its 64 GiB of memory; each counts as a failure, through a row added in `merged/mittelmann/` that says so: Clarabel on L1_sixm250obs at 1e-4 and on L1_sixm1000obs at 1e-6 and at its 1e-8 default, and cpo3 on L1_sixm1000obs at 1e-4 and 1e-6.
 
 <!-- table:mittelmann -->
 | Solver | runs | 1e-4, all | 1e-4, largest quartile | 1e-5, all | 1e-5, largest quartile |
 |---|---|---|---|---|---|
 | SCS 3.3.2 (GPU, cuDSS) | 1e-4 / 1e-5 | 30/37 · 152 s | 5/10 · 1216 s | 26/37 · 264 s | 3/10 · 1681 s |
+| cpo3 | 1e-6 | 28/37 · 274 s | 4/10 · 1639 s | 26/37 · 293 s | 4/10 · 1639 s |
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 / 1e-5 | 27/37 · 178 s | 3/10 · 1599 s | 25/37 · 253 s | 3/10 · 1718 s |
 | SCS 3.4.0 (CPU, MKL Pardiso) | 1e-4 / 1e-5 | 27/37 · 228 s | 3/10 · 2312 s | 25/37 · 336 s | 3/10 · 2529 s |
 | SCS 3.3.2 (CPU, MKL Pardiso) | 1e-4 / 1e-5 | 27/37 · 238 s | 4/10 · 2014 s | 24/37 · 391 s | 3/10 · 2553 s |
-| cuOpt (GPU) | 1e-4 / 1e-5 | 25/37 · 110 s | 5/10 · 418 s | 16/37 · 412 s | 3/10 · 1150 s |
-| Clarabel | 1e-6 | 21/37 · 672 s | 2/10 · 3355 s | 21/37 · 672 s | 2/10 · 3355 s |
-| PDLP (OR-Tools) | 1e-5 | 21/37 · 676 s | 2/10 · 4200 s | 14/37 · 1207 s | 1/10 · 4686 s |
+| cuOpt concurrent (GPU) | 1e-4 / 1e-5 | 25/37 · 110 s | 5/10 · 418 s | 16/37 · 412 s | 3/10 · 1150 s |
+| cuOpt PDLP (GPU) | 1e-4 / 1e-5 | 24/37 · 123 s | 6/10 · 241 s | 21/37 · 202 s | 4/10 · 701 s |
+| Clarabel | 1e-8 | 21/37 · 743 s | 2/10 · 3454 s | 21/37 · 743 s | 2/10 · 3454 s |
+| PDLP (OR-Tools) | 1e-4 / 1e-5 | 18/37 · 739 s | 2/10 · 3847 s | 14/37 · 1207 s | 1/10 · 4686 s |
+| OSQP | 1e-4 / 1e-5 | 17/37 · 1146 s | 1/10 · 4490 s | 14/37 · 1673 s | 1/10 · 4839 s |
 | HiGHS | 1e-7 | 15/37 · 1697 s | 1/10 · 3509 s | 15/37 · 1697 s | 1/10 · 3509 s |
-| PIQP | 1e-6 | 11/37 · 1684 s | 1/10 · 3990 s | 10/37 · 1743 s | 1/10 · 3990 s |
+| PIQP default | 1e-8 | 12/37 · 1384 s | 1/10 · 3841 s | 12/37 · 1384 s | 1/10 · 3841 s |
 <!-- /table:mittelmann -->
 
 1e-4, all problems:
@@ -143,7 +150,7 @@ Hans Mittelmann's LP benchmark set: 37 problems, 1800 s limit. The runner's cloc
 
 ## Semidefinite programs
 
-SDPLIB (88) and the Mittelmann SDPs (6): 94 problems, 900 s limit. SCS 3.4.0's rows here are from core `9e403685`, its rows on the other sets from core `afb60b25` (MANIFEST.md). CVXOPT ran at its 1e-7 default feasibility tolerance.
+SDPLIB (88) and the Mittelmann SDPs (6): 94 problems, 900 s limit. SCS 3.4.0's rows here are from core `9e403685`, its rows on the other sets from core `afb60b25` (MANIFEST.md). Clarabel, SDPA and CVXOPT are shown from their runs at their defaults (Clarabel 1e-8; SDPA 1e-7; CVXOPT abstol 1e-7, reltol 1e-6, feastol 1e-7); their runs at 1e-4 and 1e-6 (CVXOPT's with its default 1e-7 feasibility tolerance) are in `merged/`.
 
 <!-- table:sdp -->
 | Solver | runs | 1e-4, all | 1e-4, largest quartile | 1e-6, all | 1e-6, largest quartile |
@@ -152,9 +159,9 @@ SDPLIB (88) and the Mittelmann SDPs (6): 94 problems, 900 s limit. SCS 3.4.0's r
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 / 1e-6 | 83/94 · 55.9 s | 19/24 · 332 s | 65/94 · 180 s | 10/24 · 1455 s |
 | SCS 3.3.2 (CPU, MKL Pardiso) | 1e-4 / 1e-6 | 83/94 · 62.7 s | 19/24 · 409 s | 60/94 · 190 s | 10/24 · 1350 s |
 | SCS 3.3.2 (GPU, cuDSS) | 1e-4 / 1e-6 | 81/94 · 74.3 s | 19/24 · 451 s | 54/94 · 282 s | 8/24 · 1731 s |
-| SDPA | 1e-6 | 75/94 · 36.7 s | 20/24 · 46.7 s | 68/94 · 60.5 s | 20/24 · 46.7 s |
 | Clarabel | 1e-8 | 71/94 · 61.9 s | 12/24 · 288 s | 69/94 · 68.3 s | 11/24 · 319 s |
-| CVXOPT | 1e-6 | 66/94 · 104 s | 19/24 · 118 s | 66/94 · 104 s | 19/24 · 118 s |
+| CVXOPT default | 1e-6 | 67/94 · 102 s | 19/24 · 117 s | 67/94 · 102 s | 19/24 · 117 s |
+| SDPA | 1e-7 | 61/94 · 93.2 s | 15/24 · 144 s | 60/94 · 99.1 s | 15/24 · 144 s |
 <!-- /table:sdp -->
 
 1e-4, all problems:
@@ -167,7 +174,7 @@ SDPLIB (88) and the Mittelmann SDPs (6): 94 problems, 900 s limit. SCS 3.4.0's r
 
 ## Infeasible problems
 
-A solve is a verified infeasibility certificate, checked from the problem data at ten times the target. cuOpt's interface exposes no infeasibility certificate, so its infeasibility claims cannot be verified and it scores 0 by rule (it reported infeasibility on 23 of the 29 Netlib problems at each tolerance); the SCS documentation leaves it off these figures.
+A solve is a verified infeasibility certificate, checked from the problem data at ten times the target. cuOpt's interface exposes no infeasibility certificate, so its infeasibility claims cannot be verified and it scores 0 by rule (it reported infeasibility on 23 of the 29 Netlib problems at each tolerance); only its concurrent mode ran on these problems, and the SCS documentation, which shows cuOpt only with its method forced, leaves it off its infeasibility figures and table.
 
 ### Netlib infeasible LPs
 
@@ -176,55 +183,57 @@ A solve is a verified infeasibility certificate, checked from the problem data a
 <!-- table:infeas -->
 | Solver | runs | 1e-4, all | 1e-6, all | 1e-8, all |
 |---|---|---|---|---|
-| Clarabel | 1e-6 / 1e-6 / 1e-8 | 27/29 · 3.90 s | 27/29 · 3.90 s | 23/29 · 15.9 s |
+| cpo3 | 1e-4 / 1e-6 / 1e-8 | 27/29 · 3.66 s | 27/29 · 3.66 s | 27/29 · 3.66 s |
+| PIQP default | 1e-8 / 1e-8, inf tol 1e-6 / 1e-8, inf tol 1e-8 | 27/29 · 3.77 s | 24/29 · 12.0 s | 18/29 · 45.7 s |
+| Clarabel | 1e-8 | 27/29 · 3.92 s | 27/29 · 3.92 s | 23/29 · 15.9 s |
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 / 1e-6 / 1e-8 | 27/29 · 5.26 s | 26/29 · 6.28 s | 27/29 · 5.45 s |
 | SCS 3.4.0 (CPU, MKL Pardiso) | 1e-4 / 1e-6 / 1e-8 | 26/29 · 6.15 s | 26/29 · 6.14 s | 26/29 · 6.13 s |
 | HiGHS | 1e-7 / 1e-7 / 1e-8 | 25/29 · 9.10 s | 25/29 · 9.10 s | 24/29 · 13.0 s |
 | SCS 3.3.2 (CPU, MKL Pardiso) | 1e-4 / 1e-6 / 1e-8 | 25/29 · 9.18 s | 26/29 · 7.00 s | 26/29 · 7.45 s |
 | SCS 3.3.2 (GPU, cuDSS) | 1e-4 / 1e-6 / 1e-8 | 25/29 · 9.39 s | 26/29 · 6.98 s | 26/29 · 7.26 s |
-| PIQP | 1e-6 / 1e-6 / 1e-8 | 24/29 · 12.0 s | 23/29 · 15.7 s | 21/29 · 25.5 s |
 | PDLP (OR-Tools) | 1e-4 / 1e-6 / 1e-8 | 24/29 · 30.5 s | 24/29 · 30.6 s | 24/29 · 30.8 s |
 | OSQP | 1e-4 / 1e-6 / 1e-8 | 16/29 · 72.1 s | 17/29 · 64.9 s | 15/29 · 88.8 s |
-| cuOpt (GPU) | 1e-4 / 1e-6 / 1e-8 | 0/29 · 900 s | 0/29 · 900 s | 0/29 · 900 s |
+| cuOpt concurrent (GPU) | 1e-4 / 1e-6 / 1e-8 | 0/29 · 900 s | 0/29 · 900 s | 0/29 · 900 s |
 <!-- /table:infeas -->
 
 ![infeasibility 1e-8](figures/all/infeas_1e-8/infeas_1e-8_pair.png)
 
 ### SDPLIB infeasible SDPs
 
-4 problems, 900 s limit, at a target of 1e-4 (checked at 1e-3). `figures/all/` shows every solver from its 1e-4 run:
+4 problems, 900 s limit, at a target of 1e-4 (checked at 1e-3). Every figure set shows SCS from its 1e-4 runs and Clarabel, SDPA and CVXOPT from their default runs, the runs of their SDP rows (`figures/docs/` leaves out SCS 3.3.2):
 
 <!-- table:infsdp -->
 | Solver | runs | 1e-4, all |
 |---|---|---|
 | SCS 3.4.0 (CPU, MKL Pardiso) | 1e-4 | 4/4 · 0.01 s |
 | SCS 3.3.2 (CPU, MKL Pardiso) | 1e-4 | 4/4 · 0.01 s |
-| SDPA | 1e-4 | 4/4 · 0.02 s |
+| SDPA | 1e-7 | 4/4 · 0.02 s |
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 | 4/4 · 0.03 s |
 | SCS 3.3.2 (GPU, cuDSS) | 1e-4 | 4/4 · 0.06 s |
-| Clarabel | 1e-4 | 4/4 · 0.14 s |
-| CVXOPT | 1e-4 | 4/4 · 0.16 s |
+| Clarabel | 1e-8 | 4/4 · 0.13 s |
+| CVXOPT default | 1e-6 | 4/4 · 0.17 s |
 <!-- /table:infsdp -->
 
-The SCS documentation's table and `figures/docs/` show SCS 3.4.0 from its 1e-4 runs, Clarabel from its 1e-8 run and SDPA and CVXOPT from their 1e-6 runs, the runs of their SDP rows:
+## cpo3
 
-<!-- table:infsdp_docs -->
-| Solver | runs | 1e-4, all |
-|---|---|---|
-| SCS (CPU, MKL Pardiso) | 1e-4 | 4/4 · 0.01 s |
-| SDPA | 1e-6 | 4/4 · 0.02 s |
-| SCS (GPU, cuDSS) | 1e-4 | 4/4 · 0.03 s |
-| Clarabel | 1e-8 | 4/4 · 0.13 s |
-| CVXOPT | 1e-6 | 4/4 · 0.17 s |
-<!-- /table:infsdp_docs -->
+cpo3 (`cpo3-org/cpo3`, main at commit `3d20e201`, version string 0.0.1, built on Modal from that commit; each row records the commit) ran on the QP, LP, Mittelmann and Netlib infeasible sets, in its own containers with the same 4-thread cap on the same host type. It has no positive semidefinite cone, so it did not run on the SDPs or the SDPLIB infeasible SDPs.
+
+- **Settings**: the feasibility and gap tolerances (`tol_feas`, `tol_gap_abs`, `tol_gap_rel`) at the run's tolerance (as the harness sets Clarabel's), `max_iters` 200 (cpo3's default is 100), and each infeasibility-certificate tolerance at the tighter of the run's tolerance and cpo3's default (`tol_infeas_abs` at the run's tolerance, `tol_infeas_rel` 1e-8). The same settings on every problem.
+- **Runs**: 1e-4 and 1e-6 on the QPs, the LPs and the Mittelmann set; 1e-4, 1e-6 and 1e-8 on the Netlib infeasible LPs. On the QPs, LPs and Mittelmann set the tables and figures show cpo3 from its 1e-6 run, the tightest it ran there, held to each plot's target; on the Netlib infeasible LPs from its run at each target, whose certificate tolerances are the tighter of the target and cpo3's default. Its other runs are in `merged/` and `per_problem/`.
+- **Threads**: cpo3's `threads` setting was 1 in every run, inside the containers' 4-thread cap. Before the runs, cpo3 solved 10 problems at 1 and at 4 threads (at 1e-6, in the same container kinds as its runs); on the 8 chosen in advance to decide, both settings gave the same verified solves, and 1 thread took 0.36 and 0.38 of the 4-thread time on the two container sizes' problems (time-weighted; 0.37 combined). The rows are in [`evidence/cpo3_threads/rows.tsv`](evidence/cpo3_threads/rows.tsv).
+- **Clock**: cpo3 ran on a later harness ([bodono/solver_benchmarks#164](https://github.com/bodono/solver_benchmarks/pull/164), cpo3's build from a commit), which includes [#158](https://github.com/bodono/solver_benchmarks/pull/158): its clock starts when the solve starts. The other solvers' rows ran on the harness whose clock included loading the problem (see the Mittelmann set above). With a 300 s limit loading matters little; on the Mittelmann set cpo3 had its full 1800 s on the few problems where loading took long (Dual2_5000 and dlr2, possibly L2CTA3D and thk_48), and the other solvers did not.
+
+<!-- table:cpo3_run -->
+cpo3: 1,181 rows in 45 shards (5 launches), 73 containers, first started 2026-12-11T10:43:23Z, last ended 2026-12-11T17:14:55Z; host types 25/1, container threads 4, exit statuses 0, none (none: a container with no end line, stopped from outside, by preemption or by running out of memory); 2 one-problem shards have no row, out of memory (L1_sixm1000obs at 1e-6, L1_sixm1000obs at 1e-4), each counted as a failure (`records/cpo3_shards.tsv`).
+<!-- /table:cpo3_run -->
 
 ## What is in this folder
 
-- [`merged/<family>/`](merged/): `results.jsonl` (every solve: all solvers, all tolerances, one row per dataset, problem and solver id, with the harness's own KKT or certificate residuals) and `manifest.json`, for `qp`, `lp`, `mittelmann`, `sdp`, `infeas` (Netlib infeasible) and `infsdp` (SDPLIB infeasible). Each is a run directory of the harness; the build's verified copies (`build/verified/<family>_<target>/` in the release archive) are these rows checked by the harness's `kkt_verify` at ten times each target, with promotion.
-- [`figures/`](figures/): the build's four figure sets, each with its `geomean_summary.csv` and `verification_summary.csv` per plot: `docs/` (the SCS documentation's figures: SCS 3.4.0 and every other solver, all 354 LPs, bars ordered by verified solves), `all/` (every series, SCS 3.3.2 included), `cpu/` (the CPU series only) and `lp354/` (every series on all 354 LPs).
-- [`tables/docs/`](tables/docs/): the reStructuredText tables of the SCS documentation and the values behind them; [`tables/build/`](tables/build/): the build's summary (`SUMMARY.md`, `summary.csv`), its checks (`CHECKS.txt`: 159 passed, 0 failed) and its assembly record (`assembly.json`: every source shard with its sha256).
+- [`merged/<family>/`](merged/): `results.jsonl` (every solve: all solvers, all tolerances, one row per dataset, problem and solver id, with the harness's own KKT or certificate residuals) and `manifest.json`, for `qp`, `lp`, `mittelmann`, `sdp`, `infeas` (Netlib infeasible) and `infsdp` (SDPLIB infeasible). Each is a run directory of the harness; the verified copies in the release archive are these rows checked by the harness's `kkt_verify` at ten times each target, with promotion: `build/verified/<family>_<target>/` holds the build's, and for `qp`, `lp`, `mittelmann` and `infeas`, whose rows here include cpo3's, `build_cpo3/verified/<family>_<target>/` holds the build's verified rows byte for byte followed by cpo3's (`mittelmann` is `lpbig` in both).
+- [`figures/`](figures/): four figure sets, each with its `geomean_summary.csv` and `verification_summary.csv` per plot. Every figure pairs a performance profile with two bar charts, the verified solves and the shifted geometric mean time. `docs/`: the SCS documentation's figures, the build's as built (SCS 3.4.0 and every other solver but cpo3, cuOpt only with its method forced, all 354 LPs, bars ordered by verified solves). `all/`: every series, SCS 3.3.2 and cpo3 included, and cuOpt both with its method forced ("cuOpt PDLP (GPU)", "cuOpt barrier (GPU)") and in its default concurrent mode ("cuOpt concurrent (GPU)"). `cpu/`: the CPU series of `all/` (no SCS with cuDSS and no cuOpt). `lp354/`: every series of `all/` on all 354 LPs. `all/`, `cpu/` and `lp354/` are drawn with the build's calls and cpo3 added; every number in them that is not cpo3's is the build's ([`tables/cpo3/`](tables/cpo3/): the cpo3 stage's record and checks). The scripts that drew them are in the release archive: `build_tools/build.py` wrote the figure inputs (`build/figin/`), and `build_tools/run_all.sh` drew the figures from them through `build_tools/mkfig.py` and the harness's `make_figures.py` (also here, `tools/harness_a3343b36/make_figures.py`); the cpo3 stage's figure inputs are in `build_cpo3/figin/` and its calls in `tools/build_cpo3.py`.
+- [`tables/docs/`](tables/docs/): the tables of the SCS documentation's benchmarks page as they are on the page, one reStructuredText list-table per file, and `fill_log.json`, every number the page was filled with and the build file it was read from (`docs_tables/fill.py` in the release archive writes it again from `build/fig_docs/` and `build/figin/`); [`tables/build/`](tables/build/): the build's summary (`SUMMARY.md`, `summary.csv`), its checks (`CHECKS.txt`: 187 passed, 0 failed) and its assembly record (`assembly.json`: every source shard with its sha256). They are the build's, from before cpo3's rows were added: its check that `merged/` holds no cpo3 id is about the build's rows.
 - [`per_problem/`](per_problem/): one CSV per family and target, with each solver run's time and verified status per problem (the late rule is not applied there: a verified row slower than 1.01 x the limit is a failure in the figures and tables).
-- [`configs/<campaign>/`](configs/): the launch specs and the YAML of every shard; [`diffs/`](diffs/): diffs of the harness commits these runs used that are not on the harness's master; [`evidence/`](evidence/) and [`records/`](records/): the records MANIFEST.md cites; [`tools/`](tools/): the scripts that assembled and check this folder, and the harness's figure script that drew the figures.
+- [`configs/<campaign>/`](configs/): the launch specs and the YAML of every shard; [`diffs/`](diffs/): diffs of the harness commits these runs used that are not on the harness's master; [`evidence/`](evidence/) and [`records/`](records/): the records MANIFEST.md cites; [`tools/`](tools/): the scripts that assembled and check this folder, and the harness's figure script that drew the figures (`tools/harness_a3343b36/make_figures.py`).
 - `SHA256SUMS` (every file of the folder but itself and `CHECKS.txt`) and [`CHECKS.txt`](CHECKS.txt) (the output of `tools/check_folder.py`). A few text files name paths on the build machine; in this folder those paths are shortened to the archive's layout (`build/`, `raw_shards/`, ...) or to `<home>/`, and [`records/REDACTED.tsv`](records/REDACTED.tsv) lists each such file with its original, byte for byte, in the archive.
 
-The complete archive (raw per-shard results with each container's host record, the SCS shards as merged for the QPLIB re-run, the verified runs, the build, the configs and the Modal logs) is the release asset `scs340_benchmarks_2026-12.tar.gz` of the release [`scs340-2026-12`](https://github.com/bodono/solver_benchmarks_results/releases/tag/scs340-2026-12); MANIFEST.md lists its contents and checksum.
+The complete archive (raw per-shard results with each container's host record, the SCS shards as merged for the QPLIB re-run, the verified runs, the build and the cpo3 stage built on it, the configs, the scripts that wrote the documentation's tables, and the Modal logs) is the release asset `scs340_benchmarks_2026-12.tar.gz` of the release [`scs340-2026-12`](https://github.com/bodono/solver_benchmarks_results/releases/tag/scs340-2026-12); MANIFEST.md lists its contents and checksum.

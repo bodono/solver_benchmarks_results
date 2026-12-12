@@ -1,15 +1,15 @@
 family,tol,subset,solver_id,run_time_seconds,mode,shift,max_value,success_count,failure_count,max_value_by_dataset,label,source_run,verify_rule,verify_tol
-infeas,1e-6,all,clarabel_1e-6,3.8988580637384036,penalized,10.0,900.0,27,2,,Clarabel,1e-6,recorded (fixed 1e-05),1e-05
+infeas,1e-6,all,clarabel_1e-6,3.9173225507998346,penalized,10.0,900.0,27,2,,Clarabel,1e-8,recorded (fixed 1e-05),1e-05
 infeas,1e-6,all,scs333_cpu_1e-6,6.139747889093787,penalized,10.0,900.0,26,3,,"SCS (CPU, MKL Pardiso)",1e-6,recorded (fixed 1e-05),1e-05
 infeas,1e-6,all,scs333_cudss_1e-6,6.283424621501123,penalized,10.0,900.0,26,3,,"SCS (GPU, cuDSS)",1e-6,recorded (fixed 1e-05),1e-05
 infeas,1e-6,all,highs_1e-6,9.10417657472211,penalized,10.0,900.0,25,4,,HiGHS,1e-7,recorded (fixed 1e-05),1e-05
+infeas,1e-6,all,piqp_dflt_inf6_1e-6,12.003211646578624,penalized,10.0,900.0,24,5,,PIQP,1e-8,recorded (fixed 1e-05),1e-05
 infeas,1e-6,all,pdlp_1e-6,30.57421246324583,penalized,10.0,900.0,24,5,,PDLP (OR-Tools),1e-6,recorded (fixed 1e-05),1e-05
-infeas,1e-6,all,piqp_1e-6,15.711123273976824,penalized,10.0,900.0,23,6,,PIQP,1e-6,recorded (fixed 1e-05),1e-05
 infeas,1e-6,all,osqp_1e-6,64.88267183864916,penalized,10.0,900.0,17,12,,OSQP,1e-6,recorded (fixed 1e-05),1e-05
 infeas,1e-6,largest,scs333_cpu_1e-6,0.3420131271574167,penalized,10.0,900.0,8,0,,"SCS (CPU, MKL Pardiso)",1e-6,recorded (fixed 1e-05),1e-05
 infeas,1e-6,largest,scs333_cudss_1e-6,0.46502379572512,penalized,10.0,900.0,8,0,,"SCS (GPU, cuDSS)",1e-6,recorded (fixed 1e-05),1e-05
-infeas,1e-6,largest,clarabel_1e-6,0.6606136601397683,penalized,10.0,900.0,8,0,,Clarabel,1e-6,recorded (fixed 1e-05),1e-05
+infeas,1e-6,largest,clarabel_1e-6,0.7104357750630204,penalized,10.0,900.0,8,0,,Clarabel,1e-8,recorded (fixed 1e-05),1e-05
+infeas,1e-6,largest,piqp_dflt_inf6_1e-6,8.252966589936296,penalized,10.0,900.0,7,1,,PIQP,1e-8,recorded (fixed 1e-05),1e-05
 infeas,1e-6,largest,highs_1e-6,9.202367512270108,penalized,10.0,900.0,7,1,,HiGHS,1e-7,recorded (fixed 1e-05),1e-05
-infeas,1e-6,largest,piqp_1e-6,22.100218643555685,penalized,10.0,900.0,6,2,,PIQP,1e-6,recorded (fixed 1e-05),1e-05
 infeas,1e-6,largest,pdlp_1e-6,94.01952451908387,penalized,10.0,900.0,6,2,,PDLP (OR-Tools),1e-6,recorded (fixed 1e-05),1e-05
 infeas,1e-6,largest,osqp_1e-6,394.02400984570676,penalized,10.0,900.0,2,6,,OSQP,1e-6,recorded (fixed 1e-05),1e-05

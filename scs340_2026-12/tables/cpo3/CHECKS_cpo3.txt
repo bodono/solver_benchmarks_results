@@ -1,0 +1,298 @@
+# tools/build_cpo3.py
+PASS  A qp_maros_meszaros_cpo3_1e-4: 138 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A qp_maros_meszaros_cpo3_1e-6: 138 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A qp_qplib_cpo3_1e-4: 19 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A qp_qplib_cpo3_1e-6: 19 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_kennington_cpo3_1e-4: 16 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_kennington_cpo3_1e-6: 16 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-4_big6: 6 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-4_miss4: 4 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-4_p0: 78 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-4_p1: 79 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-4_p2: 78 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-6_big6: 6 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-6_miss4: 4 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-6_p0: 79 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-6_p1: 78 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_miplib_relax_cpo3_1e-6_p2: 78 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_netlib_cpo3_1e-4: 93 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lp_netlib_cpo3_1e-6: 93 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann0_cpo3_1e-6_p0: 5 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann0_cpo3_1e-6_p1: 6 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann0_cpo3_1e-6_p2: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-6_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-6_p1: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-6_p2: 4 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-6_p3: 4 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-6_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-6_p1: 5 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-6_p2: 3 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm1000obs: no row (out of memory), one-problem shard with a container record: problem L1_sixm1000obs, 19 container blocks in host.txt
+PASS  A lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm250obs: 1 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann0_cpo3_1e-4_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann0_cpo3_1e-4_p1: 4 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann0_cpo3_1e-4_p2: 7 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-4_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-4_p1: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-4_p2: 3 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann1_cpo3_1e-4_p3: 5 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-4_p0: 2 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-4_p1: 5 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-4_p2: 3 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm1000obs: no row (out of memory), one-problem shard with a container record: problem L1_sixm1000obs, 10 container blocks in host.txt
+PASS  A lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm250obs: 1 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A infeas_netlib_infeasible_cpo3_1e-4: 29 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A infeas_netlib_infeasible_cpo3_1e-6: 29 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  A infeas_netlib_infeasible_cpo3_1e-8: 29 rows, solver id, datasets, time limit, cpo3 commit, threads
+PASS  B merged/qp: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []
+PASS  B merged/qp: the build's 4867 rows first, byte for byte
+PASS  B merged/qp: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6'] each one row per problem of the family's 157: series without exactly the family's problems: {}
+PASS  B merged/lp: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []
+PASS  B merged/lp: the build's 11682 rows first, byte for byte
+PASS  B merged/lp: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6'] each one row per problem of the family's 354: series without exactly the family's problems: {}
+PASS  B merged/lpbig: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []
+PASS  B merged/lpbig: the build's 925 rows first, byte for byte
+PASS  B merged/lpbig: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6'] each one row per problem of the family's 37: series without exactly the family's problems: {}
+PASS  B merged/infeas: no duplicate key, no problem posed two ways, no skipped line: 0 duplicates, mixed forms []
+PASS  B merged/infeas: the build's 1015 rows first, byte for byte
+PASS  B merged/infeas: cpo3 series ['cpo3_1e-4', 'cpo3_1e-6', 'cpo3_1e-8'] each one row per problem of the family's 29: series without exactly the family's problems: {}
+PASS  C verified/qp_1e-4: every row that is not cpo3's byte for byte the build's: 4867 rows
+PASS  C verified/qp_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 157 of 157 rows
+PASS  C verified/qp_1e-5: every row that is not cpo3's byte for byte the build's: 4867 rows
+PASS  C verified/qp_1e-6: every row that is not cpo3's byte for byte the build's: 4867 rows
+PASS  C verified/qp_1e-6: every cpo3_1e-6 row has the status the per-shard verification gave it (same tolerance): 157 of 157 rows
+PASS  C verified/lp_1e-4: every row that is not cpo3's byte for byte the build's: 11682 rows
+PASS  C verified/lp_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 354 of 354 rows
+PASS  C verified/lp_1e-5: every row that is not cpo3's byte for byte the build's: 11682 rows
+PASS  C verified/lp_1e-6: every row that is not cpo3's byte for byte the build's: 11682 rows
+PASS  C verified/lp_1e-6: every cpo3_1e-6 row has the status the per-shard verification gave it (same tolerance): 354 of 354 rows
+PASS  C verified/lpbig_1e-4: every row that is not cpo3's byte for byte the build's: 925 rows
+PASS  C verified/lpbig_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 36 of 36 rows
+PASS  C verified/lpbig_1e-4: the added out-of-memory rows, and only they, are there, each still worker_error: 2 rows (L1_sixm1000obs cpo3_1e-4, L1_sixm1000obs cpo3_1e-6)
+PASS  C verified/lpbig_1e-5: every row that is not cpo3's byte for byte the build's: 925 rows
+PASS  C verified/lpbig_1e-5: the added out-of-memory rows, and only they, are there, each still worker_error: 2 rows (L1_sixm1000obs cpo3_1e-4, L1_sixm1000obs cpo3_1e-6)
+PASS  C verified/infeas_1e-4: every row that is not cpo3's byte for byte the build's: 1015 rows
+PASS  C verified/infeas_1e-4: every cpo3_1e-4 row has the status the per-shard verification gave it (same tolerance): 29 of 29 rows
+PASS  C verified/infeas_1e-6: every row that is not cpo3's byte for byte the build's: 1015 rows
+PASS  C verified/infeas_1e-6: every cpo3_1e-6 row has the status the per-shard verification gave it (same tolerance): 29 of 29 rows
+PASS  C verified/infeas_1e-8: every row that is not cpo3's byte for byte the build's: 1015 rows
+PASS  C verified/infeas_1e-8: every cpo3_1e-8 row has the status the per-shard verification gave it (same tolerance): 29 of 29 rows
+PASS  D0 figin/infeas_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family infeas, target 1e-4, 290 rows
+PASS  D0 figin/infeas_1e-4: cpo3_1e-4 has one row per problem of the family's 29: 29 rows, 29 problems, 0 of the build's input's problems missing
+PASS  D0 figin/infeas_1e-4: exactly one cpo3 series in the input, cpo3_1e-4: found ['cpo3_1e-4']
+PASS  D0 figin/infeas_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-4; differ: []
+PASS  D0 figin/infeas_1e-4: for fig/ every problem's size is the one the build's input gives it: 29 problems compared
+PASS  D0 figin/infeas_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-4; differ: []
+PASS  D0 figin/infeas_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 29 problems compared
+PASS  D0 figin/infeas_1e-6: the build's figure input is the one its figin.json records (family, target, sha256): family infeas, target 1e-6, 290 rows
+PASS  D0 figin/infeas_1e-6: cpo3_1e-6 has one row per problem of the family's 29: 29 rows, 29 problems, 0 of the build's input's problems missing
+PASS  D0 figin/infeas_1e-6: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/infeas_1e-6: for fig/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-6; differ: []
+PASS  D0 figin/infeas_1e-6: for fig/ every problem's size is the one the build's input gives it: 29 problems compared
+PASS  D0 figin/infeas_1e-6: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-6; differ: []
+PASS  D0 figin/infeas_1e-6: for fig_cpu/ every problem's size is the one the build's input gives it: 29 problems compared
+PASS  D0 figin/infeas_1e-8: the build's figure input is the one its figin.json records (family, target, sha256): family infeas, target 1e-8, 290 rows
+PASS  D0 figin/infeas_1e-8: cpo3_1e-8 has one row per problem of the family's 29: 29 rows, 29 problems, 0 of the build's input's problems missing
+PASS  D0 figin/infeas_1e-8: exactly one cpo3 series in the input, cpo3_1e-8: found ['cpo3_1e-8']
+PASS  D0 figin/infeas_1e-8: for fig/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-8; differ: []
+PASS  D0 figin/infeas_1e-8: for fig/ every problem's size is the one the build's input gives it: 29 problems compared
+PASS  D0 figin/infeas_1e-8: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 29 here, 29 in the build's input, 29 in verified/infeas_1e-8; differ: []
+PASS  D0 figin/infeas_1e-8: for fig_cpu/ every problem's size is the one the build's input gives it: 29 problems compared
+PASS  D0 figin/lp_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family lp, target 1e-4, 3894 rows
+PASS  D0 figin/lp_1e-4: cpo3_1e-6 has one row per problem of the family's 354: 354 rows, 354 problems, 0 of the build's input's problems missing
+PASS  D0 figin/lp_1e-4: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/lp_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-4; differ: []
+PASS  D0 figin/lp_1e-4: for fig/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-4; differ: []
+PASS  D0 figin/lp_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-4: for fig_lp354/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-4; differ: []
+PASS  D0 figin/lp_1e-4: for fig_lp354/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-5: the build's figure input is the one its figin.json records (family, target, sha256): family lp, target 1e-5, 3894 rows
+PASS  D0 figin/lp_1e-5: cpo3_1e-6 has one row per problem of the family's 354: 354 rows, 354 problems, 0 of the build's input's problems missing
+PASS  D0 figin/lp_1e-5: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/lp_1e-5: for fig/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-5; differ: []
+PASS  D0 figin/lp_1e-5: for fig/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-5: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-5; differ: []
+PASS  D0 figin/lp_1e-5: for fig_cpu/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-5: for fig_lp354/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-5; differ: []
+PASS  D0 figin/lp_1e-5: for fig_lp354/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-6: the build's figure input is the one its figin.json records (family, target, sha256): family lp, target 1e-6, 3894 rows
+PASS  D0 figin/lp_1e-6: cpo3_1e-6 has one row per problem of the family's 354: 354 rows, 354 problems, 0 of the build's input's problems missing
+PASS  D0 figin/lp_1e-6: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/lp_1e-6: for fig/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-6; differ: []
+PASS  D0 figin/lp_1e-6: for fig/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-6: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-6; differ: []
+PASS  D0 figin/lp_1e-6: for fig_cpu/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lp_1e-6: for fig_lp354/ the input sizes the same problems as the build's input and the verified copy: 354 here, 354 in the build's input, 354 in verified/lp_1e-6; differ: []
+PASS  D0 figin/lp_1e-6: for fig_lp354/ every problem's size is the one the build's input gives it: 354 problems compared
+PASS  D0 figin/lpbig_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family lpbig, target 1e-4, 407 rows
+PASS  D0 figin/lpbig_1e-4: cpo3_1e-6 has one row per problem of the family's 37: 37 rows, 37 problems, 0 of the build's input's problems missing
+PASS  D0 figin/lpbig_1e-4: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/lpbig_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-4; differ: []
+PASS  D0 figin/lpbig_1e-4: for fig/ every problem's size is the one the build's input gives it: 37 problems compared
+PASS  D0 figin/lpbig_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-4; differ: []
+PASS  D0 figin/lpbig_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 37 problems compared
+PASS  D0 figin/lpbig_1e-5: the build's figure input is the one its figin.json records (family, target, sha256): family lpbig, target 1e-5, 407 rows
+PASS  D0 figin/lpbig_1e-5: cpo3_1e-6 has one row per problem of the family's 37: 37 rows, 37 problems, 0 of the build's input's problems missing
+PASS  D0 figin/lpbig_1e-5: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/lpbig_1e-5: for fig/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-5; differ: []
+PASS  D0 figin/lpbig_1e-5: for fig/ every problem's size is the one the build's input gives it: 37 problems compared
+PASS  D0 figin/lpbig_1e-5: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 37 here, 37 in the build's input, 37 in verified/lpbig_1e-5; differ: []
+PASS  D0 figin/lpbig_1e-5: for fig_cpu/ every problem's size is the one the build's input gives it: 37 problems compared
+PASS  D0 figin/qp_1e-4: the build's figure input is the one its figin.json records (family, target, sha256): family qp, target 1e-4, 1727 rows
+PASS  D0 figin/qp_1e-4: cpo3_1e-6 has one row per problem of the family's 157: 157 rows, 157 problems, 0 of the build's input's problems missing
+PASS  D0 figin/qp_1e-4: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/qp_1e-4: for fig/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-4; differ: []
+PASS  D0 figin/qp_1e-4: for fig/ every problem's size is the one the build's input gives it: 157 problems compared
+PASS  D0 figin/qp_1e-4: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-4; differ: []
+PASS  D0 figin/qp_1e-4: for fig_cpu/ every problem's size is the one the build's input gives it: 157 problems compared
+PASS  D0 figin/qp_1e-5: the build's figure input is the one its figin.json records (family, target, sha256): family qp, target 1e-5, 1727 rows
+PASS  D0 figin/qp_1e-5: cpo3_1e-6 has one row per problem of the family's 157: 157 rows, 157 problems, 0 of the build's input's problems missing
+PASS  D0 figin/qp_1e-5: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/qp_1e-5: for fig/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-5; differ: []
+PASS  D0 figin/qp_1e-5: for fig/ every problem's size is the one the build's input gives it: 157 problems compared
+PASS  D0 figin/qp_1e-5: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-5; differ: []
+PASS  D0 figin/qp_1e-5: for fig_cpu/ every problem's size is the one the build's input gives it: 157 problems compared
+PASS  D0 figin/qp_1e-6: the build's figure input is the one its figin.json records (family, target, sha256): family qp, target 1e-6, 1727 rows
+PASS  D0 figin/qp_1e-6: cpo3_1e-6 has one row per problem of the family's 157: 157 rows, 157 problems, 0 of the build's input's problems missing
+PASS  D0 figin/qp_1e-6: exactly one cpo3 series in the input, cpo3_1e-6: found ['cpo3_1e-6']
+PASS  D0 figin/qp_1e-6: for fig/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-6; differ: []
+PASS  D0 figin/qp_1e-6: for fig/ every problem's size is the one the build's input gives it: 157 problems compared
+PASS  D0 figin/qp_1e-6: for fig_cpu/ the input sizes the same problems as the build's input and the verified copy: 157 here, 157 in the build's input, 157 in verified/qp_1e-6; differ: []
+PASS  D0 figin/qp_1e-6: for fig_cpu/ every problem's size is the one the build's input gives it: 157 problems compared
+PASS  E figin/infeas_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 1019205 bytes
+PASS  E figin/infeas_1e-4/results.jsonl: after it, only cpo3_1e-4, one row per problem: 29 rows of ['cpo3_1e-4']
+PASS  E figin/infeas_1e-4/manifest.json: the build's
+PASS  E figin/infeas_1e-6/results.jsonl: starts with the build's figure input, byte for byte: 1025189 bytes
+PASS  E figin/infeas_1e-6/results.jsonl: after it, only cpo3_1e-6, one row per problem: 29 rows of ['cpo3_1e-6']
+PASS  E figin/infeas_1e-6/manifest.json: the build's
+PASS  E figin/infeas_1e-8/results.jsonl: starts with the build's figure input, byte for byte: 1022019 bytes
+PASS  E figin/infeas_1e-8/results.jsonl: after it, only cpo3_1e-8, one row per problem: 29 rows of ['cpo3_1e-8']
+PASS  E figin/infeas_1e-8/manifest.json: the build's
+PASS  E figin/lp_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 14709442 bytes
+PASS  E figin/lp_1e-4/results.jsonl: after it, only cpo3_1e-6, one row per problem: 354 rows of ['cpo3_1e-6']
+PASS  E figin/lp_1e-4/manifest.json: the build's
+PASS  E figin/lp_1e-5/results.jsonl: starts with the build's figure input, byte for byte: 14721861 bytes
+PASS  E figin/lp_1e-5/results.jsonl: after it, only cpo3_1e-6, one row per problem: 354 rows of ['cpo3_1e-6']
+PASS  E figin/lp_1e-5/manifest.json: the build's
+PASS  E figin/lp_1e-6/results.jsonl: starts with the build's figure input, byte for byte: 14796584 bytes
+PASS  E figin/lp_1e-6/results.jsonl: after it, only cpo3_1e-6, one row per problem: 354 rows of ['cpo3_1e-6']
+PASS  E figin/lp_1e-6/manifest.json: the build's
+PASS  E figin/lpbig_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 1428075 bytes
+PASS  E figin/lpbig_1e-4/results.jsonl: after it, only cpo3_1e-6, one row per problem: 37 rows of ['cpo3_1e-6']
+PASS  E figin/lpbig_1e-4/manifest.json: the build's
+PASS  E figin/lpbig_1e-5/results.jsonl: starts with the build's figure input, byte for byte: 1435835 bytes
+PASS  E figin/lpbig_1e-5/results.jsonl: after it, only cpo3_1e-6, one row per problem: 37 rows of ['cpo3_1e-6']
+PASS  E figin/lpbig_1e-5/manifest.json: the build's
+PASS  E figin/qp_1e-4/results.jsonl: starts with the build's figure input, byte for byte: 6443492 bytes
+PASS  E figin/qp_1e-4/results.jsonl: after it, only cpo3_1e-6, one row per problem: 157 rows of ['cpo3_1e-6']
+PASS  E figin/qp_1e-4/manifest.json: the build's
+PASS  E figin/qp_1e-5/results.jsonl: starts with the build's figure input, byte for byte: 6447403 bytes
+PASS  E figin/qp_1e-5/results.jsonl: after it, only cpo3_1e-6, one row per problem: 157 rows of ['cpo3_1e-6']
+PASS  E figin/qp_1e-5/manifest.json: the build's
+PASS  E figin/qp_1e-6/results.jsonl: starts with the build's figure input, byte for byte: 6476439 bytes
+PASS  E figin/qp_1e-6/results.jsonl: after it, only cpo3_1e-6, one row per problem: 157 rows of ['cpo3_1e-6']
+PASS  E figin/qp_1e-6/manifest.json: the build's
+PASS  E fig/1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows
+PASS  E fig/1e-5/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows
+PASS  E fig/1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 4 cpo3 rows
+PASS  E fig/infeas_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig/infeas_1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig/infeas_1e-8/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig/infsdp_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 0 cpo3 rows
+PASS  E fig_cpu/1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows
+PASS  E fig_cpu/1e-5/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 6 cpo3 rows
+PASS  E fig_cpu/1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 4 cpo3 rows
+PASS  E fig_cpu/infeas_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig_cpu/infeas_1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig_cpu/infeas_1e-8/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig_cpu/infsdp_1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 0 cpo3 rows
+PASS  E fig_lp354/1e-4/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig_lp354/1e-5/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig_lp354/1e-6/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names: 2 cpo3 rows
+PASS  E fig/1e-4: the build's file names
+PASS  E fig/1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 80 rows; in the same order: True
+PASS  E fig/1e-4/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig/1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 40 rows; in the same order: True
+PASS  E fig/1e-4/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig/1e-5: the build's file names
+PASS  E fig/1e-5/geomean_summary.csv: every row that is not cpo3's equals the build's: 66 rows; in the same order: True
+PASS  E fig/1e-5/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig/1e-5/verification_summary.csv: every row that is not cpo3's equals the build's: 33 rows; in the same order: True
+PASS  E fig/1e-5/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig/1e-6: the build's file names
+PASS  E fig/1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 58 rows; in the same order: True
+PASS  E fig/1e-6/geomean_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']
+PASS  E fig/1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 29 rows; in the same order: True
+PASS  E fig/1e-6/verification_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']
+PASS  E fig/infeas_1e-4: the build's file names
+PASS  E fig/infeas_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 20 rows; in the same order: True
+PASS  E fig/infeas_1e-4/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig/infeas_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True
+PASS  E fig/infeas_1e-4/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig/infeas_1e-6: the build's file names
+PASS  E fig/infeas_1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 20 rows; in the same order: True
+PASS  E fig/infeas_1e-6/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig/infeas_1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True
+PASS  E fig/infeas_1e-6/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig/infeas_1e-8: the build's file names
+PASS  E fig/infeas_1e-8/geomean_summary.csv: every row that is not cpo3's equals the build's: 20 rows; in the same order: True
+PASS  E fig/infeas_1e-8/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig/infeas_1e-8/verification_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True
+PASS  E fig/infeas_1e-8/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig/infsdp_1e-4: the build's file names
+PASS  E fig/infsdp_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True
+PASS  E fig/infsdp_1e-4/geomean_summary.csv: cpo3 rows on exactly no family: found []
+PASS  E fig/infsdp_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True
+PASS  E fig/infsdp_1e-4/verification_summary.csv: cpo3 rows on exactly no family: found []
+PASS  E fig_cpu/1e-4: the build's file names
+PASS  E fig_cpu/1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 52 rows; in the same order: True
+PASS  E fig_cpu/1e-4/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig_cpu/1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 26 rows; in the same order: True
+PASS  E fig_cpu/1e-4/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig_cpu/1e-5: the build's file names
+PASS  E fig_cpu/1e-5/geomean_summary.csv: every row that is not cpo3's equals the build's: 42 rows; in the same order: True
+PASS  E fig_cpu/1e-5/geomean_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig_cpu/1e-5/verification_summary.csv: every row that is not cpo3's equals the build's: 21 rows; in the same order: True
+PASS  E fig_cpu/1e-5/verification_summary.csv: cpo3 rows on exactly ['lp', 'lpbig', 'qp']: found ['lp', 'lpbig', 'qp']
+PASS  E fig_cpu/1e-6: the build's file names
+PASS  E fig_cpu/1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 38 rows; in the same order: True
+PASS  E fig_cpu/1e-6/geomean_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']
+PASS  E fig_cpu/1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 19 rows; in the same order: True
+PASS  E fig_cpu/1e-6/verification_summary.csv: cpo3 rows on exactly ['lp', 'qp']: found ['lp', 'qp']
+PASS  E fig_cpu/infeas_1e-4: the build's file names
+PASS  E fig_cpu/infeas_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True
+PASS  E fig_cpu/infeas_1e-4/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig_cpu/infeas_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True
+PASS  E fig_cpu/infeas_1e-4/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig_cpu/infeas_1e-6: the build's file names
+PASS  E fig_cpu/infeas_1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True
+PASS  E fig_cpu/infeas_1e-6/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig_cpu/infeas_1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True
+PASS  E fig_cpu/infeas_1e-6/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig_cpu/infeas_1e-8: the build's file names
+PASS  E fig_cpu/infeas_1e-8/geomean_summary.csv: every row that is not cpo3's equals the build's: 14 rows; in the same order: True
+PASS  E fig_cpu/infeas_1e-8/geomean_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig_cpu/infeas_1e-8/verification_summary.csv: every row that is not cpo3's equals the build's: 7 rows; in the same order: True
+PASS  E fig_cpu/infeas_1e-8/verification_summary.csv: cpo3 rows on exactly ['infeas']: found ['infeas']
+PASS  E fig_cpu/infsdp_1e-4: the build's file names
+PASS  E fig_cpu/infsdp_1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 10 rows; in the same order: True
+PASS  E fig_cpu/infsdp_1e-4/geomean_summary.csv: cpo3 rows on exactly no family: found []
+PASS  E fig_cpu/infsdp_1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 5 rows; in the same order: True
+PASS  E fig_cpu/infsdp_1e-4/verification_summary.csv: cpo3 rows on exactly no family: found []
+PASS  E fig_lp354/1e-4: the build's file names
+PASS  E fig_lp354/1e-4/geomean_summary.csv: every row that is not cpo3's equals the build's: 22 rows; in the same order: True
+PASS  E fig_lp354/1e-4/geomean_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']
+PASS  E fig_lp354/1e-4/verification_summary.csv: every row that is not cpo3's equals the build's: 11 rows; in the same order: True
+PASS  E fig_lp354/1e-4/verification_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']
+PASS  E fig_lp354/1e-5: the build's file names
+PASS  E fig_lp354/1e-5/geomean_summary.csv: every row that is not cpo3's equals the build's: 22 rows; in the same order: True
+PASS  E fig_lp354/1e-5/geomean_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']
+PASS  E fig_lp354/1e-5/verification_summary.csv: every row that is not cpo3's equals the build's: 11 rows; in the same order: True
+PASS  E fig_lp354/1e-5/verification_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']
+PASS  E fig_lp354/1e-6: the build's file names
+PASS  E fig_lp354/1e-6/geomean_summary.csv: every row that is not cpo3's equals the build's: 22 rows; in the same order: True
+PASS  E fig_lp354/1e-6/geomean_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']
+PASS  E fig_lp354/1e-6/verification_summary.csv: every row that is not cpo3's equals the build's: 11 rows; in the same order: True
+PASS  E fig_lp354/1e-6/verification_summary.csv: cpo3 rows on exactly ['lp']: found ['lp']
+# 296 passed, 0 failed

@@ -1,0 +1,68 @@
+run:
+  name: lp_miplib_relax_cuopt_pdlp_1e-6_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - atlanta-ip
+    - b1c1s1
+    - binkar10_1
+    - chromaticindex1024-7
+    - co-100
+    - cvs16r128-89
+    - decomp2
+    - fastxgemm-n2r6s0t2
+    - gen-ip054
+    - leo2
+    - markshare2
+    - momentum1
+    - mushroom-best
+    - mzzv42z
+    - neos-1456979
+    - neos-2657525-crna
+    - neos-2746589-doon
+    - neos-2978193-inde
+    - neos-3024952-loue
+    - neos-3083819-nubu
+    - neos-3555904-turama
+    - neos-3988577-wolgan
+    - neos-4722843-widden
+    - neos-5049753-cuanza
+    - neos-5052403-cygnet
+    - neos-662469
+    - neos-827175
+    - neos-848589
+    - neos-860300
+    - nursesched-medium-hint03
+    - peg-solitaire-a3
+    - proteindesign121hz512p9
+    - rail02
+    - reblock115
+    - rmatr100-p10
+    - roi2alpha3n4
+    - sct2
+    - seymour
+    - sing326
+    - snp-02-004-104
+    - sp150x300d
+    - splice1k1
+    - supportcase42
+    - tr12-30
+    - traininstance6
+    - uccase9
+    - unitcal_7
+solvers:
+- id: cuopt_pdlp_1e-6
+  solver: cuopt
+  settings:
+    eps: 1.0e-06
+    method: 1
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

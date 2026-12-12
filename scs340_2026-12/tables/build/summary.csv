@@ -1,556 +1,584 @@
 figset,family,tol,subset,rank,rank_cpu,solver_id,base,label,source_run,solved,n,sgm,penalty,verify_tol
-fig,qp,1e-4,all,1,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,154,157,1.27997247139057,900.0,0.001
-fig,qp,1e-4,all,2,1,piqp_1e-4,piqp,PIQP (1e-6),1e-6,153,157,2.549505852094473,900.0,0.001
-fig,qp,1e-4,all,3,2,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,152,157,2.8432637334241395,900.0,0.001
-fig,qp,1e-4,all,4,3,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,152,157,3.475377062692825,900.0,0.001
-fig,qp,1e-4,all,5,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,152,157,3.589945391373499,900.0,0.001
-fig,qp,1e-4,all,6,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,150,157,5.256284048132061,900.0,0.001
-fig,qp,1e-4,all,7,4,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,149,157,5.64362824060856,900.0,0.001
-fig,qp,1e-4,all,8,5,osqp_1e-4,osqp,OSQP,1e-4,140,157,9.697762484832811,900.0,0.001
-fig,qp,1e-4,all,9,6,proxqp_1e-4,proxqp,ProxQP (1e-5),1e-5,113,157,33.70569872496189,900.0,0.001
-fig,qp,1e-4,all,10,7,highs_1e-4,highs,HiGHS (1e-7),1e-7,105,157,50.629364351663135,900.0,0.001
-fig,qp,1e-4,largest,4,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,38,40,3.6368753208290627,900.0,0.001
+fig,qp,1e-4,all,1,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,154,157,1.27997247139057,900.0,0.001
+fig,qp,1e-4,all,2,,cuopt_barrier_1e-4,cuopt_barrier,cuOpt barrier (GPU),1e-4,154,157,1.2833861856828008,900.0,0.001
+fig,qp,1e-4,all,3,1,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,152,157,2.7509473645930136,900.0,0.001
+fig,qp,1e-4,all,4,2,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,152,157,2.954786193037169,900.0,0.001
+fig,qp,1e-4,all,5,3,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,152,157,3.475377062692825,900.0,0.001
+fig,qp,1e-4,all,6,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,152,157,3.589945391373499,900.0,0.001
+fig,qp,1e-4,all,7,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,150,157,5.256284048132061,900.0,0.001
+fig,qp,1e-4,all,8,4,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,149,157,5.64362824060856,900.0,0.001
+fig,qp,1e-4,all,9,5,osqp_1e-4,osqp,OSQP,1e-4,140,157,9.697762484832811,900.0,0.001
+fig,qp,1e-4,all,10,6,proxqp_1e-4,proxqp,ProxQP,1e-4,116,157,30.040022621044287,900.0,0.001
+fig,qp,1e-4,all,11,7,highs_1e-4,highs,HiGHS (1e-7),1e-7,105,157,50.629364351663135,900.0,0.001
+fig,qp,1e-4,largest,4,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,38,40,3.6368753208290627,900.0,0.001
+fig,qp,1e-4,largest,5,,cuopt_barrier_1e-4,cuopt_barrier,cuOpt barrier (GPU),1e-4,38,40,3.6420096979032888,900.0,0.001
 fig,qp,1e-4,largest,2,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,39,40,7.440218378407337,900.0,0.001
 fig,qp,1e-4,largest,1,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,40,40,7.996182268765466,900.0,0.001
 fig,qp,1e-4,largest,3,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,39,40,8.32480418870697,900.0,0.001
-fig,qp,1e-4,largest,6,3,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,37,40,10.928949132781291,900.0,0.001
-fig,qp,1e-4,largest,7,4,piqp_1e-4,piqp,PIQP (1e-6),1e-6,37,40,11.562788826127903,900.0,0.001
-fig,qp,1e-4,largest,5,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,38,40,12.340479225104477,900.0,0.001
-fig,qp,1e-4,largest,8,5,osqp_1e-4,osqp,OSQP,1e-4,31,40,31.90666695849626,900.0,0.001
-fig,qp,1e-4,largest,9,6,proxqp_1e-4,proxqp,ProxQP (1e-5),1e-5,17,40,185.1386333469053,900.0,0.001
-fig,qp,1e-4,largest,10,7,highs_1e-4,highs,HiGHS (1e-7),1e-7,12,40,363.39759210574846,900.0,0.001
+fig,qp,1e-4,largest,7,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,37,40,11.503787226370772,900.0,0.001
+fig,qp,1e-4,largest,6,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,38,40,12.340479225104477,900.0,0.001
+fig,qp,1e-4,largest,8,4,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,36,40,12.980647983959646,900.0,0.001
+fig,qp,1e-4,largest,9,5,osqp_1e-4,osqp,OSQP,1e-4,31,40,31.90666695849626,900.0,0.001
+fig,qp,1e-4,largest,10,6,proxqp_1e-4,proxqp,ProxQP,1e-4,17,40,181.76610729303124,900.0,0.001
+fig,qp,1e-4,largest,11,7,highs_1e-4,highs,HiGHS (1e-7),1e-7,12,40,363.39759210574846,900.0,0.001
 fig,lp,1e-4,all,2,1,highs_1e-4,highs,HiGHS (1e-7),1e-7,337,349,5.178915642724743,900.0,0.001
 fig,lp,1e-4,all,1,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,339,349,5.414315288308943,900.0,0.001
 fig,lp,1e-4,all,4,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,333,349,5.854504568949723,900.0,0.001
 fig,lp,1e-4,all,3,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,336,349,6.419455347826933,900.0,0.001
 fig,lp,1e-4,all,5,3,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,331,349,6.941367292232755,900.0,0.001
-fig,lp,1e-4,all,6,4,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,329,349,9.039806693856114,900.0,0.001
-fig,lp,1e-4,all,7,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,313,349,9.4993431162309,900.0,0.001
-fig,lp,1e-4,all,9,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,293,349,11.549752902006766,900.0,0.001
-fig,lp,1e-4,all,8,6,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,301,349,23.719326849017108,900.0,0.001
+fig,lp,1e-4,all,7,5,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,318,349,8.469369827542085,900.0,0.001
+fig,lp,1e-4,all,6,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,330,349,8.72271615332335,900.0,0.001
+fig,lp,1e-4,all,8,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,293,349,11.549752902006766,900.0,0.001
+fig,lp,1e-4,all,9,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,282,349,25.445980804223232,900.0,0.001
 fig,lp,1e-4,all,10,7,osqp_1e-4,osqp,OSQP,1e-4,260,349,41.74778118850473,900.0,0.001
+fig,lp,1e-4,all,11,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,208,349,55.979971768612586,900.0,0.001
 fig,lp,1e-4,largest,1,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,84,88,18.79481098367857,900.0,0.001
 fig,lp,1e-4,largest,2,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,81,88,18.982552150631523,900.0,0.001
 fig,lp,1e-4,largest,3,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,81,88,26.751840157892936,900.0,0.001
 fig,lp,1e-4,largest,4,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,79,88,28.26791278728684,900.0,0.001
 fig,lp,1e-4,largest,5,3,highs_1e-4,highs,HiGHS (1e-7),1e-7,76,88,30.963109670713095,900.0,0.001
-fig,lp,1e-4,largest,7,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,62,88,53.07149296934073,900.0,0.001
-fig,lp,1e-4,largest,6,4,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,73,88,59.59695271409885,900.0,0.001
-fig,lp,1e-4,largest,9,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,51,88,63.63678871691674,900.0,0.001
-fig,lp,1e-4,largest,8,6,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,55,88,130.74261603294448,900.0,0.001
-fig,lp,1e-4,largest,10,7,osqp_1e-4,osqp,OSQP,1e-4,44,88,219.87987129592483,900.0,0.001
-fig,lpbig,1e-4,all,5,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,25,37,109.9898722370403,5400.0,0.001
+fig,lp,1e-4,largest,7,5,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,61,88,54.25938331080539,900.0,0.001
+fig,lp,1e-4,largest,6,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,72,88,61.25787352909758,900.0,0.001
+fig,lp,1e-4,largest,8,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,51,88,63.63678871691674,900.0,0.001
+fig,lp,1e-4,largest,9,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,46,88,89.46642709410452,900.0,0.001
+fig,lp,1e-4,largest,10,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,45,88,153.43456490020378,900.0,0.001
+fig,lp,1e-4,largest,11,7,osqp_1e-4,osqp,OSQP,1e-4,44,88,219.87987129592483,900.0,0.001
+fig,lpbig,1e-4,all,5,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,25,37,109.9898722370403,5400.0,0.001
+fig,lpbig,1e-4,all,6,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,24,37,122.54427260252459,5400.0,0.001
 fig,lpbig,1e-4,all,1,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,30,37,152.35855384533102,5400.0,0.001
 fig,lpbig,1e-4,all,2,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,27,37,177.88905831218904,5400.0,0.001
 fig,lpbig,1e-4,all,3,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,27,37,228.39275862262002,5400.0,0.001
 fig,lpbig,1e-4,all,4,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,27,37,237.961266354626,5400.0,0.001
-fig,lpbig,1e-4,all,6,3,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,21,37,672.0730982981739,5400.0,0.001
-fig,lpbig,1e-4,all,7,4,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,21,37,675.9707010200738,5400.0,0.001
-fig,lpbig,1e-4,all,9,6,piqp_1e-4,piqp,PIQP (1e-6),1e-6,11,37,1683.5214273607467,5400.0,0.001
-fig,lpbig,1e-4,all,8,5,highs_1e-4,highs,HiGHS (1e-7),1e-7,15,37,1697.4724634199608,5400.0,0.001
-fig,lpbig,1e-4,largest,1,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,5,10,418.3030826888564,5400.0,0.001
-fig,lpbig,1e-4,largest,2,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,5,10,1215.9943492355678,5400.0,0.001
-fig,lpbig,1e-4,largest,4,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,3,10,1599.142305298334,5400.0,0.001
-fig,lpbig,1e-4,largest,3,1,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,4,10,2013.531549961313,5400.0,0.001
-fig,lpbig,1e-4,largest,5,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,3,10,2311.9175926681332,5400.0,0.001
-fig,lpbig,1e-4,largest,6,3,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,2,10,3355.216308531198,5400.0,0.001
-fig,lpbig,1e-4,largest,8,5,highs_1e-4,highs,HiGHS (1e-7),1e-7,1,10,3508.780657108456,5400.0,0.001
-fig,lpbig,1e-4,largest,9,6,piqp_1e-4,piqp,PIQP (1e-6),1e-6,1,10,3990.3659865204463,5400.0,0.001
-fig,lpbig,1e-4,largest,7,4,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,2,10,4199.806437094948,5400.0,0.001
-fig,sdp,1e-4,all,5,3,sdpa_1e-4,sdpa,SDPA (1e-6),1e-6,75,94,36.656456030740365,2700.0,0.001
+fig,lpbig,1e-4,all,8,4,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,18,37,739.3877303546533,5400.0,0.001
+fig,lpbig,1e-4,all,7,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,21,37,742.824599433669,5400.0,0.001
+fig,lpbig,1e-4,all,9,5,osqp_1e-4,osqp,OSQP,1e-4,17,37,1146.3557324920214,5400.0,0.001
+fig,lpbig,1e-4,all,11,7,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,12,37,1383.526187547936,5400.0,0.001
+fig,lpbig,1e-4,all,10,6,highs_1e-4,highs,HiGHS (1e-7),1e-7,15,37,1697.4724634199608,5400.0,0.001
+fig,lpbig,1e-4,largest,1,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,6,10,241.13138609909737,5400.0,0.001
+fig,lpbig,1e-4,largest,2,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,5,10,418.3030826888564,5400.0,0.001
+fig,lpbig,1e-4,largest,3,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,5,10,1215.9943492355678,5400.0,0.001
+fig,lpbig,1e-4,largest,5,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,3,10,1599.142305298334,5400.0,0.001
+fig,lpbig,1e-4,largest,4,1,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,4,10,2013.531549961313,5400.0,0.001
+fig,lpbig,1e-4,largest,6,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,3,10,2311.9175926681332,5400.0,0.001
+fig,lpbig,1e-4,largest,7,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,2,10,3454.1907479937636,5400.0,0.001
+fig,lpbig,1e-4,largest,9,5,highs_1e-4,highs,HiGHS (1e-7),1e-7,1,10,3508.780657108456,5400.0,0.001
+fig,lpbig,1e-4,largest,10,6,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,1,10,3840.6763449143014,5400.0,0.001
+fig,lpbig,1e-4,largest,8,4,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,2,10,3846.6054156693417,5400.0,0.001
+fig,lpbig,1e-4,largest,11,7,osqp_1e-4,osqp,OSQP,1e-4,1,10,4490.031090816388,5400.0,0.001
 fig,sdp,1e-4,all,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,87,94,51.9647970121774,2700.0,0.001
 fig,sdp,1e-4,all,2,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,83,94,55.94473938663302,2700.0,0.001
-fig,sdp,1e-4,all,6,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,71,94,61.933815028073695,2700.0,0.001
+fig,sdp,1e-4,all,5,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,71,94,61.933815028073695,2700.0,0.001
 fig,sdp,1e-4,all,3,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,83,94,62.73582012697872,2700.0,0.001
 fig,sdp,1e-4,all,4,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,81,94,74.2822692395521,2700.0,0.001
-fig,sdp,1e-4,all,7,5,cvxopt_1e-4,cvxopt,CVXOPT (1e-6),1e-6,66,94,103.99414307056,2700.0,0.001
-fig,sdp,1e-4,largest,2,2,sdpa_1e-4,sdpa,SDPA (1e-6),1e-6,20,24,46.71916812105695,2700.0,0.001
-fig,sdp,1e-4,largest,3,3,cvxopt_1e-4,cvxopt,CVXOPT (1e-6),1e-6,19,24,118.49146831942952,2700.0,0.001
+fig,sdp,1e-4,all,7,5,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,61,94,93.21125124016125,2700.0,0.001
+fig,sdp,1e-4,all,6,4,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,67,94,101.7835081847576,2700.0,0.001
+fig,sdp,1e-4,largest,2,2,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,19,24,116.87430920151466,2700.0,0.001
+fig,sdp,1e-4,largest,6,4,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,15,24,144.0009900629211,2700.0,0.001
 fig,sdp,1e-4,largest,7,5,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,12,24,288.1477127876553,2700.0,0.001
 fig,sdp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,22,24,318.7392912402112,2700.0,0.001
-fig,sdp,1e-4,largest,4,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,19,24,332.12831502728244,2700.0,0.001
-fig,sdp,1e-4,largest,5,4,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,19,24,409.0859730291743,2700.0,0.001
-fig,sdp,1e-4,largest,6,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,19,24,451.0429876383206,2700.0,0.001
-fig,qp,1e-5,all,1,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,154,157,1.2751846250776602,900.0,0.0001
-fig,qp,1e-5,all,2,1,piqp_1e-5,piqp,PIQP (1e-6),1e-6,153,157,2.549505852094473,900.0,0.0001
-fig,qp,1e-5,all,3,2,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,152,157,2.8432637334241395,900.0,0.0001
-fig,qp,1e-5,all,4,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,151,157,4.4669702909555,900.0,0.0001
-fig,qp,1e-5,all,5,3,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,151,157,4.721715429787599,900.0,0.0001
-fig,qp,1e-5,all,6,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,146,157,6.905703450145111,900.0,0.0001
-fig,qp,1e-5,all,7,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,145,157,7.468576096442074,900.0,0.0001
-fig,qp,1e-5,all,8,5,osqp_1e-5,osqp,OSQP,1e-5,137,157,12.729624846785192,900.0,0.0001
-fig,qp,1e-5,all,9,6,proxqp_1e-5,proxqp,ProxQP (1e-6),1e-6,118,157,28.23285480661749,900.0,0.0001
-fig,qp,1e-5,all,10,7,highs_1e-5,highs,HiGHS (1e-7),1e-7,96,157,60.69761013628364,900.0,0.0001
-fig,qp,1e-5,largest,1,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,38,40,3.668698836773835,900.0,0.0001
-fig,qp,1e-5,largest,2,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,38,40,9.585191850163255,900.0,0.0001
-fig,qp,1e-5,largest,4,2,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,37,40,10.928949132781291,900.0,0.0001
-fig,qp,1e-5,largest,5,3,piqp_1e-5,piqp,PIQP (1e-6),1e-6,37,40,11.562788826127903,900.0,0.0001
-fig,qp,1e-5,largest,3,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,38,40,12.001345661456664,900.0,0.0001
-fig,qp,1e-5,largest,6,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,36,40,14.515388399118134,900.0,0.0001
-fig,qp,1e-5,largest,7,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,36,40,16.100949638272237,900.0,0.0001
-fig,qp,1e-5,largest,8,5,osqp_1e-5,osqp,OSQP,1e-5,31,40,37.02697087325307,900.0,0.0001
-fig,qp,1e-5,largest,9,6,proxqp_1e-5,proxqp,ProxQP (1e-6),1e-6,16,40,205.39704438556595,900.0,0.0001
-fig,qp,1e-5,largest,10,7,highs_1e-5,highs,HiGHS (1e-7),1e-7,9,40,411.9446474616707,900.0,0.0001
+fig,sdp,1e-4,largest,3,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,19,24,332.12831502728244,2700.0,0.001
+fig,sdp,1e-4,largest,4,3,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,19,24,409.0859730291743,2700.0,0.001
+fig,sdp,1e-4,largest,5,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,19,24,451.0429876383206,2700.0,0.001
+fig,qp,1e-5,all,1,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,154,157,1.2751846250776602,900.0,0.0001
+fig,qp,1e-5,all,2,,cuopt_barrier_1e-5,cuopt_barrier,cuOpt barrier (GPU) (1e-4),1e-4,154,157,1.2833861856828008,900.0,0.0001
+fig,qp,1e-5,all,3,1,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,152,157,2.7509473645930136,900.0,0.0001
+fig,qp,1e-5,all,4,2,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,152,157,2.954786193037169,900.0,0.0001
+fig,qp,1e-5,all,5,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,151,157,4.4669702909555,900.0,0.0001
+fig,qp,1e-5,all,6,3,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,151,157,4.721715429787599,900.0,0.0001
+fig,qp,1e-5,all,7,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,146,157,6.905703450145111,900.0,0.0001
+fig,qp,1e-5,all,8,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,145,157,7.468576096442074,900.0,0.0001
+fig,qp,1e-5,all,9,5,osqp_1e-5,osqp,OSQP,1e-5,137,157,12.729624846785192,900.0,0.0001
+fig,qp,1e-5,all,10,6,proxqp_1e-5,proxqp,ProxQP,1e-5,112,157,34.87223399077953,900.0,0.0001
+fig,qp,1e-5,all,11,7,highs_1e-5,highs,HiGHS (1e-7),1e-7,96,157,60.69761013628364,900.0,0.0001
+fig,qp,1e-5,largest,1,,cuopt_barrier_1e-5,cuopt_barrier,cuOpt barrier (GPU) (1e-4),1e-4,38,40,3.6420096979032888,900.0,0.0001
+fig,qp,1e-5,largest,2,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,38,40,3.668698836773835,900.0,0.0001
+fig,qp,1e-5,largest,3,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,38,40,9.585191850163255,900.0,0.0001
+fig,qp,1e-5,largest,5,2,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,37,40,11.503787226370772,900.0,0.0001
+fig,qp,1e-5,largest,4,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,38,40,12.001345661456664,900.0,0.0001
+fig,qp,1e-5,largest,6,3,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,36,40,12.980647983959646,900.0,0.0001
+fig,qp,1e-5,largest,7,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,36,40,14.515388399118134,900.0,0.0001
+fig,qp,1e-5,largest,8,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,36,40,16.100949638272237,900.0,0.0001
+fig,qp,1e-5,largest,9,5,osqp_1e-5,osqp,OSQP,1e-5,31,40,37.02697087325307,900.0,0.0001
+fig,qp,1e-5,largest,10,6,proxqp_1e-5,proxqp,ProxQP,1e-5,17,40,185.1386333469053,900.0,0.0001
+fig,qp,1e-5,largest,11,7,highs_1e-5,highs,HiGHS (1e-7),1e-7,9,40,411.9446474616707,900.0,0.0001
 fig,lp,1e-5,all,1,1,highs_1e-5,highs,HiGHS (1e-7),1e-7,337,349,5.178915642724743,900.0,0.0001
 fig,lp,1e-5,all,2,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,337,349,7.1982874520351245,900.0,0.0001
-fig,lp,1e-5,all,4,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,327,349,8.174966725200004,900.0,0.0001
+fig,lp,1e-5,all,5,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,327,349,8.174966725200004,900.0,0.0001
 fig,lp,1e-5,all,3,2,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,333,349,8.387326077443564,900.0,0.0001
-fig,lp,1e-5,all,5,3,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,323,349,9.231317951785936,900.0,0.0001
-fig,lp,1e-5,all,6,4,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,321,349,10.814122650352004,900.0,0.0001
-fig,lp,1e-5,all,7,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,306,349,11.21586418839076,900.0,0.0001
-fig,lp,1e-5,all,9,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,287,349,13.28578899447113,900.0,0.0001
-fig,lp,1e-5,all,8,6,pdlp_1e-5,pdlp,PDLP (OR-Tools) (1e-6),1e-6,288,349,29.71105192215989,900.0,0.0001
-fig,lp,1e-5,all,10,7,osqp_1e-5,osqp,OSQP,1e-5,219,349,73.37207911493729,900.0,0.0001
+fig,lp,1e-5,all,4,3,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,329,349,8.96288034843922,900.0,0.0001
+fig,lp,1e-5,all,7,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,315,349,9.048364335910012,900.0,0.0001
+fig,lp,1e-5,all,6,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,323,349,9.231317951785936,900.0,0.0001
+fig,lp,1e-5,all,8,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,287,349,13.28578899447113,900.0,0.0001
+fig,lp,1e-5,all,9,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,264,349,36.00346115355728,900.0,0.0001
+fig,lp,1e-5,all,10,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,220,349,47.654548450277765,900.0,0.0001
+fig,lp,1e-5,all,11,7,osqp_1e-5,osqp,OSQP,1e-5,219,349,73.37207911493729,900.0,0.0001
 fig,lp,1e-5,largest,1,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,82,88,23.741440160297095,900.0,0.0001
 fig,lp,1e-5,largest,2,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,80,88,24.405766739376176,900.0,0.0001
 fig,lp,1e-5,largest,4,2,highs_1e-5,highs,HiGHS (1e-7),1e-7,76,88,30.963109670713095,900.0,0.0001
 fig,lp,1e-5,largest,3,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,79,88,36.17875712937058,900.0,0.0001
 fig,lp,1e-5,largest,5,3,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,74,88,39.756055896697745,900.0,0.0001
-fig,lp,1e-5,largest,7,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,61,88,55.296082045090614,900.0,0.0001
-fig,lp,1e-5,largest,6,4,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,69,88,70.85548651176263,900.0,0.0001
-fig,lp,1e-5,largest,9,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,48,88,75.03127618113807,900.0,0.0001
-fig,lp,1e-5,largest,8,6,pdlp_1e-5,pdlp,PDLP (OR-Tools) (1e-6),1e-6,51,88,159.12594547659373,900.0,0.0001
-fig,lp,1e-5,largest,10,7,osqp_1e-5,osqp,OSQP,1e-5,33,88,342.62259521415933,900.0,0.0001
+fig,lp,1e-5,largest,7,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,60,88,56.178641012191804,900.0,0.0001
+fig,lp,1e-5,largest,6,4,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,72,88,61.25787352909758,900.0,0.0001
+fig,lp,1e-5,largest,8,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,52,88,66.33278101638001,900.0,0.0001
+fig,lp,1e-5,largest,9,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,48,88,75.03127618113807,900.0,0.0001
+fig,lp,1e-5,largest,10,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,39,88,209.58904425115682,900.0,0.0001
+fig,lp,1e-5,largest,11,7,osqp_1e-5,osqp,OSQP,1e-5,33,88,342.62259521415933,900.0,0.0001
+fig,lpbig,1e-5,all,5,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,21,37,201.9236351820269,5400.0,0.0001
 fig,lpbig,1e-5,all,2,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,25,37,253.38150180983013,5400.0,0.0001
 fig,lpbig,1e-5,all,1,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,26,37,264.01934210941795,5400.0,0.0001
 fig,lpbig,1e-5,all,3,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,25,37,335.8424786127911,5400.0,0.0001
 fig,lpbig,1e-5,all,4,2,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,24,37,390.94142140859583,5400.0,0.0001
-fig,lpbig,1e-5,all,6,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,16,37,411.7195119093254,5400.0,0.0001
-fig,lpbig,1e-5,all,5,3,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,21,37,672.0730982981739,5400.0,0.0001
-fig,lpbig,1e-5,all,8,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,14,37,1206.735942436585,5400.0,0.0001
-fig,lpbig,1e-5,all,7,4,highs_1e-5,highs,HiGHS (1e-7),1e-7,15,37,1697.4724634199608,5400.0,0.0001
-fig,lpbig,1e-5,all,9,6,piqp_1e-5,piqp,PIQP (1e-6),1e-6,10,37,1743.0558277621656,5400.0,0.0001
-fig,lpbig,1e-5,largest,1,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,3,10,1149.9974657862983,5400.0,0.0001
-fig,lpbig,1e-5,largest,2,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,3,10,1681.388873226421,5400.0,0.0001
-fig,lpbig,1e-5,largest,3,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,3,10,1717.651161121843,5400.0,0.0001
-fig,lpbig,1e-5,largest,4,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,3,10,2529.0709362324787,5400.0,0.0001
-fig,lpbig,1e-5,largest,5,2,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,3,10,2552.909095815706,5400.0,0.0001
-fig,lpbig,1e-5,largest,6,3,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,2,10,3355.216308531198,5400.0,0.0001
-fig,lpbig,1e-5,largest,7,4,highs_1e-5,highs,HiGHS (1e-7),1e-7,1,10,3508.780657108456,5400.0,0.0001
-fig,lpbig,1e-5,largest,8,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,1,10,3990.3659865204463,5400.0,0.0001
-fig,lpbig,1e-5,largest,9,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,1,10,4686.334974871742,5400.0,0.0001
-fig,qp,1e-6,all,2,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,152,157,1.89333152624158,900.0,1e-05
-fig,qp,1e-6,all,1,1,piqp_1e-6,piqp,PIQP,1e-6,153,157,2.549505852094473,900.0,1e-05
-fig,qp,1e-6,all,3,2,clarabel_1e-6,clarabel,Clarabel,1e-6,149,157,3.751522734396149,900.0,1e-05
-fig,qp,1e-6,all,4,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,148,157,6.091165017223894,900.0,1e-05
-fig,qp,1e-6,all,5,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,148,157,6.145649625810769,900.0,1e-05
-fig,qp,1e-6,all,6,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,145,157,7.731908652067279,900.0,1e-05
-fig,qp,1e-6,all,7,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,142,157,9.477575052423543,900.0,1e-05
-fig,qp,1e-6,all,8,5,osqp_1e-6,osqp,OSQP,1e-6,126,157,23.778825053765033,900.0,1e-05
-fig,qp,1e-6,all,9,6,proxqp_1e-6,proxqp,ProxQP,1e-6,113,157,33.10560624977338,900.0,1e-05
-fig,qp,1e-6,all,10,7,highs_1e-6,highs,HiGHS (1e-7),1e-7,87,157,78.99222395144344,900.0,1e-05
-fig,qp,1e-6,largest,1,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,37,40,5.082514809271718,900.0,1e-05
-fig,qp,1e-6,largest,2,1,piqp_1e-6,piqp,PIQP,1e-6,37,40,11.562788826127903,900.0,1e-05
-fig,qp,1e-6,largest,3,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,35,40,14.151077639369309,900.0,1e-05
-fig,qp,1e-6,largest,4,2,clarabel_1e-6,clarabel,Clarabel,1e-6,35,40,14.449003377535728,900.0,1e-05
-fig,qp,1e-6,largest,5,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,35,40,14.534718468456706,900.0,1e-05
-fig,qp,1e-6,largest,6,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,35,40,16.407223929587033,900.0,1e-05
-fig,qp,1e-6,largest,7,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,32,40,25.964686694688943,900.0,1e-05
-fig,qp,1e-6,largest,8,5,osqp_1e-6,osqp,OSQP,1e-6,31,40,41.88399539302728,900.0,1e-05
-fig,qp,1e-6,largest,9,6,proxqp_1e-6,proxqp,ProxQP,1e-6,15,40,224.11435499242396,900.0,1e-05
-fig,qp,1e-6,largest,10,7,highs_1e-6,highs,HiGHS (1e-7),1e-7,8,40,459.30426708411653,900.0,1e-05
+fig,lpbig,1e-5,all,7,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,16,37,411.7195119093254,5400.0,0.0001
+fig,lpbig,1e-5,all,6,3,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,21,37,742.824599433669,5400.0,0.0001
+fig,lpbig,1e-5,all,9,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,14,37,1206.735942436585,5400.0,0.0001
+fig,lpbig,1e-5,all,11,7,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,12,37,1383.526187547936,5400.0,0.0001
+fig,lpbig,1e-5,all,10,6,osqp_1e-5,osqp,OSQP,1e-5,14,37,1672.5485742016435,5400.0,0.0001
+fig,lpbig,1e-5,all,8,4,highs_1e-5,highs,HiGHS (1e-7),1e-7,15,37,1697.4724634199608,5400.0,0.0001
+fig,lpbig,1e-5,largest,1,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,4,10,701.403431432068,5400.0,0.0001
+fig,lpbig,1e-5,largest,2,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,3,10,1149.9974657862983,5400.0,0.0001
+fig,lpbig,1e-5,largest,3,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,3,10,1681.388873226421,5400.0,0.0001
+fig,lpbig,1e-5,largest,4,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,3,10,1717.651161121843,5400.0,0.0001
+fig,lpbig,1e-5,largest,5,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,3,10,2529.0709362324787,5400.0,0.0001
+fig,lpbig,1e-5,largest,6,2,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,3,10,2552.909095815706,5400.0,0.0001
+fig,lpbig,1e-5,largest,7,3,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,2,10,3454.1907479937636,5400.0,0.0001
+fig,lpbig,1e-5,largest,8,4,highs_1e-5,highs,HiGHS (1e-7),1e-7,1,10,3508.780657108456,5400.0,0.0001
+fig,lpbig,1e-5,largest,9,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,1,10,3840.6763449143014,5400.0,0.0001
+fig,lpbig,1e-5,largest,10,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,1,10,4686.334974871742,5400.0,0.0001
+fig,lpbig,1e-5,largest,11,7,osqp_1e-5,osqp,OSQP,1e-5,1,10,4838.997267660558,5400.0,0.0001
+fig,qp,1e-6,all,1,,cuopt_barrier_1e-6,cuopt_barrier,cuOpt barrier (GPU) (1e-4),1e-4,153,157,1.6119178806458248,900.0,1e-05
+fig,qp,1e-6,all,2,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,152,157,1.89333152624158,900.0,1e-05
+fig,qp,1e-6,all,3,1,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,152,157,2.7509473645930136,900.0,1e-05
+fig,qp,1e-6,all,4,2,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,151,157,3.288200957381374,900.0,1e-05
+fig,qp,1e-6,all,5,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,148,157,6.091165017223894,900.0,1e-05
+fig,qp,1e-6,all,6,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,148,157,6.145649625810769,900.0,1e-05
+fig,qp,1e-6,all,7,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,145,157,7.731908652067279,900.0,1e-05
+fig,qp,1e-6,all,8,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,142,157,9.477575052423543,900.0,1e-05
+fig,qp,1e-6,all,9,5,osqp_1e-6,osqp,OSQP,1e-6,126,157,23.778825053765033,900.0,1e-05
+fig,qp,1e-6,all,10,6,proxqp_1e-6,proxqp,ProxQP,1e-6,113,157,33.10560624977338,900.0,1e-05
+fig,qp,1e-6,all,11,7,highs_1e-6,highs,HiGHS (1e-7),1e-7,87,157,78.99222395144344,900.0,1e-05
+fig,qp,1e-6,largest,1,,cuopt_barrier_1e-6,cuopt_barrier,cuOpt barrier (GPU) (1e-4),1e-4,38,40,3.6420096979032888,900.0,1e-05
+fig,qp,1e-6,largest,2,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,37,40,5.082514809271718,900.0,1e-05
+fig,qp,1e-6,largest,3,1,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,36,40,12.980647983959646,900.0,1e-05
+fig,qp,1e-6,largest,4,2,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,36,40,13.75915600575621,900.0,1e-05
+fig,qp,1e-6,largest,5,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,35,40,14.151077639369309,900.0,1e-05
+fig,qp,1e-6,largest,6,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,35,40,14.534718468456706,900.0,1e-05
+fig,qp,1e-6,largest,7,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,35,40,16.407223929587033,900.0,1e-05
+fig,qp,1e-6,largest,8,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,32,40,25.964686694688943,900.0,1e-05
+fig,qp,1e-6,largest,9,5,osqp_1e-6,osqp,OSQP,1e-6,31,40,41.88399539302728,900.0,1e-05
+fig,qp,1e-6,largest,10,6,proxqp_1e-6,proxqp,ProxQP,1e-6,15,40,224.11435499242396,900.0,1e-05
+fig,qp,1e-6,largest,11,7,highs_1e-6,highs,HiGHS (1e-7),1e-7,8,40,459.30426708411653,900.0,1e-05
 fig,lp,1e-6,all,1,1,highs_1e-6,highs,HiGHS (1e-7),1e-7,337,349,5.178915642724743,900.0,1e-05
 fig,lp,1e-6,all,2,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,329,349,9.742905123519591,900.0,1e-05
+fig,lp,1e-6,all,7,5,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,311,349,9.858241686801204,900.0,1e-05
+fig,lp,1e-6,all,4,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,324,349,10.07731299759119,900.0,1e-05
 fig,lp,1e-6,all,3,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,327,349,10.716059086863446,900.0,1e-05
-fig,lp,1e-6,all,4,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,320,349,10.756737462183047,900.0,1e-05
-fig,lp,1e-6,all,5,3,clarabel_1e-6,clarabel,Clarabel,1e-6,315,349,12.136058892531679,900.0,1e-05
+fig,lp,1e-6,all,5,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,320,349,10.756737462183047,900.0,1e-05
 fig,lp,1e-6,all,6,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,314,349,12.846641676254126,900.0,1e-05
-fig,lp,1e-6,all,7,5,piqp_1e-6,piqp,PIQP,1e-6,289,349,15.688502831089469,900.0,1e-05
-fig,lp,1e-6,all,8,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,278,349,16.09166918634154,900.0,1e-05
+fig,lp,1e-6,all,8,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,278,349,16.09166918634154,900.0,1e-05
 fig,lp,1e-6,all,9,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,263,349,38.61116168279399,900.0,1e-05
-fig,lp,1e-6,all,10,7,osqp_1e-6,osqp,OSQP,1e-6,175,349,130.09121940098166,900.0,1e-05
+fig,lp,1e-6,all,10,,cuopt_pdlp_1e-6,cuopt_pdlp,cuOpt PDLP (GPU),1e-6,235,349,39.060887322956944,900.0,1e-05
+fig,lp,1e-6,all,11,7,osqp_1e-6,osqp,OSQP,1e-6,175,349,130.09121940098166,900.0,1e-05
 fig,lp,1e-6,largest,2,1,highs_1e-6,highs,HiGHS (1e-7),1e-7,76,88,30.963109670713095,900.0,1e-05
 fig,lp,1e-6,largest,3,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,76,88,31.921193717263158,900.0,1e-05
 fig,lp,1e-6,largest,1,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,77,88,35.29256397934283,900.0,1e-05
 fig,lp,1e-6,largest,4,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,75,88,45.0567593149049,900.0,1e-05
-fig,lp,1e-6,largest,5,3,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,70,88,51.261080923232505,900.0,1e-05
-fig,lp,1e-6,largest,6,4,clarabel_1e-6,clarabel,Clarabel,1e-6,67,88,74.70881349874443,900.0,1e-05
-fig,lp,1e-6,largest,7,5,piqp_1e-6,piqp,PIQP,1e-6,53,88,82.72295849672285,900.0,1e-05
-fig,lp,1e-6,largest,8,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,42,88,104.86878532842306,900.0,1e-05
-fig,lp,1e-6,largest,9,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,40,88,220.93381918945175,900.0,1e-05
-fig,lp,1e-6,largest,10,7,osqp_1e-6,osqp,OSQP,1e-6,20,88,466.45193025537156,900.0,1e-05
-fig,sdp,1e-6,all,2,2,sdpa_1e-6,sdpa,SDPA,1e-6,68,94,60.485411029357394,2700.0,1e-05
+fig,lp,1e-6,largest,6,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,70,88,51.261080923232505,900.0,1e-05
+fig,lp,1e-6,largest,7,5,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,58,88,60.65164287664962,900.0,1e-05
+fig,lp,1e-6,largest,5,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,71,88,63.434689737011325,900.0,1e-05
+fig,lp,1e-6,largest,8,,cuopt_pdlp_1e-6,cuopt_pdlp,cuOpt PDLP (GPU),1e-6,51,88,73.07827856337,900.0,1e-05
+fig,lp,1e-6,largest,9,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,42,88,104.86878532842306,900.0,1e-05
+fig,lp,1e-6,largest,10,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,40,88,220.93381918945175,900.0,1e-05
+fig,lp,1e-6,largest,11,7,osqp_1e-6,osqp,OSQP,1e-6,20,88,466.45193025537156,900.0,1e-05
 fig,sdp,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,69,94,68.32143548804667,2700.0,1e-05
-fig,sdp,1e-6,all,3,3,cvxopt_1e-6,cvxopt,CVXOPT,1e-6,66,94,103.99414307056,2700.0,1e-05
-fig,sdp,1e-6,all,5,4,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,62,94,177.06668982376928,2700.0,1e-05
-fig,sdp,1e-6,all,4,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,65,94,179.86325353207243,2700.0,1e-05
+fig,sdp,1e-6,all,5,4,sdpa_1e-6,sdpa,SDPA (1e-7),1e-7,60,94,99.09241500824204,2700.0,1e-05
+fig,sdp,1e-6,all,2,2,cvxopt_dflt_1e-6,cvxopt_dflt,CVXOPT default,1e-6,67,94,101.7835081847576,2700.0,1e-05
+fig,sdp,1e-6,all,4,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,62,94,177.06668982376928,2700.0,1e-05
+fig,sdp,1e-6,all,3,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,65,94,179.86325353207243,2700.0,1e-05
 fig,sdp,1e-6,all,6,5,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,60,94,190.34272159376255,2700.0,1e-05
 fig,sdp,1e-6,all,7,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,54,94,282.0425110150533,2700.0,1e-05
-fig,sdp,1e-6,largest,1,1,sdpa_1e-6,sdpa,SDPA,1e-6,20,24,46.71916812105695,2700.0,1e-05
-fig,sdp,1e-6,largest,2,2,cvxopt_1e-6,cvxopt,CVXOPT,1e-6,19,24,118.49146831942952,2700.0,1e-05
+fig,sdp,1e-6,largest,1,1,cvxopt_dflt_1e-6,cvxopt_dflt,CVXOPT default,1e-6,19,24,116.87430920151466,2700.0,1e-05
+fig,sdp,1e-6,largest,2,2,sdpa_1e-6,sdpa,SDPA (1e-7),1e-7,15,24,144.0009900629211,2700.0,1e-05
 fig,sdp,1e-6,largest,3,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,11,24,319.4632263723634,2700.0,1e-05
 fig,sdp,1e-6,largest,4,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,10,24,1349.6393279173076,2700.0,1e-05
 fig,sdp,1e-6,largest,6,5,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,9,24,1425.4035291756866,2700.0,1e-05
 fig,sdp,1e-6,largest,5,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,10,24,1454.6030023076703,2700.0,1e-05
 fig,sdp,1e-6,largest,7,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,8,24,1731.4003900923226,2700.0,1e-05
-fig,infeas,1e-4,all,1,1,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,27,29,3.8988580637384036,900.0,0.001
-fig,infeas,1e-4,all,2,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,27,29,5.2554667854518,900.0,0.001
-fig,infeas,1e-4,all,3,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,26,29,6.153543637762496,900.0,0.001
-fig,infeas,1e-4,all,4,3,highs_1e-4,highs,HiGHS (1e-7),1e-7,25,29,9.10417657472211,900.0,0.001
-fig,infeas,1e-4,all,5,4,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,25,29,9.18233532350689,900.0,0.001
-fig,infeas,1e-4,all,6,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,25,29,9.392110369018106,900.0,0.001
-fig,infeas,1e-4,all,7,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,24,29,12.024871577489403,900.0,0.001
+fig,infeas,1e-4,all,1,1,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,27,29,3.7721029586602697,900.0,0.001
+fig,infeas,1e-4,all,2,2,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,27,29,3.9173225507998346,900.0,0.001
+fig,infeas,1e-4,all,3,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,27,29,5.2554667854518,900.0,0.001
+fig,infeas,1e-4,all,4,3,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,26,29,6.153543637762496,900.0,0.001
+fig,infeas,1e-4,all,5,4,highs_1e-4,highs,HiGHS (1e-7),1e-7,25,29,9.10417657472211,900.0,0.001
+fig,infeas,1e-4,all,6,5,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,25,29,9.18233532350689,900.0,0.001
+fig,infeas,1e-4,all,7,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,25,29,9.392110369018106,900.0,0.001
 fig,infeas,1e-4,all,8,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,24,29,30.514316929817845,900.0,0.001
 fig,infeas,1e-4,all,9,7,osqp_1e-4,osqp,OSQP,1e-4,16,29,72.06056855687362,900.0,0.001
-fig,infeas,1e-4,all,10,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,0,29,899.9999999999991,900.0,0.001
+fig,infeas,1e-4,all,10,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,0,29,899.9999999999991,900.0,0.001
 fig,infeas,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,8,8,0.376935059298912,900.0,0.001
 fig,infeas,1e-4,largest,2,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,8,8,0.4080694103017599,900.0,0.001
-fig,infeas,1e-4,largest,3,2,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,8,8,0.6606136601397683,900.0,0.001
+fig,infeas,1e-4,largest,3,2,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,8,8,0.7104357750630204,900.0,0.001
 fig,infeas,1e-4,largest,4,3,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,8,8,0.9912780317523353,900.0,0.001
 fig,infeas,1e-4,largest,5,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,8,8,1.3656487246989641,900.0,0.001
-fig,infeas,1e-4,largest,6,4,highs_1e-4,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,0.001
-fig,infeas,1e-4,largest,7,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,6,8,22.100218643555685,900.0,0.001
+fig,infeas,1e-4,largest,6,4,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,7,8,8.135418842618162,900.0,0.001
+fig,infeas,1e-4,largest,7,5,highs_1e-4,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,0.001
 fig,infeas,1e-4,largest,8,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,6,8,93.71763590702834,900.0,0.001
 fig,infeas,1e-4,largest,9,7,osqp_1e-4,osqp,OSQP,1e-4,3,8,207.43178328799033,900.0,0.001
-fig,infeas,1e-4,largest,10,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,0,8,899.9999999999999,900.0,0.001
-fig,infeas,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel,1e-6,27,29,3.8988580637384036,900.0,1e-05
+fig,infeas,1e-4,largest,10,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,0,8,899.9999999999999,900.0,0.001
+fig,infeas,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,27,29,3.9173225507998346,900.0,1e-05
 fig,infeas,1e-6,all,2,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,26,29,6.139747889093787,900.0,1e-05
 fig,infeas,1e-6,all,3,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,26,29,6.283424621501123,900.0,1e-05
 fig,infeas,1e-6,all,4,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,26,29,6.983351833936105,900.0,1e-05
 fig,infeas,1e-6,all,5,3,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,26,29,7.0025817754155995,900.0,1e-05
 fig,infeas,1e-6,all,6,4,highs_1e-6,highs,HiGHS (1e-7),1e-7,25,29,9.10417657472211,900.0,1e-05
-fig,infeas,1e-6,all,8,6,piqp_1e-6,piqp,PIQP,1e-6,23,29,15.711123273976824,900.0,1e-05
-fig,infeas,1e-6,all,7,5,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,24,29,30.57421246324583,900.0,1e-05
+fig,infeas,1e-6,all,7,5,piqp_dflt_inf6_1e-6,piqp_dflt_inf6,"PIQP default, inf tol 1e-6 (1e-8)",1e-8,24,29,12.003211646578624,900.0,1e-05
+fig,infeas,1e-6,all,8,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,24,29,30.57421246324583,900.0,1e-05
 fig,infeas,1e-6,all,9,7,osqp_1e-6,osqp,OSQP,1e-6,17,29,64.88267183864916,900.0,1e-05
-fig,infeas,1e-6,all,10,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,0,29,899.9999999999991,900.0,1e-05
+fig,infeas,1e-6,all,10,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,0,29,899.9999999999991,900.0,1e-05
 fig,infeas,1e-6,largest,1,1,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,8,8,0.3420131271574167,900.0,1e-05
 fig,infeas,1e-6,largest,2,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,8,8,0.46502379572512,900.0,1e-05
-fig,infeas,1e-6,largest,3,2,clarabel_1e-6,clarabel,Clarabel,1e-6,8,8,0.6606136601397683,900.0,1e-05
+fig,infeas,1e-6,largest,3,2,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,8,8,0.7104357750630204,900.0,1e-05
 fig,infeas,1e-6,largest,4,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,8,8,1.8911748803948463,900.0,1e-05
 fig,infeas,1e-6,largest,5,3,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,8,8,2.3836363345986804,900.0,1e-05
-fig,infeas,1e-6,largest,6,4,highs_1e-6,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,1e-05
-fig,infeas,1e-6,largest,7,5,piqp_1e-6,piqp,PIQP,1e-6,6,8,22.100218643555685,900.0,1e-05
+fig,infeas,1e-6,largest,6,4,piqp_dflt_inf6_1e-6,piqp_dflt_inf6,"PIQP default, inf tol 1e-6 (1e-8)",1e-8,7,8,8.252966589936296,900.0,1e-05
+fig,infeas,1e-6,largest,7,5,highs_1e-6,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,1e-05
 fig,infeas,1e-6,largest,8,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,6,8,94.01952451908387,900.0,1e-05
 fig,infeas,1e-6,largest,9,7,osqp_1e-6,osqp,OSQP,1e-6,2,8,394.02400984570676,900.0,1e-05
-fig,infeas,1e-6,largest,10,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,0,8,899.9999999999999,900.0,1e-05
+fig,infeas,1e-6,largest,10,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,0,8,899.9999999999999,900.0,1e-05
 fig,infeas,1e-8,all,1,,scs333_cudss_1e-8,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-8,27,29,5.451050987746875,900.0,1e-07
 fig,infeas,1e-8,all,2,1,scs333_cpu_1e-8,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-8,26,29,6.134728077564922,900.0,1e-07
 fig,infeas,1e-8,all,3,,scs332_cudss_1e-8,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-8,26,29,7.2579493088042355,900.0,1e-07
 fig,infeas,1e-8,all,4,2,scs332_cpu_1e-8,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-8,26,29,7.451356742284261,900.0,1e-07
 fig,infeas,1e-8,all,5,3,highs_1e-8,highs,HiGHS,1e-8,24,29,12.964269258538756,900.0,1e-07
 fig,infeas,1e-8,all,7,5,clarabel_1e-8,clarabel,Clarabel,1e-8,23,29,15.92119170696952,900.0,1e-07
-fig,infeas,1e-8,all,8,6,piqp_1e-8,piqp,PIQP,1e-8,21,29,25.479104299285112,900.0,1e-07
 fig,infeas,1e-8,all,6,4,pdlp_1e-8,pdlp,PDLP (OR-Tools),1e-8,24,29,30.83288942184098,900.0,1e-07
+fig,infeas,1e-8,all,8,6,piqp_dflt_inf8_1e-8,piqp_dflt_inf8,"PIQP default, inf tol 1e-8",1e-8,18,29,45.714890754187,900.0,1e-07
 fig,infeas,1e-8,all,9,7,osqp_1e-8,osqp,OSQP,1e-8,15,29,88.8137982018199,900.0,1e-07
-fig,infeas,1e-8,all,10,,cuopt_1e-8,cuopt,cuOpt (GPU),1e-8,0,29,899.9999999999991,900.0,1e-07
+fig,infeas,1e-8,all,10,,cuopt_1e-8,cuopt,cuOpt concurrent (GPU),1e-8,0,29,899.9999999999991,900.0,1e-07
 fig,infeas,1e-8,largest,1,1,scs333_cpu_1e-8,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-8,8,8,0.3329593757038438,900.0,1e-07
 fig,infeas,1e-8,largest,2,,scs333_cudss_1e-8,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-8,8,8,0.46485999759539354,900.0,1e-07
 fig,infeas,1e-8,largest,3,2,scs332_cpu_1e-8,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-8,8,8,2.10726206660968,900.0,1e-07
 fig,infeas,1e-8,largest,4,,scs332_cudss_1e-8,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-8,8,8,2.4492388181854583,900.0,1e-07
 fig,infeas,1e-8,largest,5,3,highs_1e-8,highs,HiGHS,1e-8,7,8,11.300097719845478,900.0,1e-07
 fig,infeas,1e-8,largest,6,4,clarabel_1e-8,clarabel,Clarabel,1e-8,6,8,23.0540257326765,900.0,1e-07
-fig,infeas,1e-8,largest,8,6,piqp_1e-8,piqp,PIQP,1e-8,4,8,93.14905244711775,900.0,1e-07
 fig,infeas,1e-8,largest,7,5,pdlp_1e-8,pdlp,PDLP (OR-Tools),1e-8,6,8,95.06251829414327,900.0,1e-07
+fig,infeas,1e-8,largest,8,6,piqp_dflt_inf8_1e-8,piqp_dflt_inf8,"PIQP default, inf tol 1e-8",1e-8,3,8,161.64692625940293,900.0,1e-07
 fig,infeas,1e-8,largest,9,7,osqp_1e-8,osqp,OSQP,1e-8,2,8,389.8309244083521,900.0,1e-07
-fig,infeas,1e-8,largest,10,,cuopt_1e-8,cuopt,cuOpt (GPU),1e-8,0,8,899.9999999999999,900.0,1e-07
+fig,infeas,1e-8,largest,10,,cuopt_1e-8,cuopt,cuOpt concurrent (GPU),1e-8,0,8,899.9999999999999,900.0,1e-07
 fig,infsdp,1e-4,all,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,4,4,0.013317206148157013,2700.0,0.001
 fig,infsdp,1e-4,all,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,4,4,0.014475600433959457,2700.0,0.001
-fig,infsdp,1e-4,all,3,3,sdpa_1e-4,sdpa,SDPA,1e-4,4,4,0.019498581222592293,2700.0,0.001
+fig,infsdp,1e-4,all,3,3,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,4,4,0.018572713706312527,2700.0,0.001
 fig,infsdp,1e-4,all,4,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,4,4,0.03047413079526784,2700.0,0.001
 fig,infsdp,1e-4,all,5,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,4,4,0.06387667819562282,2700.0,0.001
-fig,infsdp,1e-4,all,6,4,clarabel_1e-4,clarabel,Clarabel,1e-4,4,4,0.1377113288724061,2700.0,0.001
-fig,infsdp,1e-4,all,7,5,cvxopt_1e-4,cvxopt,CVXOPT,1e-4,4,4,0.16019714620917114,2700.0,0.001
+fig,infsdp,1e-4,all,6,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,4,4,0.12883142254504598,2700.0,0.001
+fig,infsdp,1e-4,all,7,5,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,4,4,0.1660340140654739,2700.0,0.001
 fig,infsdp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,4,4,0.013317206148157013,2700.0,0.001
 fig,infsdp,1e-4,largest,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,4,4,0.014475600433959457,2700.0,0.001
-fig,infsdp,1e-4,largest,3,3,sdpa_1e-4,sdpa,SDPA,1e-4,4,4,0.019498581222592293,2700.0,0.001
+fig,infsdp,1e-4,largest,3,3,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,4,4,0.018572713706312527,2700.0,0.001
 fig,infsdp,1e-4,largest,4,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,4,4,0.03047413079526784,2700.0,0.001
 fig,infsdp,1e-4,largest,5,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,4,4,0.06387667819562282,2700.0,0.001
-fig,infsdp,1e-4,largest,6,4,clarabel_1e-4,clarabel,Clarabel,1e-4,4,4,0.1377113288724061,2700.0,0.001
-fig,infsdp,1e-4,largest,7,5,cvxopt_1e-4,cvxopt,CVXOPT,1e-4,4,4,0.16019714620917114,2700.0,0.001
-fig_cpu,qp,1e-4,all,1,1,piqp_1e-4,piqp,PIQP (1e-6),1e-6,153,157,2.549505852094473,900.0,0.001
-fig_cpu,qp,1e-4,all,2,2,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,152,157,2.8432637334241395,900.0,0.001
+fig,infsdp,1e-4,largest,6,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,4,4,0.12883142254504598,2700.0,0.001
+fig,infsdp,1e-4,largest,7,5,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,4,4,0.1660340140654739,2700.0,0.001
+fig_cpu,qp,1e-4,all,1,1,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,152,157,2.7509473645930136,900.0,0.001
+fig_cpu,qp,1e-4,all,2,2,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,152,157,2.954786193037169,900.0,0.001
 fig_cpu,qp,1e-4,all,3,3,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,152,157,3.475377062692825,900.0,0.001
 fig_cpu,qp,1e-4,all,4,4,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,149,157,5.64362824060856,900.0,0.001
 fig_cpu,qp,1e-4,all,5,5,osqp_1e-4,osqp,OSQP,1e-4,140,157,9.697762484832811,900.0,0.001
-fig_cpu,qp,1e-4,all,6,6,proxqp_1e-4,proxqp,ProxQP (1e-5),1e-5,113,157,33.70569872496189,900.0,0.001
+fig_cpu,qp,1e-4,all,6,6,proxqp_1e-4,proxqp,ProxQP,1e-4,116,157,30.040022621044287,900.0,0.001
 fig_cpu,qp,1e-4,all,7,7,highs_1e-4,highs,HiGHS (1e-7),1e-7,105,157,50.629364351663135,900.0,0.001
 fig_cpu,qp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,39,40,8.32480418870697,900.0,0.001
-fig_cpu,qp,1e-4,largest,3,3,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,37,40,10.928949132781291,900.0,0.001
-fig_cpu,qp,1e-4,largest,4,4,piqp_1e-4,piqp,PIQP (1e-6),1e-6,37,40,11.562788826127903,900.0,0.001
+fig_cpu,qp,1e-4,largest,3,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,37,40,11.503787226370772,900.0,0.001
 fig_cpu,qp,1e-4,largest,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,38,40,12.340479225104477,900.0,0.001
+fig_cpu,qp,1e-4,largest,4,4,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,36,40,12.980647983959646,900.0,0.001
 fig_cpu,qp,1e-4,largest,5,5,osqp_1e-4,osqp,OSQP,1e-4,31,40,31.90666695849626,900.0,0.001
-fig_cpu,qp,1e-4,largest,6,6,proxqp_1e-4,proxqp,ProxQP (1e-5),1e-5,17,40,185.1386333469053,900.0,0.001
+fig_cpu,qp,1e-4,largest,6,6,proxqp_1e-4,proxqp,ProxQP,1e-4,17,40,181.76610729303124,900.0,0.001
 fig_cpu,qp,1e-4,largest,7,7,highs_1e-4,highs,HiGHS (1e-7),1e-7,12,40,363.39759210574846,900.0,0.001
 fig_cpu,lp,1e-4,all,1,1,highs_1e-4,highs,HiGHS (1e-7),1e-7,337,349,5.178915642724743,900.0,0.001
 fig_cpu,lp,1e-4,all,2,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,336,349,6.419455347826933,900.0,0.001
 fig_cpu,lp,1e-4,all,3,3,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,331,349,6.941367292232755,900.0,0.001
-fig_cpu,lp,1e-4,all,4,4,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,329,349,9.039806693856114,900.0,0.001
-fig_cpu,lp,1e-4,all,5,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,313,349,9.4993431162309,900.0,0.001
-fig_cpu,lp,1e-4,all,6,6,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,301,349,23.719326849017108,900.0,0.001
+fig_cpu,lp,1e-4,all,5,5,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,318,349,8.469369827542085,900.0,0.001
+fig_cpu,lp,1e-4,all,4,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,330,349,8.72271615332335,900.0,0.001
+fig_cpu,lp,1e-4,all,6,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,282,349,25.445980804223232,900.0,0.001
 fig_cpu,lp,1e-4,all,7,7,osqp_1e-4,osqp,OSQP,1e-4,260,349,41.74778118850473,900.0,0.001
 fig_cpu,lp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,81,88,26.751840157892936,900.0,0.001
 fig_cpu,lp,1e-4,largest,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,79,88,28.26791278728684,900.0,0.001
 fig_cpu,lp,1e-4,largest,3,3,highs_1e-4,highs,HiGHS (1e-7),1e-7,76,88,30.963109670713095,900.0,0.001
-fig_cpu,lp,1e-4,largest,5,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,62,88,53.07149296934073,900.0,0.001
-fig_cpu,lp,1e-4,largest,4,4,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,73,88,59.59695271409885,900.0,0.001
-fig_cpu,lp,1e-4,largest,6,6,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,55,88,130.74261603294448,900.0,0.001
+fig_cpu,lp,1e-4,largest,5,5,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,61,88,54.25938331080539,900.0,0.001
+fig_cpu,lp,1e-4,largest,4,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,72,88,61.25787352909758,900.0,0.001
+fig_cpu,lp,1e-4,largest,6,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,45,88,153.43456490020378,900.0,0.001
 fig_cpu,lp,1e-4,largest,7,7,osqp_1e-4,osqp,OSQP,1e-4,44,88,219.87987129592483,900.0,0.001
 fig_cpu,lpbig,1e-4,all,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,27,37,228.39275862262002,5400.0,0.001
 fig_cpu,lpbig,1e-4,all,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,27,37,237.961266354626,5400.0,0.001
-fig_cpu,lpbig,1e-4,all,3,3,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,21,37,672.0730982981739,5400.0,0.001
-fig_cpu,lpbig,1e-4,all,4,4,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,21,37,675.9707010200738,5400.0,0.001
-fig_cpu,lpbig,1e-4,all,6,6,piqp_1e-4,piqp,PIQP (1e-6),1e-6,11,37,1683.5214273607467,5400.0,0.001
-fig_cpu,lpbig,1e-4,all,5,5,highs_1e-4,highs,HiGHS (1e-7),1e-7,15,37,1697.4724634199608,5400.0,0.001
+fig_cpu,lpbig,1e-4,all,4,4,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,18,37,739.3877303546533,5400.0,0.001
+fig_cpu,lpbig,1e-4,all,3,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,21,37,742.824599433669,5400.0,0.001
+fig_cpu,lpbig,1e-4,all,5,5,osqp_1e-4,osqp,OSQP,1e-4,17,37,1146.3557324920214,5400.0,0.001
+fig_cpu,lpbig,1e-4,all,7,7,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,12,37,1383.526187547936,5400.0,0.001
+fig_cpu,lpbig,1e-4,all,6,6,highs_1e-4,highs,HiGHS (1e-7),1e-7,15,37,1697.4724634199608,5400.0,0.001
 fig_cpu,lpbig,1e-4,largest,1,1,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,4,10,2013.531549961313,5400.0,0.001
 fig_cpu,lpbig,1e-4,largest,2,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,3,10,2311.9175926681332,5400.0,0.001
-fig_cpu,lpbig,1e-4,largest,3,3,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,2,10,3355.216308531198,5400.0,0.001
+fig_cpu,lpbig,1e-4,largest,3,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,2,10,3454.1907479937636,5400.0,0.001
 fig_cpu,lpbig,1e-4,largest,5,5,highs_1e-4,highs,HiGHS (1e-7),1e-7,1,10,3508.780657108456,5400.0,0.001
-fig_cpu,lpbig,1e-4,largest,6,6,piqp_1e-4,piqp,PIQP (1e-6),1e-6,1,10,3990.3659865204463,5400.0,0.001
-fig_cpu,lpbig,1e-4,largest,4,4,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,2,10,4199.806437094948,5400.0,0.001
-fig_cpu,sdp,1e-4,all,3,3,sdpa_1e-4,sdpa,SDPA (1e-6),1e-6,75,94,36.656456030740365,2700.0,0.001
+fig_cpu,lpbig,1e-4,largest,6,6,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,1,10,3840.6763449143014,5400.0,0.001
+fig_cpu,lpbig,1e-4,largest,4,4,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,2,10,3846.6054156693417,5400.0,0.001
+fig_cpu,lpbig,1e-4,largest,7,7,osqp_1e-4,osqp,OSQP,1e-4,1,10,4490.031090816388,5400.0,0.001
 fig_cpu,sdp,1e-4,all,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,87,94,51.9647970121774,2700.0,0.001
-fig_cpu,sdp,1e-4,all,4,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,71,94,61.933815028073695,2700.0,0.001
+fig_cpu,sdp,1e-4,all,3,3,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,71,94,61.933815028073695,2700.0,0.001
 fig_cpu,sdp,1e-4,all,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,83,94,62.73582012697872,2700.0,0.001
-fig_cpu,sdp,1e-4,all,5,5,cvxopt_1e-4,cvxopt,CVXOPT (1e-6),1e-6,66,94,103.99414307056,2700.0,0.001
-fig_cpu,sdp,1e-4,largest,2,2,sdpa_1e-4,sdpa,SDPA (1e-6),1e-6,20,24,46.71916812105695,2700.0,0.001
-fig_cpu,sdp,1e-4,largest,3,3,cvxopt_1e-4,cvxopt,CVXOPT (1e-6),1e-6,19,24,118.49146831942952,2700.0,0.001
+fig_cpu,sdp,1e-4,all,5,5,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,61,94,93.21125124016125,2700.0,0.001
+fig_cpu,sdp,1e-4,all,4,4,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,67,94,101.7835081847576,2700.0,0.001
+fig_cpu,sdp,1e-4,largest,2,2,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,19,24,116.87430920151466,2700.0,0.001
+fig_cpu,sdp,1e-4,largest,4,4,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,15,24,144.0009900629211,2700.0,0.001
 fig_cpu,sdp,1e-4,largest,5,5,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,12,24,288.1477127876553,2700.0,0.001
 fig_cpu,sdp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,22,24,318.7392912402112,2700.0,0.001
-fig_cpu,sdp,1e-4,largest,4,4,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,19,24,409.0859730291743,2700.0,0.001
-fig_cpu,qp,1e-5,all,1,1,piqp_1e-5,piqp,PIQP (1e-6),1e-6,153,157,2.549505852094473,900.0,0.0001
-fig_cpu,qp,1e-5,all,2,2,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,152,157,2.8432637334241395,900.0,0.0001
+fig_cpu,sdp,1e-4,largest,3,3,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,19,24,409.0859730291743,2700.0,0.001
+fig_cpu,qp,1e-5,all,1,1,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,152,157,2.7509473645930136,900.0,0.0001
+fig_cpu,qp,1e-5,all,2,2,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,152,157,2.954786193037169,900.0,0.0001
 fig_cpu,qp,1e-5,all,3,3,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,151,157,4.721715429787599,900.0,0.0001
 fig_cpu,qp,1e-5,all,4,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,145,157,7.468576096442074,900.0,0.0001
 fig_cpu,qp,1e-5,all,5,5,osqp_1e-5,osqp,OSQP,1e-5,137,157,12.729624846785192,900.0,0.0001
-fig_cpu,qp,1e-5,all,6,6,proxqp_1e-5,proxqp,ProxQP (1e-6),1e-6,118,157,28.23285480661749,900.0,0.0001
+fig_cpu,qp,1e-5,all,6,6,proxqp_1e-5,proxqp,ProxQP,1e-5,112,157,34.87223399077953,900.0,0.0001
 fig_cpu,qp,1e-5,all,7,7,highs_1e-5,highs,HiGHS (1e-7),1e-7,96,157,60.69761013628364,900.0,0.0001
-fig_cpu,qp,1e-5,largest,2,2,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,37,40,10.928949132781291,900.0,0.0001
-fig_cpu,qp,1e-5,largest,3,3,piqp_1e-5,piqp,PIQP (1e-6),1e-6,37,40,11.562788826127903,900.0,0.0001
+fig_cpu,qp,1e-5,largest,2,2,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,37,40,11.503787226370772,900.0,0.0001
 fig_cpu,qp,1e-5,largest,1,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,38,40,12.001345661456664,900.0,0.0001
+fig_cpu,qp,1e-5,largest,3,3,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,36,40,12.980647983959646,900.0,0.0001
 fig_cpu,qp,1e-5,largest,4,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,36,40,16.100949638272237,900.0,0.0001
 fig_cpu,qp,1e-5,largest,5,5,osqp_1e-5,osqp,OSQP,1e-5,31,40,37.02697087325307,900.0,0.0001
-fig_cpu,qp,1e-5,largest,6,6,proxqp_1e-5,proxqp,ProxQP (1e-6),1e-6,16,40,205.39704438556595,900.0,0.0001
+fig_cpu,qp,1e-5,largest,6,6,proxqp_1e-5,proxqp,ProxQP,1e-5,17,40,185.1386333469053,900.0,0.0001
 fig_cpu,qp,1e-5,largest,7,7,highs_1e-5,highs,HiGHS (1e-7),1e-7,9,40,411.9446474616707,900.0,0.0001
 fig_cpu,lp,1e-5,all,1,1,highs_1e-5,highs,HiGHS (1e-7),1e-7,337,349,5.178915642724743,900.0,0.0001
 fig_cpu,lp,1e-5,all,2,2,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,333,349,8.387326077443564,900.0,0.0001
-fig_cpu,lp,1e-5,all,3,3,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,323,349,9.231317951785936,900.0,0.0001
-fig_cpu,lp,1e-5,all,4,4,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,321,349,10.814122650352004,900.0,0.0001
-fig_cpu,lp,1e-5,all,5,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,306,349,11.21586418839076,900.0,0.0001
-fig_cpu,lp,1e-5,all,6,6,pdlp_1e-5,pdlp,PDLP (OR-Tools) (1e-6),1e-6,288,349,29.71105192215989,900.0,0.0001
+fig_cpu,lp,1e-5,all,3,3,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,329,349,8.96288034843922,900.0,0.0001
+fig_cpu,lp,1e-5,all,5,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,315,349,9.048364335910012,900.0,0.0001
+fig_cpu,lp,1e-5,all,4,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,323,349,9.231317951785936,900.0,0.0001
+fig_cpu,lp,1e-5,all,6,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,264,349,36.00346115355728,900.0,0.0001
 fig_cpu,lp,1e-5,all,7,7,osqp_1e-5,osqp,OSQP,1e-5,219,349,73.37207911493729,900.0,0.0001
 fig_cpu,lp,1e-5,largest,2,2,highs_1e-5,highs,HiGHS (1e-7),1e-7,76,88,30.963109670713095,900.0,0.0001
 fig_cpu,lp,1e-5,largest,1,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,79,88,36.17875712937058,900.0,0.0001
 fig_cpu,lp,1e-5,largest,3,3,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,74,88,39.756055896697745,900.0,0.0001
-fig_cpu,lp,1e-5,largest,5,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,61,88,55.296082045090614,900.0,0.0001
-fig_cpu,lp,1e-5,largest,4,4,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,69,88,70.85548651176263,900.0,0.0001
-fig_cpu,lp,1e-5,largest,6,6,pdlp_1e-5,pdlp,PDLP (OR-Tools) (1e-6),1e-6,51,88,159.12594547659373,900.0,0.0001
+fig_cpu,lp,1e-5,largest,5,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,60,88,56.178641012191804,900.0,0.0001
+fig_cpu,lp,1e-5,largest,4,4,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,72,88,61.25787352909758,900.0,0.0001
+fig_cpu,lp,1e-5,largest,6,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,39,88,209.58904425115682,900.0,0.0001
 fig_cpu,lp,1e-5,largest,7,7,osqp_1e-5,osqp,OSQP,1e-5,33,88,342.62259521415933,900.0,0.0001
 fig_cpu,lpbig,1e-5,all,1,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,25,37,335.8424786127911,5400.0,0.0001
 fig_cpu,lpbig,1e-5,all,2,2,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,24,37,390.94142140859583,5400.0,0.0001
-fig_cpu,lpbig,1e-5,all,3,3,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,21,37,672.0730982981739,5400.0,0.0001
+fig_cpu,lpbig,1e-5,all,3,3,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,21,37,742.824599433669,5400.0,0.0001
 fig_cpu,lpbig,1e-5,all,5,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,14,37,1206.735942436585,5400.0,0.0001
+fig_cpu,lpbig,1e-5,all,7,7,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,12,37,1383.526187547936,5400.0,0.0001
+fig_cpu,lpbig,1e-5,all,6,6,osqp_1e-5,osqp,OSQP,1e-5,14,37,1672.5485742016435,5400.0,0.0001
 fig_cpu,lpbig,1e-5,all,4,4,highs_1e-5,highs,HiGHS (1e-7),1e-7,15,37,1697.4724634199608,5400.0,0.0001
-fig_cpu,lpbig,1e-5,all,6,6,piqp_1e-5,piqp,PIQP (1e-6),1e-6,10,37,1743.0558277621656,5400.0,0.0001
 fig_cpu,lpbig,1e-5,largest,1,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,3,10,2529.0709362324787,5400.0,0.0001
 fig_cpu,lpbig,1e-5,largest,2,2,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,3,10,2552.909095815706,5400.0,0.0001
-fig_cpu,lpbig,1e-5,largest,3,3,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,2,10,3355.216308531198,5400.0,0.0001
+fig_cpu,lpbig,1e-5,largest,3,3,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,2,10,3454.1907479937636,5400.0,0.0001
 fig_cpu,lpbig,1e-5,largest,4,4,highs_1e-5,highs,HiGHS (1e-7),1e-7,1,10,3508.780657108456,5400.0,0.0001
-fig_cpu,lpbig,1e-5,largest,5,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,1,10,3990.3659865204463,5400.0,0.0001
+fig_cpu,lpbig,1e-5,largest,5,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,1,10,3840.6763449143014,5400.0,0.0001
 fig_cpu,lpbig,1e-5,largest,6,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,1,10,4686.334974871742,5400.0,0.0001
-fig_cpu,qp,1e-6,all,1,1,piqp_1e-6,piqp,PIQP,1e-6,153,157,2.549505852094473,900.0,1e-05
-fig_cpu,qp,1e-6,all,2,2,clarabel_1e-6,clarabel,Clarabel,1e-6,149,157,3.751522734396149,900.0,1e-05
+fig_cpu,lpbig,1e-5,largest,7,7,osqp_1e-5,osqp,OSQP,1e-5,1,10,4838.997267660558,5400.0,0.0001
+fig_cpu,qp,1e-6,all,1,1,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,152,157,2.7509473645930136,900.0,1e-05
+fig_cpu,qp,1e-6,all,2,2,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,151,157,3.288200957381374,900.0,1e-05
 fig_cpu,qp,1e-6,all,3,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,148,157,6.091165017223894,900.0,1e-05
 fig_cpu,qp,1e-6,all,4,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,142,157,9.477575052423543,900.0,1e-05
 fig_cpu,qp,1e-6,all,5,5,osqp_1e-6,osqp,OSQP,1e-6,126,157,23.778825053765033,900.0,1e-05
 fig_cpu,qp,1e-6,all,6,6,proxqp_1e-6,proxqp,ProxQP,1e-6,113,157,33.10560624977338,900.0,1e-05
 fig_cpu,qp,1e-6,all,7,7,highs_1e-6,highs,HiGHS (1e-7),1e-7,87,157,78.99222395144344,900.0,1e-05
-fig_cpu,qp,1e-6,largest,1,1,piqp_1e-6,piqp,PIQP,1e-6,37,40,11.562788826127903,900.0,1e-05
-fig_cpu,qp,1e-6,largest,2,2,clarabel_1e-6,clarabel,Clarabel,1e-6,35,40,14.449003377535728,900.0,1e-05
+fig_cpu,qp,1e-6,largest,1,1,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,36,40,12.980647983959646,900.0,1e-05
+fig_cpu,qp,1e-6,largest,2,2,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,36,40,13.75915600575621,900.0,1e-05
 fig_cpu,qp,1e-6,largest,3,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,35,40,16.407223929587033,900.0,1e-05
 fig_cpu,qp,1e-6,largest,4,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,32,40,25.964686694688943,900.0,1e-05
 fig_cpu,qp,1e-6,largest,5,5,osqp_1e-6,osqp,OSQP,1e-6,31,40,41.88399539302728,900.0,1e-05
 fig_cpu,qp,1e-6,largest,6,6,proxqp_1e-6,proxqp,ProxQP,1e-6,15,40,224.11435499242396,900.0,1e-05
 fig_cpu,qp,1e-6,largest,7,7,highs_1e-6,highs,HiGHS (1e-7),1e-7,8,40,459.30426708411653,900.0,1e-05
 fig_cpu,lp,1e-6,all,1,1,highs_1e-6,highs,HiGHS (1e-7),1e-7,337,349,5.178915642724743,900.0,1e-05
+fig_cpu,lp,1e-6,all,5,5,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,311,349,9.858241686801204,900.0,1e-05
+fig_cpu,lp,1e-6,all,3,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,324,349,10.07731299759119,900.0,1e-05
 fig_cpu,lp,1e-6,all,2,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,327,349,10.716059086863446,900.0,1e-05
-fig_cpu,lp,1e-6,all,3,3,clarabel_1e-6,clarabel,Clarabel,1e-6,315,349,12.136058892531679,900.0,1e-05
 fig_cpu,lp,1e-6,all,4,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,314,349,12.846641676254126,900.0,1e-05
-fig_cpu,lp,1e-6,all,5,5,piqp_1e-6,piqp,PIQP,1e-6,289,349,15.688502831089469,900.0,1e-05
 fig_cpu,lp,1e-6,all,6,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,263,349,38.61116168279399,900.0,1e-05
 fig_cpu,lp,1e-6,all,7,7,osqp_1e-6,osqp,OSQP,1e-6,175,349,130.09121940098166,900.0,1e-05
 fig_cpu,lp,1e-6,largest,1,1,highs_1e-6,highs,HiGHS (1e-7),1e-7,76,88,30.963109670713095,900.0,1e-05
 fig_cpu,lp,1e-6,largest,2,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,75,88,45.0567593149049,900.0,1e-05
-fig_cpu,lp,1e-6,largest,3,3,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,70,88,51.261080923232505,900.0,1e-05
-fig_cpu,lp,1e-6,largest,4,4,clarabel_1e-6,clarabel,Clarabel,1e-6,67,88,74.70881349874443,900.0,1e-05
-fig_cpu,lp,1e-6,largest,5,5,piqp_1e-6,piqp,PIQP,1e-6,53,88,82.72295849672285,900.0,1e-05
+fig_cpu,lp,1e-6,largest,4,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,70,88,51.261080923232505,900.0,1e-05
+fig_cpu,lp,1e-6,largest,5,5,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,58,88,60.65164287664962,900.0,1e-05
+fig_cpu,lp,1e-6,largest,3,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,71,88,63.434689737011325,900.0,1e-05
 fig_cpu,lp,1e-6,largest,6,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,40,88,220.93381918945175,900.0,1e-05
 fig_cpu,lp,1e-6,largest,7,7,osqp_1e-6,osqp,OSQP,1e-6,20,88,466.45193025537156,900.0,1e-05
-fig_cpu,sdp,1e-6,all,2,2,sdpa_1e-6,sdpa,SDPA,1e-6,68,94,60.485411029357394,2700.0,1e-05
 fig_cpu,sdp,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,69,94,68.32143548804667,2700.0,1e-05
-fig_cpu,sdp,1e-6,all,3,3,cvxopt_1e-6,cvxopt,CVXOPT,1e-6,66,94,103.99414307056,2700.0,1e-05
-fig_cpu,sdp,1e-6,all,4,4,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,62,94,177.06668982376928,2700.0,1e-05
+fig_cpu,sdp,1e-6,all,4,4,sdpa_1e-6,sdpa,SDPA (1e-7),1e-7,60,94,99.09241500824204,2700.0,1e-05
+fig_cpu,sdp,1e-6,all,2,2,cvxopt_dflt_1e-6,cvxopt_dflt,CVXOPT default,1e-6,67,94,101.7835081847576,2700.0,1e-05
+fig_cpu,sdp,1e-6,all,3,3,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,62,94,177.06668982376928,2700.0,1e-05
 fig_cpu,sdp,1e-6,all,5,5,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,60,94,190.34272159376255,2700.0,1e-05
-fig_cpu,sdp,1e-6,largest,1,1,sdpa_1e-6,sdpa,SDPA,1e-6,20,24,46.71916812105695,2700.0,1e-05
-fig_cpu,sdp,1e-6,largest,2,2,cvxopt_1e-6,cvxopt,CVXOPT,1e-6,19,24,118.49146831942952,2700.0,1e-05
+fig_cpu,sdp,1e-6,largest,1,1,cvxopt_dflt_1e-6,cvxopt_dflt,CVXOPT default,1e-6,19,24,116.87430920151466,2700.0,1e-05
+fig_cpu,sdp,1e-6,largest,2,2,sdpa_1e-6,sdpa,SDPA (1e-7),1e-7,15,24,144.0009900629211,2700.0,1e-05
 fig_cpu,sdp,1e-6,largest,3,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,11,24,319.4632263723634,2700.0,1e-05
 fig_cpu,sdp,1e-6,largest,4,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,10,24,1349.6393279173076,2700.0,1e-05
 fig_cpu,sdp,1e-6,largest,5,5,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,9,24,1425.4035291756866,2700.0,1e-05
-fig_cpu,infeas,1e-4,all,1,1,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,27,29,3.8988580637384036,900.0,0.001
-fig_cpu,infeas,1e-4,all,2,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,26,29,6.153543637762496,900.0,0.001
-fig_cpu,infeas,1e-4,all,3,3,highs_1e-4,highs,HiGHS (1e-7),1e-7,25,29,9.10417657472211,900.0,0.001
-fig_cpu,infeas,1e-4,all,4,4,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,25,29,9.18233532350689,900.0,0.001
-fig_cpu,infeas,1e-4,all,5,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,24,29,12.024871577489403,900.0,0.001
+fig_cpu,infeas,1e-4,all,1,1,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,27,29,3.7721029586602697,900.0,0.001
+fig_cpu,infeas,1e-4,all,2,2,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,27,29,3.9173225507998346,900.0,0.001
+fig_cpu,infeas,1e-4,all,3,3,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,26,29,6.153543637762496,900.0,0.001
+fig_cpu,infeas,1e-4,all,4,4,highs_1e-4,highs,HiGHS (1e-7),1e-7,25,29,9.10417657472211,900.0,0.001
+fig_cpu,infeas,1e-4,all,5,5,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,25,29,9.18233532350689,900.0,0.001
 fig_cpu,infeas,1e-4,all,6,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,24,29,30.514316929817845,900.0,0.001
 fig_cpu,infeas,1e-4,all,7,7,osqp_1e-4,osqp,OSQP,1e-4,16,29,72.06056855687362,900.0,0.001
 fig_cpu,infeas,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,8,8,0.376935059298912,900.0,0.001
-fig_cpu,infeas,1e-4,largest,2,2,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,8,8,0.6606136601397683,900.0,0.001
+fig_cpu,infeas,1e-4,largest,2,2,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,8,8,0.7104357750630204,900.0,0.001
 fig_cpu,infeas,1e-4,largest,3,3,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,8,8,0.9912780317523353,900.0,0.001
-fig_cpu,infeas,1e-4,largest,4,4,highs_1e-4,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,0.001
-fig_cpu,infeas,1e-4,largest,5,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,6,8,22.100218643555685,900.0,0.001
+fig_cpu,infeas,1e-4,largest,4,4,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,7,8,8.135418842618162,900.0,0.001
+fig_cpu,infeas,1e-4,largest,5,5,highs_1e-4,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,0.001
 fig_cpu,infeas,1e-4,largest,6,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,6,8,93.71763590702834,900.0,0.001
 fig_cpu,infeas,1e-4,largest,7,7,osqp_1e-4,osqp,OSQP,1e-4,3,8,207.43178328799033,900.0,0.001
-fig_cpu,infeas,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel,1e-6,27,29,3.8988580637384036,900.0,1e-05
+fig_cpu,infeas,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,27,29,3.9173225507998346,900.0,1e-05
 fig_cpu,infeas,1e-6,all,2,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,26,29,6.139747889093787,900.0,1e-05
 fig_cpu,infeas,1e-6,all,3,3,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,26,29,7.0025817754155995,900.0,1e-05
 fig_cpu,infeas,1e-6,all,4,4,highs_1e-6,highs,HiGHS (1e-7),1e-7,25,29,9.10417657472211,900.0,1e-05
-fig_cpu,infeas,1e-6,all,6,6,piqp_1e-6,piqp,PIQP,1e-6,23,29,15.711123273976824,900.0,1e-05
-fig_cpu,infeas,1e-6,all,5,5,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,24,29,30.57421246324583,900.0,1e-05
+fig_cpu,infeas,1e-6,all,5,5,piqp_dflt_inf6_1e-6,piqp_dflt_inf6,"PIQP default, inf tol 1e-6 (1e-8)",1e-8,24,29,12.003211646578624,900.0,1e-05
+fig_cpu,infeas,1e-6,all,6,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,24,29,30.57421246324583,900.0,1e-05
 fig_cpu,infeas,1e-6,all,7,7,osqp_1e-6,osqp,OSQP,1e-6,17,29,64.88267183864916,900.0,1e-05
 fig_cpu,infeas,1e-6,largest,1,1,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,8,8,0.3420131271574167,900.0,1e-05
-fig_cpu,infeas,1e-6,largest,2,2,clarabel_1e-6,clarabel,Clarabel,1e-6,8,8,0.6606136601397683,900.0,1e-05
+fig_cpu,infeas,1e-6,largest,2,2,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,8,8,0.7104357750630204,900.0,1e-05
 fig_cpu,infeas,1e-6,largest,3,3,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,8,8,2.3836363345986804,900.0,1e-05
-fig_cpu,infeas,1e-6,largest,4,4,highs_1e-6,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,1e-05
-fig_cpu,infeas,1e-6,largest,5,5,piqp_1e-6,piqp,PIQP,1e-6,6,8,22.100218643555685,900.0,1e-05
+fig_cpu,infeas,1e-6,largest,4,4,piqp_dflt_inf6_1e-6,piqp_dflt_inf6,"PIQP default, inf tol 1e-6 (1e-8)",1e-8,7,8,8.252966589936296,900.0,1e-05
+fig_cpu,infeas,1e-6,largest,5,5,highs_1e-6,highs,HiGHS (1e-7),1e-7,7,8,9.202367512270108,900.0,1e-05
 fig_cpu,infeas,1e-6,largest,6,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,6,8,94.01952451908387,900.0,1e-05
 fig_cpu,infeas,1e-6,largest,7,7,osqp_1e-6,osqp,OSQP,1e-6,2,8,394.02400984570676,900.0,1e-05
 fig_cpu,infeas,1e-8,all,1,1,scs333_cpu_1e-8,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-8,26,29,6.134728077564922,900.0,1e-07
 fig_cpu,infeas,1e-8,all,2,2,scs332_cpu_1e-8,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-8,26,29,7.451356742284261,900.0,1e-07
 fig_cpu,infeas,1e-8,all,3,3,highs_1e-8,highs,HiGHS,1e-8,24,29,12.964269258538756,900.0,1e-07
 fig_cpu,infeas,1e-8,all,5,5,clarabel_1e-8,clarabel,Clarabel,1e-8,23,29,15.92119170696952,900.0,1e-07
-fig_cpu,infeas,1e-8,all,6,6,piqp_1e-8,piqp,PIQP,1e-8,21,29,25.479104299285112,900.0,1e-07
 fig_cpu,infeas,1e-8,all,4,4,pdlp_1e-8,pdlp,PDLP (OR-Tools),1e-8,24,29,30.83288942184098,900.0,1e-07
+fig_cpu,infeas,1e-8,all,6,6,piqp_dflt_inf8_1e-8,piqp_dflt_inf8,"PIQP default, inf tol 1e-8",1e-8,18,29,45.714890754187,900.0,1e-07
 fig_cpu,infeas,1e-8,all,7,7,osqp_1e-8,osqp,OSQP,1e-8,15,29,88.8137982018199,900.0,1e-07
 fig_cpu,infeas,1e-8,largest,1,1,scs333_cpu_1e-8,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-8,8,8,0.3329593757038438,900.0,1e-07
 fig_cpu,infeas,1e-8,largest,2,2,scs332_cpu_1e-8,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-8,8,8,2.10726206660968,900.0,1e-07
 fig_cpu,infeas,1e-8,largest,3,3,highs_1e-8,highs,HiGHS,1e-8,7,8,11.300097719845478,900.0,1e-07
 fig_cpu,infeas,1e-8,largest,4,4,clarabel_1e-8,clarabel,Clarabel,1e-8,6,8,23.0540257326765,900.0,1e-07
-fig_cpu,infeas,1e-8,largest,6,6,piqp_1e-8,piqp,PIQP,1e-8,4,8,93.14905244711775,900.0,1e-07
 fig_cpu,infeas,1e-8,largest,5,5,pdlp_1e-8,pdlp,PDLP (OR-Tools),1e-8,6,8,95.06251829414327,900.0,1e-07
+fig_cpu,infeas,1e-8,largest,6,6,piqp_dflt_inf8_1e-8,piqp_dflt_inf8,"PIQP default, inf tol 1e-8",1e-8,3,8,161.64692625940293,900.0,1e-07
 fig_cpu,infeas,1e-8,largest,7,7,osqp_1e-8,osqp,OSQP,1e-8,2,8,389.8309244083521,900.0,1e-07
 fig_cpu,infsdp,1e-4,all,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,4,4,0.013317206148157013,2700.0,0.001
 fig_cpu,infsdp,1e-4,all,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,4,4,0.014475600433959457,2700.0,0.001
-fig_cpu,infsdp,1e-4,all,3,3,sdpa_1e-4,sdpa,SDPA,1e-4,4,4,0.019498581222592293,2700.0,0.001
-fig_cpu,infsdp,1e-4,all,4,4,clarabel_1e-4,clarabel,Clarabel,1e-4,4,4,0.1377113288724061,2700.0,0.001
-fig_cpu,infsdp,1e-4,all,5,5,cvxopt_1e-4,cvxopt,CVXOPT,1e-4,4,4,0.16019714620917114,2700.0,0.001
+fig_cpu,infsdp,1e-4,all,3,3,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,4,4,0.018572713706312527,2700.0,0.001
+fig_cpu,infsdp,1e-4,all,4,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,4,4,0.12883142254504598,2700.0,0.001
+fig_cpu,infsdp,1e-4,all,5,5,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,4,4,0.1660340140654739,2700.0,0.001
 fig_cpu,infsdp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,4,4,0.013317206148157013,2700.0,0.001
 fig_cpu,infsdp,1e-4,largest,2,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,4,4,0.014475600433959457,2700.0,0.001
-fig_cpu,infsdp,1e-4,largest,3,3,sdpa_1e-4,sdpa,SDPA,1e-4,4,4,0.019498581222592293,2700.0,0.001
-fig_cpu,infsdp,1e-4,largest,4,4,clarabel_1e-4,clarabel,Clarabel,1e-4,4,4,0.1377113288724061,2700.0,0.001
-fig_cpu,infsdp,1e-4,largest,5,5,cvxopt_1e-4,cvxopt,CVXOPT,1e-4,4,4,0.16019714620917114,2700.0,0.001
-fig_docs,qp,1e-4,all,1,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,154,157,1.27997247139057,900.0,0.001
-fig_docs,qp,1e-4,all,2,1,piqp_1e-4,piqp,PIQP,1e-6,153,157,2.549505852094473,900.0,0.001
-fig_docs,qp,1e-4,all,3,2,clarabel_1e-4,clarabel,Clarabel,1e-6,152,157,2.8432637334241395,900.0,0.001
+fig_cpu,infsdp,1e-4,largest,3,3,sdpa_1e-4,sdpa,SDPA (1e-7),1e-7,4,4,0.018572713706312527,2700.0,0.001
+fig_cpu,infsdp,1e-4,largest,4,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,4,4,0.12883142254504598,2700.0,0.001
+fig_cpu,infsdp,1e-4,largest,5,5,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT default (1e-6),1e-6,4,4,0.1660340140654739,2700.0,0.001
+fig_docs,qp,1e-4,all,1,,cuopt_barrier_1e-4,cuopt_barrier,cuOpt barrier (GPU),1e-4,154,157,1.2833861856828008,900.0,0.001
+fig_docs,qp,1e-4,all,2,1,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,152,157,2.7509473645930136,900.0,0.001
+fig_docs,qp,1e-4,all,3,2,clarabel_1e-4,clarabel,Clarabel,1e-8,152,157,2.954786193037169,900.0,0.001
 fig_docs,qp,1e-4,all,4,3,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,152,157,3.475377062692825,900.0,0.001
 fig_docs,qp,1e-4,all,5,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,152,157,3.589945391373499,900.0,0.001
 fig_docs,qp,1e-4,all,6,4,osqp_1e-4,osqp,OSQP,1e-4,140,157,9.697762484832811,900.0,0.001
-fig_docs,qp,1e-4,all,7,5,proxqp_1e-4,proxqp,ProxQP,1e-5,113,157,33.70569872496189,900.0,0.001
+fig_docs,qp,1e-4,all,7,5,proxqp_1e-4,proxqp,ProxQP,1e-4,116,157,30.040022621044287,900.0,0.001
 fig_docs,qp,1e-4,all,8,6,highs_1e-4,highs,HiGHS,1e-7,105,157,50.629364351663135,900.0,0.001
 fig_docs,qp,1e-4,largest,1,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,39,40,7.440218378407337,900.0,0.001
 fig_docs,qp,1e-4,largest,2,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,39,40,8.32480418870697,900.0,0.001
-fig_docs,qp,1e-4,largest,3,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,38,40,3.6368753208290627,900.0,0.001
-fig_docs,qp,1e-4,largest,4,2,clarabel_1e-4,clarabel,Clarabel,1e-6,37,40,10.928949132781291,900.0,0.001
-fig_docs,qp,1e-4,largest,5,3,piqp_1e-4,piqp,PIQP,1e-6,37,40,11.562788826127903,900.0,0.001
+fig_docs,qp,1e-4,largest,3,,cuopt_barrier_1e-4,cuopt_barrier,cuOpt barrier (GPU),1e-4,38,40,3.6420096979032888,900.0,0.001
+fig_docs,qp,1e-4,largest,4,2,clarabel_1e-4,clarabel,Clarabel,1e-8,37,40,11.503787226370772,900.0,0.001
+fig_docs,qp,1e-4,largest,5,3,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,36,40,12.980647983959646,900.0,0.001
 fig_docs,qp,1e-4,largest,6,4,osqp_1e-4,osqp,OSQP,1e-4,31,40,31.90666695849626,900.0,0.001
-fig_docs,qp,1e-4,largest,7,5,proxqp_1e-4,proxqp,ProxQP,1e-5,17,40,185.1386333469053,900.0,0.001
+fig_docs,qp,1e-4,largest,7,5,proxqp_1e-4,proxqp,ProxQP,1e-4,17,40,181.76610729303124,900.0,0.001
 fig_docs,qp,1e-4,largest,8,6,highs_1e-4,highs,HiGHS,1e-7,12,40,363.39759210574846,900.0,0.001
 fig_docs,lp,1e-4,all,1,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,344,354,5.334722366985291,900.0,0.001
 fig_docs,lp,1e-4,all,2,1,highs_1e-4,highs,HiGHS,1e-7,341,354,5.284608734379779,900.0,0.001
 fig_docs,lp,1e-4,all,3,2,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,341,354,6.3170146272788195,900.0,0.001
-fig_docs,lp,1e-4,all,4,3,clarabel_1e-4,clarabel,Clarabel,1e-6,334,354,9.04404617196488,900.0,0.001
-fig_docs,lp,1e-4,all,5,4,piqp_1e-4,piqp,PIQP,1e-6,317,354,9.565982545493526,900.0,0.001
-fig_docs,lp,1e-4,all,6,5,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-5,305,354,23.910952601716495,900.0,0.001
-fig_docs,lp,1e-4,all,7,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,298,354,11.462472395517125,900.0,0.001
-fig_docs,lp,1e-4,all,8,6,osqp_1e-4,osqp,OSQP,1e-4,263,354,41.93008497796405,900.0,0.001
+fig_docs,lp,1e-4,all,4,3,clarabel_1e-4,clarabel,Clarabel,1e-8,335,354,8.742503306611969,900.0,0.001
+fig_docs,lp,1e-4,all,5,4,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,322,354,8.546681335614672,900.0,0.001
+fig_docs,lp,1e-4,all,6,5,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,285,354,25.730743398091754,900.0,0.001
+fig_docs,lp,1e-4,all,7,6,osqp_1e-4,osqp,OSQP,1e-4,263,354,41.93008497796405,900.0,0.001
+fig_docs,lp,1e-4,all,8,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,212,354,55.49783368799221,900.0,0.001
 fig_docs,lp,1e-4,largest,1,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,85,89,18.529404921963593,900.0,0.001
 fig_docs,lp,1e-4,largest,2,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,82,89,26.291044263410264,900.0,0.001
 fig_docs,lp,1e-4,largest,3,2,highs_1e-4,highs,HiGHS,1e-7,76,89,32.41542275256726,900.0,0.001
-fig_docs,lp,1e-4,largest,4,3,clarabel_1e-4,clarabel,Clarabel,1e-6,74,89,60.58189534420234,900.0,0.001
-fig_docs,lp,1e-4,largest,5,4,piqp_1e-4,piqp,PIQP,1e-6,62,89,54.991703956139816,900.0,0.001
-fig_docs,lp,1e-4,largest,6,5,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-5,55,89,133.7254448586071,900.0,0.001
-fig_docs,lp,1e-4,largest,7,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,52,89,63.842285912422284,900.0,0.001
+fig_docs,lp,1e-4,largest,4,3,clarabel_1e-4,clarabel,Clarabel,1e-8,73,89,62.41471620611213,900.0,0.001
+fig_docs,lp,1e-4,largest,5,4,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,61,89,56.20187891748877,900.0,0.001
+fig_docs,lp,1e-4,largest,6,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,47,89,89.37086304104724,900.0,0.001
+fig_docs,lp,1e-4,largest,7,5,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,45,89,156.61823688789536,900.0,0.001
 fig_docs,lp,1e-4,largest,8,6,osqp_1e-4,osqp,OSQP,1e-4,44,89,223.4612910814146,900.0,0.001
 fig_docs,lpbig,1e-4,all,1,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,27,37,177.88905831218904,5400.0,0.001
 fig_docs,lpbig,1e-4,all,2,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,27,37,228.39275862262002,5400.0,0.001
-fig_docs,lpbig,1e-4,all,3,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,25,37,109.9898722370403,5400.0,0.001
-fig_docs,lpbig,1e-4,all,4,2,clarabel_1e-4,clarabel,Clarabel,1e-6,21,37,672.0730982981739,5400.0,0.001
-fig_docs,lpbig,1e-4,all,5,3,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-5,21,37,675.9707010200738,5400.0,0.001
-fig_docs,lpbig,1e-4,all,6,4,highs_1e-4,highs,HiGHS,1e-7,15,37,1697.4724634199608,5400.0,0.001
-fig_docs,lpbig,1e-4,all,7,5,piqp_1e-4,piqp,PIQP,1e-6,11,37,1683.5214273607467,5400.0,0.001
-fig_docs,lpbig,1e-4,largest,1,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,5,10,418.3030826888564,5400.0,0.001
+fig_docs,lpbig,1e-4,all,3,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,24,37,122.54427260252459,5400.0,0.001
+fig_docs,lpbig,1e-4,all,4,2,clarabel_1e-4,clarabel,Clarabel,1e-8,21,37,742.824599433669,5400.0,0.001
+fig_docs,lpbig,1e-4,all,5,3,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,18,37,739.3877303546533,5400.0,0.001
+fig_docs,lpbig,1e-4,all,6,4,osqp_1e-4,osqp,OSQP,1e-4,17,37,1146.3557324920214,5400.0,0.001
+fig_docs,lpbig,1e-4,all,7,5,highs_1e-4,highs,HiGHS,1e-7,15,37,1697.4724634199608,5400.0,0.001
+fig_docs,lpbig,1e-4,all,8,6,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,12,37,1383.526187547936,5400.0,0.001
+fig_docs,lpbig,1e-4,largest,1,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,6,10,241.13138609909737,5400.0,0.001
 fig_docs,lpbig,1e-4,largest,2,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,3,10,1599.142305298334,5400.0,0.001
 fig_docs,lpbig,1e-4,largest,3,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,3,10,2311.9175926681332,5400.0,0.001
-fig_docs,lpbig,1e-4,largest,4,2,clarabel_1e-4,clarabel,Clarabel,1e-6,2,10,3355.216308531198,5400.0,0.001
-fig_docs,lpbig,1e-4,largest,5,3,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-5,2,10,4199.806437094948,5400.0,0.001
+fig_docs,lpbig,1e-4,largest,4,2,clarabel_1e-4,clarabel,Clarabel,1e-8,2,10,3454.1907479937636,5400.0,0.001
+fig_docs,lpbig,1e-4,largest,5,3,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,2,10,3846.6054156693417,5400.0,0.001
 fig_docs,lpbig,1e-4,largest,6,4,highs_1e-4,highs,HiGHS,1e-7,1,10,3508.780657108456,5400.0,0.001
-fig_docs,lpbig,1e-4,largest,7,5,piqp_1e-4,piqp,PIQP,1e-6,1,10,3990.3659865204463,5400.0,0.001
+fig_docs,lpbig,1e-4,largest,7,5,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,1,10,3840.6763449143014,5400.0,0.001
+fig_docs,lpbig,1e-4,largest,8,6,osqp_1e-4,osqp,OSQP,1e-4,1,10,4490.031090816388,5400.0,0.001
 fig_docs,sdp,1e-4,all,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,87,94,51.9647970121774,2700.0,0.001
 fig_docs,sdp,1e-4,all,2,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,83,94,55.94473938663302,2700.0,0.001
-fig_docs,sdp,1e-4,all,3,2,sdpa_1e-4,sdpa,SDPA,1e-6,75,94,36.656456030740365,2700.0,0.001
-fig_docs,sdp,1e-4,all,4,3,clarabel_1e-4,clarabel,Clarabel,1e-8,71,94,61.933815028073695,2700.0,0.001
-fig_docs,sdp,1e-4,all,5,4,cvxopt_1e-4,cvxopt,CVXOPT,1e-6,66,94,103.99414307056,2700.0,0.001
+fig_docs,sdp,1e-4,all,3,2,clarabel_1e-4,clarabel,Clarabel,1e-8,71,94,61.933815028073695,2700.0,0.001
+fig_docs,sdp,1e-4,all,4,3,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT,1e-6,67,94,101.7835081847576,2700.0,0.001
+fig_docs,sdp,1e-4,all,5,4,sdpa_1e-4,sdpa,SDPA,1e-7,61,94,93.21125124016125,2700.0,0.001
 fig_docs,sdp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,22,24,318.7392912402112,2700.0,0.001
-fig_docs,sdp,1e-4,largest,2,2,sdpa_1e-4,sdpa,SDPA,1e-6,20,24,46.71916812105695,2700.0,0.001
-fig_docs,sdp,1e-4,largest,3,3,cvxopt_1e-4,cvxopt,CVXOPT,1e-6,19,24,118.49146831942952,2700.0,0.001
-fig_docs,sdp,1e-4,largest,4,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,19,24,332.12831502728244,2700.0,0.001
+fig_docs,sdp,1e-4,largest,2,2,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT,1e-6,19,24,116.87430920151466,2700.0,0.001
+fig_docs,sdp,1e-4,largest,3,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,19,24,332.12831502728244,2700.0,0.001
+fig_docs,sdp,1e-4,largest,4,3,sdpa_1e-4,sdpa,SDPA,1e-7,15,24,144.0009900629211,2700.0,0.001
 fig_docs,sdp,1e-4,largest,5,4,clarabel_1e-4,clarabel,Clarabel,1e-8,12,24,288.1477127876553,2700.0,0.001
-fig_docs,qp,1e-5,all,1,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,154,157,1.2751846250776602,900.0,0.0001
-fig_docs,qp,1e-5,all,2,1,piqp_1e-5,piqp,PIQP,1e-6,153,157,2.549505852094473,900.0,0.0001
-fig_docs,qp,1e-5,all,3,2,clarabel_1e-5,clarabel,Clarabel,1e-6,152,157,2.8432637334241395,900.0,0.0001
+fig_docs,qp,1e-5,all,1,,cuopt_barrier_1e-5,cuopt_barrier,cuOpt barrier (GPU),1e-4,154,157,1.2833861856828008,900.0,0.0001
+fig_docs,qp,1e-5,all,2,1,piqp_dflt_1e-5,piqp_dflt,PIQP,1e-8,152,157,2.7509473645930136,900.0,0.0001
+fig_docs,qp,1e-5,all,3,2,clarabel_1e-5,clarabel,Clarabel,1e-8,152,157,2.954786193037169,900.0,0.0001
 fig_docs,qp,1e-5,all,4,,scs333_cudss_1e-5,scs333_cudss,"SCS (GPU, cuDSS)",1e-5,151,157,4.4669702909555,900.0,0.0001
 fig_docs,qp,1e-5,all,5,3,scs333_cpu_1e-5,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-5,151,157,4.721715429787599,900.0,0.0001
 fig_docs,qp,1e-5,all,6,4,osqp_1e-5,osqp,OSQP,1e-5,137,157,12.729624846785192,900.0,0.0001
-fig_docs,qp,1e-5,all,7,5,proxqp_1e-5,proxqp,ProxQP,1e-6,118,157,28.23285480661749,900.0,0.0001
+fig_docs,qp,1e-5,all,7,5,proxqp_1e-5,proxqp,ProxQP,1e-5,112,157,34.87223399077953,900.0,0.0001
 fig_docs,qp,1e-5,all,8,6,highs_1e-5,highs,HiGHS,1e-7,96,157,60.69761013628364,900.0,0.0001
-fig_docs,qp,1e-5,largest,1,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,38,40,3.668698836773835,900.0,0.0001
+fig_docs,qp,1e-5,largest,1,,cuopt_barrier_1e-5,cuopt_barrier,cuOpt barrier (GPU),1e-4,38,40,3.6420096979032888,900.0,0.0001
 fig_docs,qp,1e-5,largest,2,,scs333_cudss_1e-5,scs333_cudss,"SCS (GPU, cuDSS)",1e-5,38,40,9.585191850163255,900.0,0.0001
 fig_docs,qp,1e-5,largest,3,1,scs333_cpu_1e-5,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-5,38,40,12.001345661456664,900.0,0.0001
-fig_docs,qp,1e-5,largest,4,2,clarabel_1e-5,clarabel,Clarabel,1e-6,37,40,10.928949132781291,900.0,0.0001
-fig_docs,qp,1e-5,largest,5,3,piqp_1e-5,piqp,PIQP,1e-6,37,40,11.562788826127903,900.0,0.0001
+fig_docs,qp,1e-5,largest,4,2,clarabel_1e-5,clarabel,Clarabel,1e-8,37,40,11.503787226370772,900.0,0.0001
+fig_docs,qp,1e-5,largest,5,3,piqp_dflt_1e-5,piqp_dflt,PIQP,1e-8,36,40,12.980647983959646,900.0,0.0001
 fig_docs,qp,1e-5,largest,6,4,osqp_1e-5,osqp,OSQP,1e-5,31,40,37.02697087325307,900.0,0.0001
-fig_docs,qp,1e-5,largest,7,5,proxqp_1e-5,proxqp,ProxQP,1e-6,16,40,205.39704438556595,900.0,0.0001
+fig_docs,qp,1e-5,largest,7,5,proxqp_1e-5,proxqp,ProxQP,1e-5,17,40,185.1386333469053,900.0,0.0001
 fig_docs,qp,1e-5,largest,8,6,highs_1e-5,highs,HiGHS,1e-7,9,40,411.9446474616707,900.0,0.0001
 fig_docs,lp,1e-5,all,1,1,highs_1e-5,highs,HiGHS,1e-7,341,354,5.284608734379779,900.0,0.0001
 fig_docs,lp,1e-5,all,2,,scs333_cudss_1e-5,scs333_cudss,"SCS (GPU, cuDSS)",1e-5,341,354,7.292522138609485,900.0,0.0001
 fig_docs,lp,1e-5,all,3,2,scs333_cpu_1e-5,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-5,337,354,8.47131526504647,900.0,0.0001
-fig_docs,lp,1e-5,all,4,3,clarabel_1e-5,clarabel,Clarabel,1e-6,326,354,10.79257385010251,900.0,0.0001
-fig_docs,lp,1e-5,all,5,4,piqp_1e-5,piqp,PIQP,1e-6,309,354,11.535598235882489,900.0,0.0001
-fig_docs,lp,1e-5,all,6,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,291,354,13.314546984769972,900.0,0.0001
-fig_docs,lp,1e-5,all,7,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-6,291,354,29.968045073732434,900.0,0.0001
+fig_docs,lp,1e-5,all,4,3,clarabel_1e-5,clarabel,Clarabel,1e-8,334,354,8.979504206120343,900.0,0.0001
+fig_docs,lp,1e-5,all,5,4,piqp_dflt_1e-5,piqp_dflt,PIQP,1e-8,319,354,9.11976177601456,900.0,0.0001
+fig_docs,lp,1e-5,all,6,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,267,354,36.2026788180217,900.0,0.0001
+fig_docs,lp,1e-5,all,7,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,224,354,47.00001131977843,900.0,0.0001
 fig_docs,lp,1e-5,all,8,6,osqp_1e-5,osqp,OSQP,1e-5,222,354,73.15406873094202,900.0,0.0001
 fig_docs,lp,1e-5,largest,1,,scs333_cudss_1e-5,scs333_cudss,"SCS (GPU, cuDSS)",1e-5,82,89,25.01393278452852,900.0,0.0001
 fig_docs,lp,1e-5,largest,2,1,scs333_cpu_1e-5,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-5,79,89,37.75164067460475,900.0,0.0001
 fig_docs,lp,1e-5,largest,3,2,highs_1e-5,highs,HiGHS,1e-7,76,89,32.41542275256726,900.0,0.0001
-fig_docs,lp,1e-5,largest,4,3,clarabel_1e-5,clarabel,Clarabel,1e-6,70,89,71.86172826559026,900.0,0.0001
-fig_docs,lp,1e-5,largest,5,4,piqp_1e-5,piqp,PIQP,1e-6,61,89,57.25782038277582,900.0,0.0001
-fig_docs,lp,1e-5,largest,6,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-6,51,89,162.35418116671948,900.0,0.0001
-fig_docs,lp,1e-5,largest,7,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,48,89,77.326427519924,900.0,0.0001
+fig_docs,lp,1e-5,largest,4,3,clarabel_1e-5,clarabel,Clarabel,1e-8,73,89,62.41471620611213,900.0,0.0001
+fig_docs,lp,1e-5,largest,5,4,piqp_dflt_1e-5,piqp_dflt,PIQP,1e-8,60,89,58.1566124560554,900.0,0.0001
+fig_docs,lp,1e-5,largest,6,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,52,89,68.48825689811889,900.0,0.0001
+fig_docs,lp,1e-5,largest,7,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,39,89,213.12492749822636,900.0,0.0001
 fig_docs,lp,1e-5,largest,8,6,osqp_1e-5,osqp,OSQP,1e-5,33,89,346.3988805806958,900.0,0.0001
 fig_docs,lpbig,1e-5,all,1,,scs333_cudss_1e-5,scs333_cudss,"SCS (GPU, cuDSS)",1e-5,25,37,253.38150180983013,5400.0,0.0001
 fig_docs,lpbig,1e-5,all,2,1,scs333_cpu_1e-5,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-5,25,37,335.8424786127911,5400.0,0.0001
-fig_docs,lpbig,1e-5,all,3,2,clarabel_1e-5,clarabel,Clarabel,1e-6,21,37,672.0730982981739,5400.0,0.0001
-fig_docs,lpbig,1e-5,all,4,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,16,37,411.7195119093254,5400.0,0.0001
+fig_docs,lpbig,1e-5,all,3,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,21,37,201.9236351820269,5400.0,0.0001
+fig_docs,lpbig,1e-5,all,4,2,clarabel_1e-5,clarabel,Clarabel,1e-8,21,37,742.824599433669,5400.0,0.0001
 fig_docs,lpbig,1e-5,all,5,3,highs_1e-5,highs,HiGHS,1e-7,15,37,1697.4724634199608,5400.0,0.0001
 fig_docs,lpbig,1e-5,all,6,4,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,14,37,1206.735942436585,5400.0,0.0001
-fig_docs,lpbig,1e-5,all,7,5,piqp_1e-5,piqp,PIQP,1e-6,10,37,1743.0558277621656,5400.0,0.0001
-fig_docs,lpbig,1e-5,largest,1,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,3,10,1149.9974657862983,5400.0,0.0001
+fig_docs,lpbig,1e-5,all,7,5,osqp_1e-5,osqp,OSQP,1e-5,14,37,1672.5485742016435,5400.0,0.0001
+fig_docs,lpbig,1e-5,all,8,6,piqp_dflt_1e-5,piqp_dflt,PIQP,1e-8,12,37,1383.526187547936,5400.0,0.0001
+fig_docs,lpbig,1e-5,largest,1,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,4,10,701.403431432068,5400.0,0.0001
 fig_docs,lpbig,1e-5,largest,2,,scs333_cudss_1e-5,scs333_cudss,"SCS (GPU, cuDSS)",1e-5,3,10,1717.651161121843,5400.0,0.0001
 fig_docs,lpbig,1e-5,largest,3,1,scs333_cpu_1e-5,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-5,3,10,2529.0709362324787,5400.0,0.0001
-fig_docs,lpbig,1e-5,largest,4,2,clarabel_1e-5,clarabel,Clarabel,1e-6,2,10,3355.216308531198,5400.0,0.0001
+fig_docs,lpbig,1e-5,largest,4,2,clarabel_1e-5,clarabel,Clarabel,1e-8,2,10,3454.1907479937636,5400.0,0.0001
 fig_docs,lpbig,1e-5,largest,5,3,highs_1e-5,highs,HiGHS,1e-7,1,10,3508.780657108456,5400.0,0.0001
-fig_docs,lpbig,1e-5,largest,6,4,piqp_1e-5,piqp,PIQP,1e-6,1,10,3990.3659865204463,5400.0,0.0001
+fig_docs,lpbig,1e-5,largest,6,4,piqp_dflt_1e-5,piqp_dflt,PIQP,1e-8,1,10,3840.6763449143014,5400.0,0.0001
 fig_docs,lpbig,1e-5,largest,7,5,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,1,10,4686.334974871742,5400.0,0.0001
-fig_docs,qp,1e-6,all,1,1,piqp_1e-6,piqp,PIQP,1e-6,153,157,2.549505852094473,900.0,1e-05
-fig_docs,qp,1e-6,all,2,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,152,157,1.89333152624158,900.0,1e-05
-fig_docs,qp,1e-6,all,3,2,clarabel_1e-6,clarabel,Clarabel,1e-6,149,157,3.751522734396149,900.0,1e-05
+fig_docs,lpbig,1e-5,largest,8,6,osqp_1e-5,osqp,OSQP,1e-5,1,10,4838.997267660558,5400.0,0.0001
+fig_docs,qp,1e-6,all,1,,cuopt_barrier_1e-6,cuopt_barrier,cuOpt barrier (GPU),1e-4,153,157,1.6119178806458248,900.0,1e-05
+fig_docs,qp,1e-6,all,2,1,piqp_dflt_1e-6,piqp_dflt,PIQP,1e-8,152,157,2.7509473645930136,900.0,1e-05
+fig_docs,qp,1e-6,all,3,2,clarabel_1e-6,clarabel,Clarabel,1e-8,151,157,3.288200957381374,900.0,1e-05
 fig_docs,qp,1e-6,all,4,3,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,148,157,6.091165017223894,900.0,1e-05
 fig_docs,qp,1e-6,all,5,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,148,157,6.145649625810769,900.0,1e-05
 fig_docs,qp,1e-6,all,6,4,osqp_1e-6,osqp,OSQP,1e-6,126,157,23.778825053765033,900.0,1e-05
 fig_docs,qp,1e-6,all,7,5,proxqp_1e-6,proxqp,ProxQP,1e-6,113,157,33.10560624977338,900.0,1e-05
 fig_docs,qp,1e-6,all,8,6,highs_1e-6,highs,HiGHS,1e-7,87,157,78.99222395144344,900.0,1e-05
-fig_docs,qp,1e-6,largest,1,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,37,40,5.082514809271718,900.0,1e-05
-fig_docs,qp,1e-6,largest,2,1,piqp_1e-6,piqp,PIQP,1e-6,37,40,11.562788826127903,900.0,1e-05
-fig_docs,qp,1e-6,largest,3,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,35,40,14.151077639369309,900.0,1e-05
-fig_docs,qp,1e-6,largest,4,2,clarabel_1e-6,clarabel,Clarabel,1e-6,35,40,14.449003377535728,900.0,1e-05
+fig_docs,qp,1e-6,largest,1,,cuopt_barrier_1e-6,cuopt_barrier,cuOpt barrier (GPU),1e-4,38,40,3.6420096979032888,900.0,1e-05
+fig_docs,qp,1e-6,largest,2,1,piqp_dflt_1e-6,piqp_dflt,PIQP,1e-8,36,40,12.980647983959646,900.0,1e-05
+fig_docs,qp,1e-6,largest,3,2,clarabel_1e-6,clarabel,Clarabel,1e-8,36,40,13.75915600575621,900.0,1e-05
+fig_docs,qp,1e-6,largest,4,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,35,40,14.151077639369309,900.0,1e-05
 fig_docs,qp,1e-6,largest,5,3,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,35,40,16.407223929587033,900.0,1e-05
 fig_docs,qp,1e-6,largest,6,4,osqp_1e-6,osqp,OSQP,1e-6,31,40,41.88399539302728,900.0,1e-05
 fig_docs,qp,1e-6,largest,7,5,proxqp_1e-6,proxqp,ProxQP,1e-6,15,40,224.11435499242396,900.0,1e-05
@@ -558,55 +586,55 @@ fig_docs,qp,1e-6,largest,8,6,highs_1e-6,highs,HiGHS,1e-7,8,40,459.30426708411653
 fig_docs,lp,1e-6,all,1,1,highs_1e-6,highs,HiGHS,1e-7,341,354,5.284608734379779,900.0,1e-05
 fig_docs,lp,1e-6,all,2,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,333,354,9.813900510809969,900.0,1e-05
 fig_docs,lp,1e-6,all,3,2,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,331,354,10.777614786828305,900.0,1e-05
-fig_docs,lp,1e-6,all,4,3,clarabel_1e-6,clarabel,Clarabel,1e-6,320,354,12.093917615957306,900.0,1e-05
-fig_docs,lp,1e-6,all,5,4,piqp_1e-6,piqp,PIQP,1e-6,292,354,16.005283247586036,900.0,1e-05
-fig_docs,lp,1e-6,all,6,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,282,354,16.082189646425274,900.0,1e-05
-fig_docs,lp,1e-6,all,7,5,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,266,354,38.7862070048981,900.0,1e-05
+fig_docs,lp,1e-6,all,4,3,clarabel_1e-6,clarabel,Clarabel,1e-8,329,354,10.078711863124393,900.0,1e-05
+fig_docs,lp,1e-6,all,5,4,piqp_dflt_1e-6,piqp_dflt,PIQP,1e-8,315,354,9.920955651427274,900.0,1e-05
+fig_docs,lp,1e-6,all,6,5,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,266,354,38.7862070048981,900.0,1e-05
+fig_docs,lp,1e-6,all,7,,cuopt_pdlp_1e-6,cuopt_pdlp,cuOpt PDLP (GPU),1e-6,239,354,38.61579901895155,900.0,1e-05
 fig_docs,lp,1e-6,all,8,6,osqp_1e-6,osqp,OSQP,1e-6,178,354,128.75109406636048,900.0,1e-05
 fig_docs,lp,1e-6,largest,1,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,77,89,36.845461165552244,900.0,1e-05
 fig_docs,lp,1e-6,largest,2,1,highs_1e-6,highs,HiGHS,1e-7,76,89,32.41542275256726,900.0,1e-05
 fig_docs,lp,1e-6,largest,3,2,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,75,89,46.81966002217845,900.0,1e-05
-fig_docs,lp,1e-6,largest,4,3,clarabel_1e-6,clarabel,Clarabel,1e-6,68,89,75.71815848446126,900.0,1e-05
-fig_docs,lp,1e-6,largest,5,4,piqp_1e-6,piqp,PIQP,1e-6,53,89,85.13311303447364,900.0,1e-05
-fig_docs,lp,1e-6,largest,6,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,42,89,107.57130733601934,900.0,1e-05
+fig_docs,lp,1e-6,largest,4,3,clarabel_1e-6,clarabel,Clarabel,1e-8,72,89,64.60164487943044,900.0,1e-05
+fig_docs,lp,1e-6,largest,5,4,piqp_dflt_1e-6,piqp_dflt,PIQP,1e-8,58,89,62.70985297506296,900.0,1e-05
+fig_docs,lp,1e-6,largest,6,,cuopt_pdlp_1e-6,cuopt_pdlp,cuOpt PDLP (GPU),1e-6,51,89,75.34299308213463,900.0,1e-05
 fig_docs,lp,1e-6,largest,7,5,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,40,89,224.51960516166463,900.0,1e-05
 fig_docs,lp,1e-6,largest,8,6,osqp_1e-6,osqp,OSQP,1e-6,20,89,469.9286148455748,900.0,1e-05
 fig_docs,sdp,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel,1e-8,69,94,68.32143548804667,2700.0,1e-05
-fig_docs,sdp,1e-6,all,2,2,sdpa_1e-6,sdpa,SDPA,1e-6,68,94,60.485411029357394,2700.0,1e-05
-fig_docs,sdp,1e-6,all,3,3,cvxopt_1e-6,cvxopt,CVXOPT,1e-6,66,94,103.99414307056,2700.0,1e-05
-fig_docs,sdp,1e-6,all,4,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,65,94,179.86325353207243,2700.0,1e-05
-fig_docs,sdp,1e-6,all,5,4,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,62,94,177.06668982376928,2700.0,1e-05
-fig_docs,sdp,1e-6,largest,1,1,sdpa_1e-6,sdpa,SDPA,1e-6,20,24,46.71916812105695,2700.0,1e-05
-fig_docs,sdp,1e-6,largest,2,2,cvxopt_1e-6,cvxopt,CVXOPT,1e-6,19,24,118.49146831942952,2700.0,1e-05
+fig_docs,sdp,1e-6,all,2,2,cvxopt_dflt_1e-6,cvxopt_dflt,CVXOPT,1e-6,67,94,101.7835081847576,2700.0,1e-05
+fig_docs,sdp,1e-6,all,3,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,65,94,179.86325353207243,2700.0,1e-05
+fig_docs,sdp,1e-6,all,4,3,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,62,94,177.06668982376928,2700.0,1e-05
+fig_docs,sdp,1e-6,all,5,4,sdpa_1e-6,sdpa,SDPA,1e-7,60,94,99.09241500824204,2700.0,1e-05
+fig_docs,sdp,1e-6,largest,1,1,cvxopt_dflt_1e-6,cvxopt_dflt,CVXOPT,1e-6,19,24,116.87430920151466,2700.0,1e-05
+fig_docs,sdp,1e-6,largest,2,2,sdpa_1e-6,sdpa,SDPA,1e-7,15,24,144.0009900629211,2700.0,1e-05
 fig_docs,sdp,1e-6,largest,3,3,clarabel_1e-6,clarabel,Clarabel,1e-8,11,24,319.4632263723634,2700.0,1e-05
 fig_docs,sdp,1e-6,largest,4,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,10,24,1454.6030023076703,2700.0,1e-05
 fig_docs,sdp,1e-6,largest,5,4,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,9,24,1425.4035291756866,2700.0,1e-05
-fig_docs,infeas,1e-4,all,1,1,clarabel_1e-4,clarabel,Clarabel,1e-6,27,29,3.8988580637384036,900.0,0.001
-fig_docs,infeas,1e-4,all,2,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,27,29,5.2554667854518,900.0,0.001
-fig_docs,infeas,1e-4,all,3,2,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,26,29,6.153543637762496,900.0,0.001
-fig_docs,infeas,1e-4,all,4,3,highs_1e-4,highs,HiGHS,1e-7,25,29,9.10417657472211,900.0,0.001
-fig_docs,infeas,1e-4,all,5,4,piqp_1e-4,piqp,PIQP,1e-6,24,29,12.024871577489403,900.0,0.001
+fig_docs,infeas,1e-4,all,1,1,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,27,29,3.7721029586602697,900.0,0.001
+fig_docs,infeas,1e-4,all,2,2,clarabel_1e-4,clarabel,Clarabel,1e-8,27,29,3.9173225507998346,900.0,0.001
+fig_docs,infeas,1e-4,all,3,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,27,29,5.2554667854518,900.0,0.001
+fig_docs,infeas,1e-4,all,4,3,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,26,29,6.153543637762496,900.0,0.001
+fig_docs,infeas,1e-4,all,5,4,highs_1e-4,highs,HiGHS,1e-7,25,29,9.10417657472211,900.0,0.001
 fig_docs,infeas,1e-4,all,6,5,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,24,29,30.514316929817845,900.0,0.001
 fig_docs,infeas,1e-4,all,7,6,osqp_1e-4,osqp,OSQP,1e-4,16,29,72.06056855687362,900.0,0.001
 fig_docs,infeas,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,8,8,0.376935059298912,900.0,0.001
 fig_docs,infeas,1e-4,largest,2,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,8,8,0.4080694103017599,900.0,0.001
-fig_docs,infeas,1e-4,largest,3,2,clarabel_1e-4,clarabel,Clarabel,1e-6,8,8,0.6606136601397683,900.0,0.001
-fig_docs,infeas,1e-4,largest,4,3,highs_1e-4,highs,HiGHS,1e-7,7,8,9.202367512270108,900.0,0.001
-fig_docs,infeas,1e-4,largest,5,4,piqp_1e-4,piqp,PIQP,1e-6,6,8,22.100218643555685,900.0,0.001
+fig_docs,infeas,1e-4,largest,3,2,clarabel_1e-4,clarabel,Clarabel,1e-8,8,8,0.7104357750630204,900.0,0.001
+fig_docs,infeas,1e-4,largest,4,3,piqp_dflt_1e-4,piqp_dflt,PIQP,1e-8,7,8,8.135418842618162,900.0,0.001
+fig_docs,infeas,1e-4,largest,5,4,highs_1e-4,highs,HiGHS,1e-7,7,8,9.202367512270108,900.0,0.001
 fig_docs,infeas,1e-4,largest,6,5,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,6,8,93.71763590702834,900.0,0.001
 fig_docs,infeas,1e-4,largest,7,6,osqp_1e-4,osqp,OSQP,1e-4,3,8,207.43178328799033,900.0,0.001
-fig_docs,infeas,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel,1e-6,27,29,3.8988580637384036,900.0,1e-05
+fig_docs,infeas,1e-6,all,1,1,clarabel_1e-6,clarabel,Clarabel,1e-8,27,29,3.9173225507998346,900.0,1e-05
 fig_docs,infeas,1e-6,all,2,2,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,26,29,6.139747889093787,900.0,1e-05
 fig_docs,infeas,1e-6,all,3,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,26,29,6.283424621501123,900.0,1e-05
 fig_docs,infeas,1e-6,all,4,3,highs_1e-6,highs,HiGHS,1e-7,25,29,9.10417657472211,900.0,1e-05
-fig_docs,infeas,1e-6,all,5,4,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,24,29,30.57421246324583,900.0,1e-05
-fig_docs,infeas,1e-6,all,6,5,piqp_1e-6,piqp,PIQP,1e-6,23,29,15.711123273976824,900.0,1e-05
+fig_docs,infeas,1e-6,all,5,4,piqp_dflt_inf6_1e-6,piqp_dflt_inf6,PIQP,1e-8,24,29,12.003211646578624,900.0,1e-05
+fig_docs,infeas,1e-6,all,6,5,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,24,29,30.57421246324583,900.0,1e-05
 fig_docs,infeas,1e-6,all,7,6,osqp_1e-6,osqp,OSQP,1e-6,17,29,64.88267183864916,900.0,1e-05
 fig_docs,infeas,1e-6,largest,1,1,scs333_cpu_1e-6,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-6,8,8,0.3420131271574167,900.0,1e-05
 fig_docs,infeas,1e-6,largest,2,,scs333_cudss_1e-6,scs333_cudss,"SCS (GPU, cuDSS)",1e-6,8,8,0.46502379572512,900.0,1e-05
-fig_docs,infeas,1e-6,largest,3,2,clarabel_1e-6,clarabel,Clarabel,1e-6,8,8,0.6606136601397683,900.0,1e-05
-fig_docs,infeas,1e-6,largest,4,3,highs_1e-6,highs,HiGHS,1e-7,7,8,9.202367512270108,900.0,1e-05
-fig_docs,infeas,1e-6,largest,5,4,piqp_1e-6,piqp,PIQP,1e-6,6,8,22.100218643555685,900.0,1e-05
+fig_docs,infeas,1e-6,largest,3,2,clarabel_1e-6,clarabel,Clarabel,1e-8,8,8,0.7104357750630204,900.0,1e-05
+fig_docs,infeas,1e-6,largest,4,3,piqp_dflt_inf6_1e-6,piqp_dflt_inf6,PIQP,1e-8,7,8,8.252966589936296,900.0,1e-05
+fig_docs,infeas,1e-6,largest,5,4,highs_1e-6,highs,HiGHS,1e-7,7,8,9.202367512270108,900.0,1e-05
 fig_docs,infeas,1e-6,largest,6,5,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,6,8,94.01952451908387,900.0,1e-05
 fig_docs,infeas,1e-6,largest,7,6,osqp_1e-6,osqp,OSQP,1e-6,2,8,394.02400984570676,900.0,1e-05
 fig_docs,infeas,1e-8,all,1,,scs333_cudss_1e-8,scs333_cudss,"SCS (GPU, cuDSS)",1e-8,27,29,5.451050987746875,900.0,1e-07
@@ -614,82 +642,88 @@ fig_docs,infeas,1e-8,all,2,1,scs333_cpu_1e-8,scs333_cpu,"SCS (CPU, MKL Pardiso)"
 fig_docs,infeas,1e-8,all,3,2,highs_1e-8,highs,HiGHS,1e-8,24,29,12.964269258538756,900.0,1e-07
 fig_docs,infeas,1e-8,all,4,3,pdlp_1e-8,pdlp,PDLP (OR-Tools),1e-8,24,29,30.83288942184098,900.0,1e-07
 fig_docs,infeas,1e-8,all,5,4,clarabel_1e-8,clarabel,Clarabel,1e-8,23,29,15.92119170696952,900.0,1e-07
-fig_docs,infeas,1e-8,all,6,5,piqp_1e-8,piqp,PIQP,1e-8,21,29,25.479104299285112,900.0,1e-07
+fig_docs,infeas,1e-8,all,6,5,piqp_dflt_inf8_1e-8,piqp_dflt_inf8,PIQP,1e-8,18,29,45.714890754187,900.0,1e-07
 fig_docs,infeas,1e-8,all,7,6,osqp_1e-8,osqp,OSQP,1e-8,15,29,88.8137982018199,900.0,1e-07
 fig_docs,infeas,1e-8,largest,1,1,scs333_cpu_1e-8,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-8,8,8,0.3329593757038438,900.0,1e-07
 fig_docs,infeas,1e-8,largest,2,,scs333_cudss_1e-8,scs333_cudss,"SCS (GPU, cuDSS)",1e-8,8,8,0.46485999759539354,900.0,1e-07
 fig_docs,infeas,1e-8,largest,3,2,highs_1e-8,highs,HiGHS,1e-8,7,8,11.300097719845478,900.0,1e-07
 fig_docs,infeas,1e-8,largest,4,3,clarabel_1e-8,clarabel,Clarabel,1e-8,6,8,23.0540257326765,900.0,1e-07
 fig_docs,infeas,1e-8,largest,5,4,pdlp_1e-8,pdlp,PDLP (OR-Tools),1e-8,6,8,95.06251829414327,900.0,1e-07
-fig_docs,infeas,1e-8,largest,6,5,piqp_1e-8,piqp,PIQP,1e-8,4,8,93.14905244711775,900.0,1e-07
+fig_docs,infeas,1e-8,largest,6,5,piqp_dflt_inf8_1e-8,piqp_dflt_inf8,PIQP,1e-8,3,8,161.64692625940293,900.0,1e-07
 fig_docs,infeas,1e-8,largest,7,6,osqp_1e-8,osqp,OSQP,1e-8,2,8,389.8309244083521,900.0,1e-07
 fig_docs,infsdp,1e-4,all,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,4,4,0.013317206148157013,2700.0,0.001
-fig_docs,infsdp,1e-4,all,2,2,sdpa_1e-4,sdpa,SDPA,1e-6,4,4,0.017357964527944247,2700.0,0.001
+fig_docs,infsdp,1e-4,all,2,2,sdpa_1e-4,sdpa,SDPA,1e-7,4,4,0.018572713706312527,2700.0,0.001
 fig_docs,infsdp,1e-4,all,3,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,4,4,0.03047413079526784,2700.0,0.001
 fig_docs,infsdp,1e-4,all,4,3,clarabel_1e-4,clarabel,Clarabel,1e-8,4,4,0.12883142254504598,2700.0,0.001
-fig_docs,infsdp,1e-4,all,5,4,cvxopt_1e-4,cvxopt,CVXOPT,1e-6,4,4,0.17341672850359124,2700.0,0.001
+fig_docs,infsdp,1e-4,all,5,4,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT,1e-6,4,4,0.1660340140654739,2700.0,0.001
 fig_docs,infsdp,1e-4,largest,1,1,scs333_cpu_1e-4,scs333_cpu,"SCS (CPU, MKL Pardiso)",1e-4,4,4,0.013317206148157013,2700.0,0.001
-fig_docs,infsdp,1e-4,largest,2,2,sdpa_1e-4,sdpa,SDPA,1e-6,4,4,0.017357964527944247,2700.0,0.001
+fig_docs,infsdp,1e-4,largest,2,2,sdpa_1e-4,sdpa,SDPA,1e-7,4,4,0.018572713706312527,2700.0,0.001
 fig_docs,infsdp,1e-4,largest,3,,scs333_cudss_1e-4,scs333_cudss,"SCS (GPU, cuDSS)",1e-4,4,4,0.03047413079526784,2700.0,0.001
 fig_docs,infsdp,1e-4,largest,4,3,clarabel_1e-4,clarabel,Clarabel,1e-8,4,4,0.12883142254504598,2700.0,0.001
-fig_docs,infsdp,1e-4,largest,5,4,cvxopt_1e-4,cvxopt,CVXOPT,1e-6,4,4,0.17341672850359124,2700.0,0.001
+fig_docs,infsdp,1e-4,largest,5,4,cvxopt_dflt_1e-4,cvxopt_dflt,CVXOPT,1e-6,4,4,0.1660340140654739,2700.0,0.001
 fig_lp354,lp,1e-4,all,2,1,highs_1e-4,highs,HiGHS (1e-7),1e-7,341,354,5.284608734379779,900.0,0.001
 fig_lp354,lp,1e-4,all,1,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,344,354,5.334722366985291,900.0,0.001
 fig_lp354,lp,1e-4,all,4,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,338,354,5.769538573823299,900.0,0.001
 fig_lp354,lp,1e-4,all,3,2,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,341,354,6.3170146272788195,900.0,0.001
 fig_lp354,lp,1e-4,all,5,3,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,336,354,6.83095989069178,900.0,0.001
-fig_lp354,lp,1e-4,all,6,4,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,334,354,9.04404617196488,900.0,0.001
-fig_lp354,lp,1e-4,all,7,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,317,354,9.565982545493526,900.0,0.001
-fig_lp354,lp,1e-4,all,9,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,298,354,11.462472395517125,900.0,0.001
-fig_lp354,lp,1e-4,all,8,6,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,305,354,23.910952601716495,900.0,0.001
+fig_lp354,lp,1e-4,all,7,5,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,322,354,8.546681335614672,900.0,0.001
+fig_lp354,lp,1e-4,all,6,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,335,354,8.742503306611969,900.0,0.001
+fig_lp354,lp,1e-4,all,8,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,298,354,11.462472395517125,900.0,0.001
+fig_lp354,lp,1e-4,all,9,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,285,354,25.730743398091754,900.0,0.001
 fig_lp354,lp,1e-4,all,10,7,osqp_1e-4,osqp,OSQP,1e-4,263,354,41.93008497796405,900.0,0.001
+fig_lp354,lp,1e-4,all,11,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,212,354,55.49783368799221,900.0,0.001
 fig_lp354,lp,1e-4,largest,1,,scs333_cudss_1e-4,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-4,85,89,18.529404921963593,900.0,0.001
 fig_lp354,lp,1e-4,largest,2,,scs332_cudss_1e-4,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-4,82,89,18.733428992725738,900.0,0.001
 fig_lp354,lp,1e-4,largest,3,1,scs333_cpu_1e-4,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-4,82,89,26.291044263410264,900.0,0.001
 fig_lp354,lp,1e-4,largest,4,2,scs332_cpu_1e-4,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-4,80,89,27.79269635556407,900.0,0.001
 fig_lp354,lp,1e-4,largest,5,3,highs_1e-4,highs,HiGHS (1e-7),1e-7,76,89,32.41542275256726,900.0,0.001
-fig_lp354,lp,1e-4,largest,7,5,piqp_1e-4,piqp,PIQP (1e-6),1e-6,62,89,54.991703956139816,900.0,0.001
-fig_lp354,lp,1e-4,largest,6,4,clarabel_1e-4,clarabel,Clarabel (1e-6),1e-6,74,89,60.58189534420234,900.0,0.001
-fig_lp354,lp,1e-4,largest,9,,cuopt_1e-4,cuopt,cuOpt (GPU),1e-4,52,89,63.842285912422284,900.0,0.001
-fig_lp354,lp,1e-4,largest,8,6,pdlp_1e-4,pdlp,PDLP (OR-Tools) (1e-5),1e-5,55,89,133.7254448586071,900.0,0.001
-fig_lp354,lp,1e-4,largest,10,7,osqp_1e-4,osqp,OSQP,1e-4,44,89,223.4612910814146,900.0,0.001
+fig_lp354,lp,1e-4,largest,7,5,piqp_dflt_1e-4,piqp_dflt,PIQP default (1e-8),1e-8,61,89,56.20187891748877,900.0,0.001
+fig_lp354,lp,1e-4,largest,6,4,clarabel_1e-4,clarabel,Clarabel (1e-8),1e-8,73,89,62.41471620611213,900.0,0.001
+fig_lp354,lp,1e-4,largest,8,,cuopt_1e-4,cuopt,cuOpt concurrent (GPU),1e-4,52,89,63.842285912422284,900.0,0.001
+fig_lp354,lp,1e-4,largest,9,,cuopt_pdlp_1e-4,cuopt_pdlp,cuOpt PDLP (GPU),1e-4,47,89,89.37086304104724,900.0,0.001
+fig_lp354,lp,1e-4,largest,10,6,pdlp_1e-4,pdlp,PDLP (OR-Tools),1e-4,45,89,156.61823688789536,900.0,0.001
+fig_lp354,lp,1e-4,largest,11,7,osqp_1e-4,osqp,OSQP,1e-4,44,89,223.4612910814146,900.0,0.001
 fig_lp354,lp,1e-5,all,1,1,highs_1e-5,highs,HiGHS (1e-7),1e-7,341,354,5.284608734379779,900.0,0.0001
 fig_lp354,lp,1e-5,all,2,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,341,354,7.292522138609485,900.0,0.0001
-fig_lp354,lp,1e-5,all,4,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,332,354,8.042323343482536,900.0,0.0001
+fig_lp354,lp,1e-5,all,5,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,332,354,8.042323343482536,900.0,0.0001
 fig_lp354,lp,1e-5,all,3,2,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,337,354,8.47131526504647,900.0,0.0001
-fig_lp354,lp,1e-5,all,5,3,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,328,354,9.073511396555798,900.0,0.0001
-fig_lp354,lp,1e-5,all,6,4,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,326,354,10.79257385010251,900.0,0.0001
-fig_lp354,lp,1e-5,all,7,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,309,354,11.535598235882489,900.0,0.0001
-fig_lp354,lp,1e-5,all,8,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,291,354,13.314546984769972,900.0,0.0001
-fig_lp354,lp,1e-5,all,9,6,pdlp_1e-5,pdlp,PDLP (OR-Tools) (1e-6),1e-6,291,354,29.968045073732434,900.0,0.0001
-fig_lp354,lp,1e-5,all,10,7,osqp_1e-5,osqp,OSQP,1e-5,222,354,73.15406873094202,900.0,0.0001
+fig_lp354,lp,1e-5,all,4,3,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,334,354,8.979504206120343,900.0,0.0001
+fig_lp354,lp,1e-5,all,6,4,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,328,354,9.073511396555798,900.0,0.0001
+fig_lp354,lp,1e-5,all,7,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,319,354,9.11976177601456,900.0,0.0001
+fig_lp354,lp,1e-5,all,8,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,291,354,13.314546984769972,900.0,0.0001
+fig_lp354,lp,1e-5,all,9,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,267,354,36.2026788180217,900.0,0.0001
+fig_lp354,lp,1e-5,all,10,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,224,354,47.00001131977843,900.0,0.0001
+fig_lp354,lp,1e-5,all,11,7,osqp_1e-5,osqp,OSQP,1e-5,222,354,73.15406873094202,900.0,0.0001
 fig_lp354,lp,1e-5,largest,2,,scs332_cudss_1e-5,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-5,81,89,24.042866877162282,900.0,0.0001
 fig_lp354,lp,1e-5,largest,1,,scs333_cudss_1e-5,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-5,82,89,25.01393278452852,900.0,0.0001
 fig_lp354,lp,1e-5,largest,4,2,highs_1e-5,highs,HiGHS (1e-7),1e-7,76,89,32.41542275256726,900.0,0.0001
 fig_lp354,lp,1e-5,largest,3,1,scs333_cpu_1e-5,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-5,79,89,37.75164067460475,900.0,0.0001
 fig_lp354,lp,1e-5,largest,5,3,scs332_cpu_1e-5,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-5,75,89,39.00645819821729,900.0,0.0001
-fig_lp354,lp,1e-5,largest,7,5,piqp_1e-5,piqp,PIQP (1e-6),1e-6,61,89,57.25782038277582,900.0,0.0001
-fig_lp354,lp,1e-5,largest,6,4,clarabel_1e-5,clarabel,Clarabel (1e-6),1e-6,70,89,71.86172826559026,900.0,0.0001
-fig_lp354,lp,1e-5,largest,9,,cuopt_1e-5,cuopt,cuOpt (GPU),1e-5,48,89,77.326427519924,900.0,0.0001
-fig_lp354,lp,1e-5,largest,8,6,pdlp_1e-5,pdlp,PDLP (OR-Tools) (1e-6),1e-6,51,89,162.35418116671948,900.0,0.0001
-fig_lp354,lp,1e-5,largest,10,7,osqp_1e-5,osqp,OSQP,1e-5,33,89,346.3988805806958,900.0,0.0001
+fig_lp354,lp,1e-5,largest,7,5,piqp_dflt_1e-5,piqp_dflt,PIQP default (1e-8),1e-8,60,89,58.1566124560554,900.0,0.0001
+fig_lp354,lp,1e-5,largest,6,4,clarabel_1e-5,clarabel,Clarabel (1e-8),1e-8,73,89,62.41471620611213,900.0,0.0001
+fig_lp354,lp,1e-5,largest,8,,cuopt_pdlp_1e-5,cuopt_pdlp,cuOpt PDLP (GPU),1e-5,52,89,68.48825689811889,900.0,0.0001
+fig_lp354,lp,1e-5,largest,9,,cuopt_1e-5,cuopt,cuOpt concurrent (GPU),1e-5,48,89,77.326427519924,900.0,0.0001
+fig_lp354,lp,1e-5,largest,10,6,pdlp_1e-5,pdlp,PDLP (OR-Tools),1e-5,39,89,213.12492749822636,900.0,0.0001
+fig_lp354,lp,1e-5,largest,11,7,osqp_1e-5,osqp,OSQP,1e-5,33,89,346.3988805806958,900.0,0.0001
 fig_lp354,lp,1e-6,all,1,1,highs_1e-6,highs,HiGHS (1e-7),1e-7,341,354,5.284608734379779,900.0,1e-05
 fig_lp354,lp,1e-6,all,2,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,333,354,9.813900510809969,900.0,1e-05
+fig_lp354,lp,1e-6,all,7,5,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,315,354,9.920955651427274,900.0,1e-05
+fig_lp354,lp,1e-6,all,4,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,329,354,10.078711863124393,900.0,1e-05
 fig_lp354,lp,1e-6,all,3,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,331,354,10.777614786828305,900.0,1e-05
-fig_lp354,lp,1e-6,all,4,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,324,354,10.813771139348042,900.0,1e-05
-fig_lp354,lp,1e-6,all,5,3,clarabel_1e-6,clarabel,Clarabel,1e-6,320,354,12.093917615957306,900.0,1e-05
+fig_lp354,lp,1e-6,all,5,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,324,354,10.813771139348042,900.0,1e-05
 fig_lp354,lp,1e-6,all,6,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,318,354,12.878429770611387,900.0,1e-05
-fig_lp354,lp,1e-6,all,7,5,piqp_1e-6,piqp,PIQP,1e-6,292,354,16.005283247586036,900.0,1e-05
-fig_lp354,lp,1e-6,all,8,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,282,354,16.082189646425274,900.0,1e-05
+fig_lp354,lp,1e-6,all,8,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,282,354,16.082189646425274,900.0,1e-05
+fig_lp354,lp,1e-6,all,10,,cuopt_pdlp_1e-6,cuopt_pdlp,cuOpt PDLP (GPU),1e-6,239,354,38.61579901895155,900.0,1e-05
 fig_lp354,lp,1e-6,all,9,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,266,354,38.7862070048981,900.0,1e-05
-fig_lp354,lp,1e-6,all,10,7,osqp_1e-6,osqp,OSQP,1e-6,178,354,128.75109406636048,900.0,1e-05
+fig_lp354,lp,1e-6,all,11,7,osqp_1e-6,osqp,OSQP,1e-6,178,354,128.75109406636048,900.0,1e-05
 fig_lp354,lp,1e-6,largest,2,1,highs_1e-6,highs,HiGHS (1e-7),1e-7,76,89,32.41542275256726,900.0,1e-05
 fig_lp354,lp,1e-6,largest,3,,scs332_cudss_1e-6,scs332_cudss,"SCS 3.3.2 (GPU, cuDSS)",1e-6,76,89,33.39620033615465,900.0,1e-05
 fig_lp354,lp,1e-6,largest,1,,scs333_cudss_1e-6,scs333_cudss,"SCS 3.4.0 (GPU, cuDSS)",1e-6,77,89,36.845461165552244,900.0,1e-05
 fig_lp354,lp,1e-6,largest,4,2,scs333_cpu_1e-6,scs333_cpu,"SCS 3.4.0 (CPU, MKL Pardiso)",1e-6,75,89,46.81966002217845,900.0,1e-05
-fig_lp354,lp,1e-6,largest,5,3,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,70,89,53.146834570590855,900.0,1e-05
-fig_lp354,lp,1e-6,largest,6,4,clarabel_1e-6,clarabel,Clarabel,1e-6,68,89,75.71815848446126,900.0,1e-05
-fig_lp354,lp,1e-6,largest,7,5,piqp_1e-6,piqp,PIQP,1e-6,53,89,85.13311303447364,900.0,1e-05
-fig_lp354,lp,1e-6,largest,8,,cuopt_1e-6,cuopt,cuOpt (GPU),1e-6,42,89,107.57130733601934,900.0,1e-05
-fig_lp354,lp,1e-6,largest,9,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,40,89,224.51960516166463,900.0,1e-05
-fig_lp354,lp,1e-6,largest,10,7,osqp_1e-6,osqp,OSQP,1e-6,20,89,469.9286148455748,900.0,1e-05
+fig_lp354,lp,1e-6,largest,6,4,scs332_cpu_1e-6,scs332_cpu,"SCS 3.3.2 (CPU, MKL Pardiso)",1e-6,70,89,53.146834570590855,900.0,1e-05
+fig_lp354,lp,1e-6,largest,7,5,piqp_dflt_1e-6,piqp_dflt,PIQP default (1e-8),1e-8,58,89,62.70985297506296,900.0,1e-05
+fig_lp354,lp,1e-6,largest,5,3,clarabel_1e-6,clarabel,Clarabel (1e-8),1e-8,72,89,64.60164487943044,900.0,1e-05
+fig_lp354,lp,1e-6,largest,8,,cuopt_pdlp_1e-6,cuopt_pdlp,cuOpt PDLP (GPU),1e-6,51,89,75.34299308213463,900.0,1e-05
+fig_lp354,lp,1e-6,largest,9,,cuopt_1e-6,cuopt,cuOpt concurrent (GPU),1e-6,42,89,107.57130733601934,900.0,1e-05
+fig_lp354,lp,1e-6,largest,10,6,pdlp_1e-6,pdlp,PDLP (OR-Tools),1e-6,40,89,224.51960516166463,900.0,1e-05
+fig_lp354,lp,1e-6,largest,11,7,osqp_1e-6,osqp,OSQP,1e-6,20,89,469.9286148455748,900.0,1e-05

@@ -1,0 +1,68 @@
+run:
+  name: lp_miplib_relax_cuopt_pdlp_1e-6_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - 30n20b8
+    - CMS750_4
+    - academictimetablesmall
+    - air05
+    - app1-1
+    - assign1-5-8
+    - bab2
+    - blp-ic98
+    - bnatt400
+    - bppc4-08
+    - comp21-2idx
+    - cryptanalysiskb128n5obj14
+    - ex10
+    - exp-1-500-5-5
+    - graphdraw-domain
+    - irish-electricity
+    - mas76
+    - milo-v12-6-r2-40-1
+    - n5-3
+    - n9-3
+    - neos-1171737
+    - neos-3402294-bobin
+    - neos-4387871-tavua
+    - neos-4413714-turia
+    - neos-787933
+    - neos-933966
+    - neos-950242
+    - neos859080
+    - netdiversion
+    - nexp-150-20-8-5
+    - ns1116954
+    - ns1208400
+    - ns1952667
+    - nw04
+    - opm2-z10-s4
+    - radiationm40-10-02
+    - rd-rplusc-21
+    - rocII-5-11
+    - roi5alpha10n8
+    - roll3000
+    - savsched1
+    - supportcase10
+    - supportcase22
+    - supportcase33
+    - supportcase7
+    - timtab1
+    - wachplan
+solvers:
+- id: cuopt_pdlp_1e-6
+  solver: cuopt
+  settings:
+    eps: 1.0e-06
+    method: 1
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

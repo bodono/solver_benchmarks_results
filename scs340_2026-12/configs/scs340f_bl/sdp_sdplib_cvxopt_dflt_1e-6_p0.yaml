@@ -1,0 +1,46 @@
+run:
+  name: sdp_sdplib_cvxopt_dflt_1e-6_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 960.0
+  datasets:
+  - name: sdplib
+    id: sdplib
+    include:
+    - arch2
+    - control1
+    - control11
+    - control7
+    - control8
+    - equalG51
+    - gpp100
+    - gpp124-2
+    - gpp250-2
+    - gpp500-1
+    - gpp500-4
+    - hinf13
+    - hinf14
+    - hinf5
+    - hinf6
+    - maxG55
+    - mcp100
+    - mcp124-1
+    - mcp124-2
+    - mcp500-2
+    - qap7
+    - qap9
+    - qpG11
+    - ss30
+    - theta4
+    - truss1
+    - truss2
+    - truss3
+    - truss8
+solvers:
+- id: cvxopt_dflt_1e-6
+  solver: cvxopt
+  settings:
+    abstol: 1.0e-07
+    reltol: 1.0e-06
+    feastol: 1.0e-07

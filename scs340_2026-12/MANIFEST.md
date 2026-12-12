@@ -1,7 +1,7 @@
 # SCS 3.4.0 benchmark campaign, December 2026
 
-Run 2026-12-01 to 2026-12-10 (container starts in the shards' `host.txt`: first 2026-12-01T10:52Z, last
-2026-12-10T12:48Z) on [Modal](https://modal.com) with
+Run 2026-12-01 to 2026-12-12 (container starts in the shards' `host.txt`, cpo3's included: first
+2026-12-01T10:52Z, last 2026-12-12T01:44Z) on [Modal](https://modal.com) with
 [bodono/solver_benchmarks](https://github.com/bodono/solver_benchmarks) at master `daa3e999` (#156, warm-up of every
 solve before its timed region), plus runner-only and fix commits listed under "Harness" below. Results feed the SCS
 documentation's benchmarks page for SCS 3.4.0 (cvxgrp/scs, docs/src/benchmarks). It replaces the November 2026
@@ -13,11 +13,9 @@ Every count on the page is of KKT-verified statuses: each row is checked indepen
 strictly; raw solver statuses are never used. A run time above 1.01 x the time limit is a failure (the late rule).
 
 Paths in this file are relative to this folder, or, written `archive:<path>`, to the top directory
-`scs340_campaign_2026-12/` of the release archive (see "Layout"). The build's own files (`tables/build/`) and the
-archive's campaign tools refer to the campaign's decisions by internal labels of the form `Dnn`; the ones that matter
-for the data are D36b (the cuOpt free-row fix), D44 (CVXOPT at its default feasibility tolerance), D60 (the QPLIB
-objective fix; the `_d60` shards), D67 (which SCS 3.4.0 rows the page uses) and D27, D28, D30, D31 and D55 (options of
-the documentation's figure set). Each is described below.
+`scs340_campaign_2026-12/` of the release archive (see "Layout"). The build's own files (`tables/build/`), some record identifiers (the `_d60` shard suffix) and the
+archive's campaign tools refer to the campaign's steps by short internal labels; every step that matters
+for the data is described below in words.
 
 ## Solvers
 
@@ -42,8 +40,21 @@ the documentation's figure set). Each is described below.
   `host.txt`, and `solver_package_versions` in every row that ran): Clarabel 0.11.1, PIQP 0.8.1, OSQP 1.1.3, ProxQP
   0.8.4 (proxsuite), HiGHS 1.16.1 (highspy), PDLP from OR-Tools 9.15.6755, NVIDIA cuOpt 26.10.1 (cuopt-cu12), CVXOPT
   1.3.3 and SDPA (sdpa-python 0.2.3). The images differ in the packages they carry besides: the PDLP image has highspy
-  1.11.0 and the cuOpt image highspy 1.15.1, and neither ran a HiGHS row. QTQP, qpo3 and cpo3 are not part of this
+  1.11.0 and the cuOpt image highspy 1.15.1, and neither ran a HiGHS row. QTQP and qpo3 are not part of this
   campaign.
+  - cuOpt 26.10.1 also ran with its `method` forced: barrier on the QPs (`cuopt_barrier_1e-4`, one run at its
+    default tolerances) and PDLP on the LPs and the Mittelmann set (`cuopt_pdlp_<tag>`). Forced PDLP is scored
+    on the constraint duals it returns (see the README's LP section).
+  - PIQP and CVXOPT also ran at their defaults (`piqp_dflt_1e-8`, with certificate runs `piqp_dflt_inf6_1e-8`
+    and `piqp_dflt_inf8_1e-8` on the Netlib infeasible LPs; `cvxopt_dflt_1e-6`), Clarabel at its 1e-8
+    default, SDPA at its 1e-7 default.
+- **cpo3**, cpo3-org/cpo3 main at `3d20e201e08717ef5784152f85bbc907723af59f` (version string 0.0.1), built on Modal from that commit
+  (campaign `scs340_cpo3`, harness below). Every row that recorded its runtime names the commit
+  (`metadata.runtime.solver_package_vcs.cpo3.commit_id`), and every row cpo3 returned records its `threads`
+  setting, 1 (`info.threads`). cpo3 is in this folder's QP, LP, Mittelmann and Netlib-infeasible tables and in
+  the figures `all/`, `cpu/` and `lp354/`, not in the SCS documentation's (`figures/docs/`, the build's,
+  unchanged, and `tables/docs/`, the documentation's own tables). No PSD cone: no sdp or SDPLIB-infeasible
+  rows.
 - **Libraries of the SCS images**, from `tools/bench_modal.py` of `daa3e999`. That file is unchanged at `929d312`.
   - CPU image: Intel's static MKL 2026.1.0, on its libgomp layer. It is pinned as `MKL_STATIC_VERSION = "2026.1.0"`:
     the `mkl-static` and `mkl-include` 2026.1.0 wheels, unpacked to `/opt/mkl-static` as scs-python's wheel build
@@ -86,14 +97,16 @@ the documentation's figure set). Each is described below.
 
 Every container checked its hardware on start and handed its job back if it was on another host type. In the shards
 used, every container block of every `host.txt` reads host type 25/1 (AMD EPYC, cpu family 25 model 1, Zen 3), 4
-threads; every GPU container ran on an NVIDIA A100-SXM4-80GB on a 25/1 host. Container blocks counted on 2026-12-10,
+threads; every GPU container ran on an NVIDIA A100-SXM4-80GB on a 25/1 host. Container blocks counted on 2026-12-12,
 over every raw shard of each campaign in the archive (`archive:raw_shards/<campaign>/`), all on 25/1 with 4 threads:
 
 - SCS 3.3.2: 179 (82 GPU), of which 173 (79 GPU) in its 161 shards and 6 (3 GPU) in its 6 `_d60` shards.
 - SCS 9e403685: 180 (83 GPU), of which 174 (80 GPU) in its 161 shards and 6 (3 GPU) in its 6 `_d60` shards.
 - SCS afb60b25: 130 (57 GPU), of which 123 (54 GPU) in its 119 shards and 7 (3 GPU) in its 6 `_d60` shards.
-- Every other solver: 496 (39 GPU) over its 448 shards on the volume copy (`archive:raw_shards/scs340f_bl`: used,
+- Every other solver: 623 (75 GPU) over its 565 shards on the volume copy (`archive:raw_shards/scs340f_bl`: used,
   superseded and replacing alike), of which 21 (3 GPU) in its 19 `_d60` shards.
+- cpo3: 73 over its 45 shards (`archive:raw_shards/scs340_cpo3`), none GPU; its smoke (3 shards) and thread
+  measurement (4 shards) campaigns are in the archive too.
 
 ## Campaigns (Modal volume `scs-bench-results`)
 
@@ -102,18 +115,26 @@ over every raw shard of each campaign in the archive (`archive:raw_shards/<campa
 | `scs340f_v332` | SCS 3.3.2 (4f97b32d), CPU and cuDSS, every family | 161 + 6 `_d60` (167) |
 | `scs340f_v333` | SCS 9e403685, CPU and cuDSS, every family; the page uses its 42 sdp and SDPLIB-infeasible shards | 161 + 6 `_d60` (167) |
 | `scs340g_afb60b25_v333` | SCS afb60b25, CPU and cuDSS, qp, lp, Mittelmann and Netlib infeasible | 119 + 6 `_d60` (125) |
-| `scs340f_bl` | every other solver: launches `bl_mitt`, `bl_mitt_x`, `bl_lp`, `bl_sdp`, `bl_qp`, `bl_infeas`, `bl_dflt_highs`, `bl_cuopt`, and the replacing launches `bl_cert`, `bl_dflt_cvxopt`, `bl_cuopt_fr`, `bl_qplib_offdiag`, `bl_qplib_offdiag_cuopt` (below) | 367 used + 79 replacing + 2 with no row (448) |
+| `scs340_cpo3` | cpo3 (`3d20e201`), qp, lp, Mittelmann and Netlib infeasible: launches `c3_qp`, `c3_infeas`, `c3_lp`, `c3_mitt_6`, `c3_mitt_4` | 43 + 2 with no row (45) |
+| `scs340_cpo3_smoke`, `scs340_cpo3_thr` | cpo3's smoke test and its thread measurement before the launches (archive only; no row in `merged/`) | 3, 4 |
+| `scs340f_bl` | every other solver: launches `bl_mitt`, `bl_mitt_x`, `bl_lp`, `bl_sdp`, `bl_qp`, `bl_infeas`, `bl_dflt_highs`, `bl_cuopt`, the later launches `bl_def_mitt`, `bl_def_ipm`, `bl_def_qplib`, `bl_osqp_mitt`, `bl_cuopt_barrier_qp`, `bl_cuopt_pdlp_lp`, `bl_cuopt_pdlp_mitt`, and the replacing launches `bl_cert`, `bl_dflt_cvxopt`, `bl_cuopt_fr`, `bl_qplib_offdiag`, `bl_qplib_offdiag_cuopt` (below) | 483 used + 79 replacing + 3 with no row (565) |
 
-The 6 `_d60` shards of each SCS campaign are its QPLIB re-run (D60, below), in `archive:raw_shards/<campaign>/` beside
+The 6 `_d60` shards of each SCS campaign are its QPLIB re-run (below), in `archive:raw_shards/<campaign>/` beside
 its other shards and merged into its qp shards in `archive:scs_roots/`. The 19 `_d60` shards of `scs340f_bl` are
 among its 79 replacing shards.
 
-The 2 `scs340f_bl` shards with no row are Clarabel's solo runs that ran out of memory in the 64 GiB `cpu_big`
-container: `lpbig_mittelmann2_clarabel_1e-6_solo_L1_sixm1000obs` (`bl_mitt`) and
-`lpbig_mittelmann2_clarabel_1e-4_solo_L1_sixm250obs` (`bl_mitt_x`). Each holds `manifest.json`, `events.jsonl` and
+The 3 `scs340f_bl` shards with no row are Clarabel's solo runs that ran out of memory in the 64 GiB `cpu_big`
+container: `lpbig_mittelmann2_clarabel_1e-6_solo_L1_sixm1000obs` (`bl_mitt`),
+`lpbig_mittelmann2_clarabel_1e-4_solo_L1_sixm250obs` (`bl_mitt_x`) and
+`lpbig_mittelmann2_clarabel_1e-8_solo_L1_sixm1000obs` (`bl_def_mitt`). Each holds `manifest.json`, `events.jsonl` and
 `host.txt` but no `results.jsonl`; the build counts each as a failure (`assembly.json` `oom_shards`).
 
-**Which SCS 3.4.0 rows the page uses (D67).** `merged/` and the tables hold the afb60b25 rows on the box families (qp,
+The 2 `scs340_cpo3` shards with no row are cpo3's solo runs that ran out of memory in its 64 GiB `cpo3_cpu`
+container: `lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm1000obs` (`c3_mitt_4`) and
+`lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm1000obs` (`c3_mitt_6`). Neither has a `results.jsonl`; the cpo3 stage counts each as a
+failure (`tables/cpo3/assembly_cpo3.json` `sources` and `added_rows`).
+
+**Which SCS 3.4.0 rows the page uses.** `merged/` and the tables hold the afb60b25 rows on the box families (qp,
 lp, Mittelmann, Netlib infeasible) and the 9e403685 rows on sdp and SDPLIB infeasible. The 119 box-family shards of
 `scs340f_v333` (9e403685: qp 20, lp 54, Mittelmann 39, Netlib infeasible 6) and its 6 `_d60` shards, whose 48 QPLIB
 re-run rows are merged into those qp shards, are in the release archive only (`archive:raw_shards/scs340f_v333/` and
@@ -126,30 +147,30 @@ not changed). 647 rows in all:
 | Launch | Rows | Why |
 |---|---|---|
 | `bl_cert` | 191 | claim rows re-run with certificate tolerances at the tighter of the tag and the solver's default (2026-12-04) |
-| `bl_dflt_cvxopt` | 196 | CVXOPT's SDP and infeasible rows at its 1e-7 default feastol (D44, 2026-12-09) |
-| `bl_cuopt_fr` | 138 (132 used) | cuOpt's QP rows on the 46 problems with free rows, after the adapter fix (D36b, below) |
-| `bl_qplib_offdiag` | 104 | every CPU baseline row on the 8 QPLIB instances with off-diagonal objective entries, after the loader fix (D60, below) |
-| `bl_qplib_offdiag_cuopt` | 24 | cuOpt's rows on the same 8 (D60) |
+| `bl_dflt_cvxopt` | 196 | CVXOPT's SDP and infeasible rows at its 1e-7 default feastol (2026-12-09) |
+| `bl_cuopt_fr` | 138 (132 used) | cuOpt's QP rows on the 46 problems with free rows, after the adapter fix (below) |
+| `bl_qplib_offdiag` | 104 | every CPU baseline row on the 8 QPLIB instances with off-diagonal objective entries, after the loader fix (below) |
+| `bl_qplib_offdiag_cuopt` | 24 | cuOpt's rows on the same 8, after the same fix |
 
 191 + 196 + 138 + 104 + 24 - 6 overridden = 647 (the build's count, `tables/build/assembly.json`).
 
 **Where the replacing runs are described.** A verified shard that had rows replaced keeps the `manifest.json` of its
 original (superseded) shard, so it describes the original run. For every replacing launch alike (`bl_cert`,
-`bl_dflt_cvxopt`, `bl_cuopt_fr` and the two D60 launches), `verify_bl.py` (`archive:campaign_tools/baseline/`) copies
+`bl_dflt_cvxopt`, `bl_cuopt_fr`, `bl_qplib_offdiag` and `bl_qplib_offdiag_cuopt`), `verify_bl.py` (`archive:campaign_tools/baseline/`) copies
 only the replacing shard's `host.txt` beside the verified shard, as `host_<replacing shard>.txt`: 79 copies in 71
-verified shards on 2026-12-10 (`bl_cert` 41 in 40, `bl_dflt_cvxopt` 13 in 9, `bl_cuopt_fr` 6 in 6, D60 19 in 19; the
+verified shards on 2026-12-10 (`bl_cert` 41 in 40, `bl_dflt_cvxopt` 13 in 9, `bl_cuopt_fr` 6 in 6, the two QPLIB launches 19 in 19; the
 three `qp_qplib_cuopt_<tag>` shards hold both a `_fr` and a `_d60` copy). Each replacing shard's `manifest.json` stays
 in its own shard directory (`archive:raw_shards/scs340f_bl/<shard>/`), and the build's `assembly.json` names it for
 each of the 79 replacing shards (`bl_cert_sources`: `manifest_json`, `manifest_sha256`) and for each of the 647
-replaced rows (`replaced_rows`: `cert_shard`, `cert_manifest`). In addition, as the D44 plan specified, each of the 13
+replaced rows (`replaced_rows`: `cert_shard`, `cert_manifest`). In addition, as the plan of CVXOPT's default-feasibility-tolerance re-run specified, each of the 13
 `bl_dflt_cvxopt` shards' `manifest.json` is copied, byte for byte, beside the verified shard it supersedes as
 `manifest_<dflt shard>.json`: 13 files in the 9 verified shards that hold the 13 `host_*_dflt*.txt` copies
 (`archive:verified_shards/scs340f_bl/<superseded shard>/manifest_<dflt shard>.json`). `verify_bl.py` has no code that
-writes them: they were made when this folder and its archive were assembled (2026-12-10), each checked equal to the
+writes them: they were made when this folder and its archive were assembled (2026-12-12), each checked equal to the
 `manifest_sha256` that `assembly.json` records for its shard, and they exist only in the archive (the verified shards
 the build read are unchanged).
 
-## The cuOpt free-row fix (D36b, 2026-12-10)
+## The cuOpt free-row fix (2026-12-10)
 
 - **Cause.** cuOpt 26.10.1's barrier is NaN at iteration 0 on every problem whose model keeps an identity row with
   both bounds infinite (a free row); the harness's adapter kept them. Fixed in bodono/solver_benchmarks#161, merged as
@@ -163,7 +184,7 @@ the build read are unchanged).
   of 157, gained 46 at each tag, lost none.
 - **The 138 replacing rows** with the sha256 of each line, and whether the build uses it: `records/d36b_rows.tsv`
   (each checked equal to the build's `assembly.json`). 132 are used; the 6 rows of QPLIB 8515 and 8790 are kept in
-  their shards but replaced by the D60 rows (below).
+  their shards but replaced by the QPLIB re-run's rows (below).
 - **Shards** (sha256 of `results.jsonl` / `manifest.json` / `host.txt`, in `archive:raw_shards/scs340f_bl/<shard>/`;
   the same in `records/rerun_shards.tsv`):
 
@@ -180,10 +201,10 @@ the build read are unchanged).
   container count found identical DataModel and SolverSettings calls on 531 of the 577 problems and all 6 settings
   sets). They stand as run by `847b4aa7` and carry no `free_rows_dropped` key. QPLIB 8602's 1e-6 time limit stays as
   recorded.
-- **Verification changed exactly the 6 cuOpt QP verified shards** (`results.jsonl` sha256, before D36b ->
-  after D36b; the QPLIB three again after D60):
+- **Verification changed exactly the 6 cuOpt QP verified shards** (`results.jsonl` sha256, before the free-row fix ->
+  after it; the QPLIB three again after the QPLIB fix):
 
-  | Verified shard | Before D36b | After D36b | After D60 (in use) |
+  | Verified shard | Before the free-row fix | After the free-row fix | After the QPLIB fix (in use) |
   |---|---|---|---|
   | `qp_maros_meszaros_cuopt_1e-4` | `11a2e56dfdf49b6de71f0268971728cb3f32ceb96a9a2778d45dd86729d73e02` | `66655e1a3f69796cb4fc56f83ffa8ffadc175cf9a3e2f5c67f6efec142147b14` | same |
   | `qp_maros_meszaros_cuopt_1e-5` | `6cd2888c4e294b8b7f83ba3f527e7d622b36849bfde33e0f18c980ac49d86bd5` | `9405eba5e8a58e2959eb4d7e8d042ac744976ae620a7903e9eb48112233405e8` | same |
@@ -193,11 +214,11 @@ the build read are unchanged).
   | `qp_qplib_cuopt_1e-6` | `d77150ae661b0e582b494a71c0541f96f5f4198fb852a1a5be11c7de6a39848c` | `82002e4af8aa9919c771b40debb66f9267a46a244eeae2dfa388062abd0ac742` | `774396aad56883af3c621e779d7b1fe38a8c6a4dfc6369c12cb742df35ef9e93` |
 
   "Before" is the snapshot `archive:superseded_verified/before_d36b/` (its `SHA256SUMS` covers all 367 verified
-  files; the snapshot keeps the 6 shards' `results.jsonl`); "after D36b" for the QPLIB three is the copy saved before
-  D60's verification (`archive:superseded_verified/after_d36b_before_d60/`); the Maros-Meszaros three did not change
-  after D36b. "In use" is `archive:verified_shards/scs340f_bl/<shard>/results.jsonl`.
+  files; the snapshot keeps the 6 shards' `results.jsonl`); "after the free-row fix" for the QPLIB three is the copy saved before
+  the QPLIB re-run's verification (`archive:superseded_verified/after_d36b_before_d60/`); the Maros-Meszaros three did not change
+  after the free-row fix. "In use" is `archive:verified_shards/scs340f_bl/<shard>/results.jsonl`.
 
-## The QPLIB off-diagonal fix (D60, 2026-12-10)
+## The QPLIB off-diagonal fix (2026-12-10)
 
 - **Cause.** `problem_classes/qplib.py` mirrored the listed lower triangle (P + triu(P,1).T), so every listed
   off-diagonal objective entry counted twice; qplib.zib.de's files count each once. Fixed in
@@ -212,7 +233,7 @@ the build read are unchanged).
 - **Harness.** Two commits, each one commit on the campaign's harness, changing only `problem_classes/qplib.py`, to
   blob `c693ed1384a72d5826babdd5b725dc6226ccc85c`, the file of #162's merge (old blob `b6b9daf`):
   - SCS rows: `929d31271bb3c9ba2465420fd6a96aa98c98fb50` on `daa3e999` (the harness of the SCS campaigns);
-  - baseline rows: `2813b20b92731fed4d263b4da8b89b715706da35` on `564249b` (= `847b4aa7` + the D36b free-row fix).
+  - baseline rows: `2813b20b92731fed4d263b4da8b89b715706da35` on `564249b` (= `847b4aa7` + the cuOpt free-row fix).
   The two diffs are byte-identical: `diffs/sb-340f-d60_daa3e999..929d312.diff` and
   `diffs/sb-baseline-d60_564249b..2813b20.diff` (sha256 `17713b880aefc1083c5ff7aac592be23d82ee963e06ae17827b5c5fad36dfb0b`).
   Neither commit is pushed; the diffs are published here with the data.
@@ -226,7 +247,7 @@ the build read are unchanged).
 - **A setting deviation: Clarabel's `tol_infeas_rel` on 16 rows.** The rows are `clarabel_1e-4` and `clarabel_1e-6`
   on QPLIB 8515, 8559, 8567, 8790, 8792, 8845, 8906 and 8991, from `qp_qplib_clarabel_1e-4_d60` and
   `qp_qplib_clarabel_1e-6_d60`.
-  - They ran with `tol_infeas_rel` 1e-8: the D60 shards' `manifest.json`, dated 2026-12-10T10:04:14Z and 10:06:16Z.
+  - They ran with `tol_infeas_rel` 1e-8: the re-run shards' `manifest.json`, dated 2026-12-10T10:04:14Z and 10:06:16Z.
     Their other settings are those of the rows they replace: `tol_feas`, `tol_gap_abs`, `tol_gap_rel` and
     `tol_infeas_abs` at the tag, 4 threads and a 300 s limit.
   - The rows they replace, and the other 11 QPLIB rows of the same two shards, ran with `tol_infeas_rel` equal to
@@ -236,7 +257,7 @@ the build read are unchanged).
     config files as they then were.
   - The verified shards `qp_qplib_clarabel_1e-4` and `_1e-6` keep their original `manifest.json` (see "Where the
     replacing runs are described"), which reads `tol_infeas_rel` equal to the tag. That is right for 11 of each
-    shard's 19 rows and not for the 8 D60 rows.
+    shard's 19 rows and not for the 8 re-run rows.
   - The setting does not change these rows. A local A/B with Clarabel 0.11.1 and the harness's adapter at
     `2813b20` is bit-identical on all 16 with `tol_infeas_rel` at the tag and at 1e-8. Each of the 16 Modal rows has
     the local status and iteration count, and its objective agrees with the local one to 1.3e-13 relative or better.
@@ -246,7 +267,7 @@ the build read are unchanged).
     holds its 32 results. (In this folder `run.py` has the build machine's path to the harness shortened; the
     original is in the archive.)
 - **The 6 overridden keys.** QPLIB 8515 and 8790 have both free rows and off-diagonal entries. At each cuOpt tag
-  (1e-4, 1e-5, 1e-6) their D60 row is used and their `bl_cuopt_fr` row is not; the build lists the 6 with the sha256 of
+  (1e-4, 1e-5, 1e-6) their QPLIB re-run row is used and their `bl_cuopt_fr` row is not; the build lists the 6 with the sha256 of
   each line not used (`assembly.json` `d60_overridden`). Both versions verify optimal, so no count depends on it.
 - **SCS shards.** 18 raw shards, `qp_qplib_scs33{2,3}_{cpu,cudss}_1e-{4,5,6}_d60`, 9 rows each (the 8 + the control
   8616, which reproduced its old row): 6 per campaign (`scs340f_v332`, `scs340f_v333`, `scs340g_afb60b25_v333`), in
@@ -264,100 +285,143 @@ the build read are unchanged).
   | `340g/provenance_d60.tsv` | `b11d858c806c9a25d280123fa11725f7f35934aa2fa3848713d6164a88785a84` |
   | `MERGE_REPORT_real_20261210_125329.txt` | `2f9d08e76e0fff448b400d127eb9d2451804b40217a1e4f5856f2a47019d1801` |
 
-  The page uses 48 of the 96 SCS D60 rows in the suite root (SCS 3.3.2) and the 48 of the 340g campaign; the 48
-  9e403685 D60 rows are archive-only with the rest of that campaign's box-family rows (D67). The archive keeps the
+  The build uses 48 of the 96 SCS QPLIB re-run rows in the suite root (SCS 3.3.2) and the 48 of the 340g campaign; the 48
+  9e403685 re-run rows are archive-only with the rest of that campaign's box-family rows (see "Which SCS 3.4.0 rows
+  the page uses"). The archive keeps the
   340g root's own campaign only (`archive:scs_roots/340g/results_d60/scs340g_afb60b25_v333/`): its inherited copies of
   `scs340f_v332` and `scs340f_v333` were checked byte-identical to the suite root's when the archive was assembled.
 - **Not re-run.** No row on the other 11 QPLIB instances or on any other set. The smoke rows on QPLIB 8515 (campaigns
   `scs340g_afb60b25_smoke_v333`, `scs340f_smoke_v332`, `scs340f_smoke_v333`) are on the old posing and are in no
   count.
+- **Later launches.** The QPLIB rows of the later launches were run with the fixed loader: Clarabel and PIQP
+  at their defaults (`qp_qplib_{clarabel_1e-8,piqp_dflt_1e-8}_offdiag`), cuOpt barrier, and cpo3 (harness
+  `5ce75630` includes #162).
 
 ## Harness
 
-- SCS campaigns: bodono/solver_benchmarks `daa3e999832e51e8e323b3bf29d00bb5e0a71de5` (master; #156), D60's SCS rows
+- SCS campaigns: bodono/solver_benchmarks `daa3e999832e51e8e323b3bf29d00bb5e0a71de5` (master; #156), the QPLIB re-run's SCS rows
   at `929d312` (above). The SCS campaigns used no runner-only commits:
   - Every SCS launch log records `harness daa3e999…`: 22 in `archive:modal_logs/scs340f/` and 5 in
-    `archive:modal_logs/scs340g/`. The exceptions are the D60 launches, which record `929d312`: 4 and 2.
+    `archive:modal_logs/scs340g/`. The exceptions are the QPLIB re-run launches, which record `929d312`: 4 and 2.
   - `launch.sh` refuses to start unless the harness worktree is at `HARNESS_REF` with no local changes
     (`launch.sh:138-140` in both campaign directories: `archive:campaign_tools/scs_suite/launch.sh` and
     `archive:campaign_tools/scs_340g/launch.sh`).
   - `bench_modal.py` is unchanged since `9cafa9b5` (`campaign.env`, beside each `launch.sh` in the archive).
 - Baseline: `daa3e999` + the runner-only commit `847b4aa7e87840957e01f2746332f63b5887b46f` ("bench_modal: take the
   Modal app name from BENCH_MODAL_APP (runner only)"), diff `diffs/sb-baseline_daa3e999..847b4aa7_runner_only.diff`
-  (sha256 `95cde7e440eda672cd0f9c5e18bba358f02417f2547b4c0d46216c701f6ab820`; `tools/bench_modal.py` only); D36b's
-  rows at `564249b`, D60's at `2813b20` (above).
+  (sha256 `95cde7e440eda672cd0f9c5e18bba358f02417f2547b4c0d46216c701f6ab820`; `tools/bench_modal.py` only); the cuOpt free-row
+  re-run's rows at `564249b`, the QPLIB re-run's at `2813b20` (above). The later launches (Clarabel,
+  PIQP and CVXOPT at their defaults, SDPA at its default, OSQP on the Mittelmann set) ran on `847b4aa7`; the
+  QPLIB one of them and the runs of cuOpt with its method forced ran on `2813b20`. Neither has #158.
 - Rows are assembled and verified with the tools of the baseline harness at `847b4aa7`. Its `tools/make_figures.py`
   has sha256 `3244b2b0ad589a8777682d65ea922a21be52aef17069a5c353fac2f01f0a23b4` (`assembly.json` `harness`).
-- Figures (the final build, 2026-12-10T17:44:36Z):
-  - They are drawn by `tools/make_figures.py` of bodono/solver_benchmarks master `d4d86f7968ad5a59270481c705418858a0c9bec0`
-    (#160, "make_figures: bar order, run-tag and LP-set options, infsdp family"), sha256
-    `ef6ff8fa9e45c6c78d925fa48490c4e06da352b7d25bcf1c2bc44ec265090f93`, kept here as
-    `tools/harness_d4d86f79/make_figures.py` (and beside the build as
-    `archive:build_tools/harness_d4d86f79/make_figures.py`).
-  - They run through `mkfig.py` (`archive:build_tools/mkfig.py`), a thin wrapper that adds only the labels, colours
-    and styles of the four SCS ids. #160 draws the SDPLIB infeasible family itself.
+- Figures (the final build, assembled 2026-12-12T03:14:46Z):
+  - They are drawn by `tools/make_figures.py` of bodono/solver_benchmarks master
+    `a3343b368ffc9d13a0cedacd9fb17d0a683c877b` (#165, "make_figures: --solved-panel draws the verified solves as bars
+    of their own"), sha256 `2dc95bdc5edd894cddf7d750097d37c28886b56a5694ccace9ee32dda0888f88`, kept here as
+    `tools/harness_a3343b36/make_figures.py` (and beside the build as
+    `archive:build_tools/harness_a3343b36/make_figures.py`).
+  - They run through `mkfig.py` (`archive:build_tools/mkfig.py`), a thin wrapper that adds only labels, colours and
+    styles (the four SCS ids, the default-run series, and cuOpt's forced and concurrent series) and reads only the
+    build's figure inputs.
+  - The inputs are the build's figure inputs, `archive:build/figin/<family>_<target>/`: exactly the series drawn at
+    that family and target, plus, for each problem those series leave unsized, one verified row of a series no
+    figure draws, so that the largest quartile is the full set's.
+  - Every call has `--solved-panel`: each bar chart shows the verified solves beside the shifted geometric mean.
+  - Run choices (`archive:build_tools/run_all.sh` lines 52-72): SCS, OSQP, ProxQP, PDLP and cuOpt with its method
+    forced to PDLP from their run at the figure's target; on the QP, LP, Mittelmann and SDP figures `--use-run
+    clarabel=1e-8 --use-run piqp_dflt=1e-8 --use-run highs=1e-7 --use-run sdpa=1e-7 --use-run cvxopt_dflt=1e-6
+    --use-run cuopt_barrier=1e-4` (the interior-point and simplex solvers at their defaults, cuOpt barrier from its
+    one run); on the Netlib-infeasible figures Clarabel from its 1e-8 run at every target, PIQP from `piqp_dflt_1e-8`,
+    `piqp_dflt_inf6_1e-8` and `piqp_dflt_inf8_1e-8` at 1e-4, 1e-6 and 1e-8, and HiGHS from its 1e-7 run at 1e-4 and
+    1e-6 and its 1e-8 run at 1e-8; on the SDPLIB-infeasible figure, in every figure set, Clarabel, SDPA and CVXOPT
+    from `clarabel_1e-8`, `sdpa_1e-7` and `cvxopt_dflt_1e-6`.
   - The page's figure set (`figures/docs/`, `fig_docs/` in the build) is drawn with `--docs-labels --exclude-solver
-    scs332_cpu --exclude-solver scs332_cudss --bar-order rank --lp-all --no-run-tags`:
-    - D28: bars and table rows ordered by verified solves, then SGM.
-    - D30: all 354 LPs.
-    - D31: labels without run tags; `source_run` still names the run.
-  - The Netlib-infeasible figures also get `--exclude-solver cuopt` (D27).
-  - The SDPLIB-infeasible figure also gets `--use-run infsdp:clarabel=1e-8 --use-run infsdp:sdpa=1e-6 --use-run
-    infsdp:cvxopt=1e-6` (D55, `archive:build_tools/run_all.sh` line 91): the runs of those solvers' SDP rows, as the
-    page's table.
-  - Every figure set uses `--use-run` for the IPMs and first-order baselines, as `run_all.sh` lines 26-33 list:
-    - Clarabel 1e-6, and 1e-8 on SDP; PIQP 1e-6; HiGHS 1e-7; SDPA 1e-6; CVXOPT 1e-6.
-    - PDLP and ProxQP 1e-5 at 1e-4, and 1e-6 at 1e-5.
-    - Clarabel, PIQP and HiGHS as above on the Netlib-infeasible figures at 1e-4 and 1e-6.
+    scs332_cpu --exclude-solver scs332_cudss --exclude-solver cuopt --bar-order rank --lp-all --no-run-tags`
+    (`run_all.sh` lines 123-124): bars and table rows ordered by verified solves, then shifted geometric mean; all
+    354 LPs; labels without run tags (`source_run` still names the run); no SCS 3.3.2; cuOpt only with its method
+    forced, so neither cuOpt's default concurrent mode nor any cuOpt series is on its infeasibility figures.
+  - `figures/cpu/` leaves out SCS with cuDSS and every cuOpt series (`run_all.sh` lines 116-117). `figures/all/`
+    and `figures/cpu/` leave out the 5 LPs that are only on the first version of the benchmark list;
+    `figures/lp354/` (lines 126-131) and `figures/docs/` count all 354.
+  - The cpo3 stage (`archive:build_cpo3/`, `tables/cpo3/`) draws `figures/all/`, `figures/cpu/` and
+    `figures/lp354/` with the same calls, cpo3 no longer excluded: `--use-run cpo3=1e-6` on the QP, LP and
+    Mittelmann figures, and cpo3's run at each target on the Netlib-infeasible figures.
+
+- cpo3 (`scs340_cpo3`): bodono/solver_benchmarks `68e18b535b1ccb20b3261ff6044d68fb2b438601` (#164: cpo3 built
+  from a repository commit on Modal, the commit recorded in every row; on master `5ce75630` (#162), which
+  includes #158, the clock from the start of the solve) + the runner-only commit
+  `d8c325fbce73874411b124e2cd004f24c0977478` (the Modal app name from `BENCH_MODAL_APP`), diff
+  `diffs/sb-cpo3_68e18b53..d8c325fb_runner_only.diff` (`tools/bench_modal.py` only). #164 was merged as
+  `40b1dc70`, whose `solver_benchmarks/` package is the same as at `68e18b53` (the two differ in
+  `tests/test_tools.py` and `tools/bench_modal.py` only). cpo3's rows are assembled, verified and drawn as the
+  others are: `tools/build_cpo3.py` with the baseline harness at `847b4aa7` and `make_figures.py` of
+  `a3343b36`, through the build's `mkfig.py`, with the build's figure calls, `--use-run cpo3=1e-6` on the QP, LP
+  and Mittelmann figures and cpo3's run at each target on the Netlib-infeasible figures.
 
 ## Families (`merged/`)
 
 | Directory | Problems | Settings | Time limit |
 |---|---|---|---|
-| `qp` | Maros-Meszaros (138) and QPLIB continuous convex (19) | SCS, OSQP, ProxQP and cuOpt at 1e-4, 1e-5 and 1e-6; Clarabel and PIQP at 1e-4 and 1e-6; HiGHS at 1e-4, 1e-6 and its 1e-7 default | 300 s |
-| `lp` | Netlib feasible (93), Kennington (16), MIPLIB 2017 relaxations (245); the page counts all 354 (D30) | SCS, OSQP, PDLP and cuOpt at 1e-4, 1e-5 and 1e-6; Clarabel and PIQP at 1e-4 and 1e-6; HiGHS at 1e-4, 1e-6 and 1e-7 | 300 s |
-| `mittelmann` (`lpbig` in the build) | Hans Mittelmann's LP benchmark set (37) | SCS, PDLP and cuOpt at 1e-4 and 1e-5; Clarabel and PIQP at 1e-4 and 1e-6; HiGHS at 1e-4, 1e-6 and 1e-7 | 1800 s |
-| `sdp` | SDPLIB (88) and the Mittelmann SDP set (6) | SCS, SDPA and CVXOPT at 1e-4 and 1e-6 (CVXOPT at its 1e-7 default feastol, D44); Clarabel at 1e-4, 1e-6 and 1e-8 | 900 s |
-| `infeas` | Netlib infeasible LPs (29) | SCS, Clarabel, OSQP, PIQP and cuOpt at 1e-4, 1e-6 and 1e-8; HiGHS also 1e-7; PDLP also 1e-5 | 300 s |
-| `infsdp` | SDPLIB infeasible SDPs (4) | SCS at 1e-4; Clarabel at 1e-4 and 1e-8; CVXOPT (default feastol, D44) and SDPA at 1e-4 and 1e-6. Shown at 1e-4. In the page's figure set (`figures/docs/`) and table, SCS is from its 1e-4 run, Clarabel from its 1e-8 run and SDPA and CVXOPT from their 1e-6 runs, the runs of their SDP rows (D55; `--use-run infsdp:...`, `run_all.sh` line 91). `figures/all/` and `figures/cpu/` show each series from its own 1e-4 run (no `--use-run` there, `run_all.sh` lines 76-77). Every row is checked at 1e-3 (10 x the target) | 900 s |
+| `qp` | Maros-Meszaros (138) and QPLIB continuous convex (19) | SCS, OSQP, ProxQP and cuOpt (default mode) at 1e-4, 1e-5 and 1e-6; Clarabel at 1e-4, 1e-6 and its 1e-8 default; PIQP at 1e-4 and 1e-6 and at its defaults (`piqp_dflt_1e-8`); HiGHS at 1e-4, 1e-6 and its 1e-7 default; cuOpt with its method forced to barrier, one run at its default tolerances (`cuopt_barrier_1e-4`); cpo3 at 1e-4 and 1e-6 | 300 s |
+| `lp` | Netlib feasible (93), Kennington (16), MIPLIB 2017 relaxations (245); the page counts all 354 | SCS, OSQP, PDLP, cuOpt (default mode) and cuOpt with its method forced to PDLP (`cuopt_pdlp_<tag>`) at 1e-4, 1e-5 and 1e-6; Clarabel at 1e-4, 1e-6 and its 1e-8 default; PIQP at 1e-4 and 1e-6 and at its defaults; HiGHS at 1e-4, 1e-6 and its 1e-7 default; cpo3 at 1e-4 and 1e-6 | 300 s |
+| `mittelmann` (`lpbig` in the build) | Hans Mittelmann's LP benchmark set (37) | SCS, OSQP, PDLP, cuOpt (default mode) and cuOpt with its method forced to PDLP at 1e-4 and 1e-5; Clarabel at 1e-4, 1e-6 and its 1e-8 default; PIQP at 1e-4 and 1e-6 and at its defaults; HiGHS at 1e-4, 1e-6 and 1e-7; cpo3 at 1e-4 and 1e-6 | 1800 s |
+| `sdp` | SDPLIB (88) and the Mittelmann SDP set (6) | SCS at 1e-4 and 1e-6; Clarabel at 1e-4, 1e-6 and its 1e-8 default; SDPA at 1e-4, 1e-6 and its 1e-7 default; CVXOPT at 1e-4 and 1e-6 with its 1e-7 default feasibility tolerance, and at its defaults (`cvxopt_dflt_1e-6`: abstol 1e-7, reltol 1e-6, feastol 1e-7) | 900 s |
+| `infeas` | Netlib infeasible LPs (29) | SCS, Clarabel, OSQP, cuOpt (default mode) and cpo3 at 1e-4, 1e-6 and 1e-8; PIQP at 1e-4, 1e-6 and 1e-8, and at its defaults with its infeasibility tolerance at its default, at 1e-6 and at 1e-8 (`piqp_dflt_1e-8`, `piqp_dflt_inf6_1e-8`, `piqp_dflt_inf8_1e-8`); HiGHS at 1e-4, 1e-6, 1e-7 and 1e-8; PDLP at 1e-4, 1e-5, 1e-6 and 1e-8 | 300 s |
+| `infsdp` | SDPLIB infeasible SDPs (4) | SCS at 1e-4; Clarabel at 1e-4 and its 1e-8 default; SDPA at 1e-4, 1e-6 and its 1e-7 default; CVXOPT at 1e-4 and 1e-6 (default feasibility tolerance) and at its defaults. Shown at 1e-4, in every figure set: SCS from its 1e-4 runs, Clarabel, SDPA and CVXOPT from their default runs (`run_all.sh` line 68). Every row is checked at 1e-3 (10 x the target) | 900 s |
 
-The settings column was checked on 2026-12-10 against the final specs: tags per solver id, and `time_limit_secs` per
+The settings column was checked on 2026-12-12 against the final specs: tags per solver id, and `time_limit_secs` per
 family. The specs are:
-- the 13 baseline launch specs (`configs/scs340f_bl/spec_<launch>.json`);
+- the 20 baseline launch specs (`configs/scs340f_bl/spec_<launch>.json`) and the 5 cpo3 launch specs
+  (`configs/scs340_cpo3/spec_<launch>.json`);
 - the SCS wave specs (`configs/scs340f_v33{2,3}/spec_{w,r}*_33{2,3}.json`, and for afb60b25 the 340g analysis's
   specs `archive:campaign_configs/scs340g_afb60b25_v333/analysis/spec_{w,r}*_333.json`: the 119 shards of its launch
   specs `configs/scs340g_afb60b25_v333/spec_w{1,2}_333.json`, each entry identical, with
   the `scs340f_v333` shards the analysis also read, arranged by the SCS suite's waves).
 
-Rows in the build: qp 4,396, lp 9,912, lpbig 703, sdp 1,410, infeas 928, infsdp 40. These are from the final build,
-assembled 2026-12-10T17:44:36Z (`assembly.json` `counts.merged_rows`); the two builds before it on the same day had
-the same rows and changed only the figure options, the checks and the summary.
-Every solver runs the same general settings on every problem, with infeasibility detection on; only the tolerance
-tag varies.
+Rows in the build: qp 4,867, lp 11,682, lpbig 925, sdp 1,598, infeas 1,015, infsdp 48. These are from the final
+build, assembled 2026-12-12T03:14:46Z (`assembly.json` `counts.merged_rows`). With cpo3's rows (one per
+problem and run): qp 5,181, lp 12,390, Mittelmann 999, infeas 1,102.
+Each run used the same general settings on every problem, infeasibility detection on; across a solver's runs only
+the tolerance varies.
 
 ## Layout
 
-As November's, with the build's four figure sets:
+As November's, with four figure sets:
 
-- `merged/<family>/`: `results.jsonl` (byte for byte the build's `merged/<family>/results.jsonl`) and `manifest.json`
-  for `qp`, `lp`, `mittelmann` (`lpbig` in the build), `sdp`, `infeas` and `infsdp`.
-- `figures/all/`, `figures/cpu/`, `figures/docs/` and `figures/lp354/`: the build's `fig/`, `fig_cpu/`, `fig_docs/`
-  (the page's) and `fig_lp354/`, byte for byte, with each plot's `geomean_summary.csv` and `verification_summary.csv`.
-- `tables/docs/`: the reStructuredText tables of the page and the values behind them; `tables/build/`: the build's
-  `SUMMARY.md`, `summary.csv`, `CHECKS.txt` (159 passed, 0 failed) and `assembly.json`.
+- `merged/<family>/`: `results.jsonl` and `manifest.json` for `qp`, `lp`, `mittelmann` (`lpbig` in the build),
+  `sdp`, `infeas` and `infsdp`: `sdp` and `infsdp` byte for byte the build's; the other four the cpo3 stage's
+  (`archive:build_cpo3/merged/`), the build's rows first, byte for byte, then cpo3's.
+- `figures/all/`, `figures/cpu/`, `figures/docs/` and `figures/lp354/`: byte for byte the cpo3 stage's `fig/`,
+  `fig_cpu/` and `fig_lp354/` and the build's `fig_docs/` (the page's, without cpo3), with each plot's
+  `geomean_summary.csv` and `verification_summary.csv`.
+- `tables/cpo3/`: the cpo3 stage's `assembly_cpo3.json` (sources with sha256, counts, run choices, checks) and
+  `CHECKS_cpo3.txt`. `configs/scs340_cpo3/`: cpo3's 5 launch specs, the YAML of its 45 shards and
+  `coverage.txt`. `evidence/cpo3_threads/`: the thread measurement (`rows.tsv`, `thr_compare.json`);
+  `evidence/cpo3_smoke/`: the smoke test's verification summary. `records/cpo3_shards.tsv`: per cpo3 shard,
+  its container blocks and the sha256 of its raw and verified files.
+- `tables/docs/`: the tables of the SCS documentation's benchmarks page, one reStructuredText list-table per file, and `fill_log.json`; `tables/build/`: the build's
+  `SUMMARY.md`, `summary.csv`, `CHECKS.txt` (187 passed, 0 failed) and `assembly.json`, from before cpo3's rows
+  were added (its check that `merged/` holds no cpo3 id is about the build's rows, `archive:build/merged/`).
 - `per_problem/`: per family and target, each solver run's time and verified status (`tools/make_per_problem.py`).
-- `configs/<campaign>/`: launch specs, including the D36b and D60 specs `spec_bl_cuopt_fr.json`,
-  `spec_bl_qplib_offdiag.json` and `spec_bl_qplib_offdiag_cuopt.json` and the SCS D60 specs `spec_d60*_33x.json`,
-  and the YAML of every shard.
-- `diffs/`: the harness diffs above, as run. `evidence/clarabel_tol_infeas_2026-12-10/`: the Clarabel A/B of the D60
+- `configs/<campaign>/`: launch specs, including the specs of the cuOpt free-row and QPLIB re-runs, `spec_bl_cuopt_fr.json`,
+  `spec_bl_qplib_offdiag.json` and `spec_bl_qplib_offdiag_cuopt.json` and the SCS QPLIB re-run specs `spec_d60*_33x.json`,
+  and the specs of the later launches `spec_bl_def_mitt.json`, `spec_bl_def_ipm.json`, `spec_bl_def_qplib.json`,
+  `spec_bl_osqp_mitt.json`, `spec_bl_cuopt_barrier_qp.json`, `spec_bl_cuopt_pdlp_lp.json` and
+  `spec_bl_cuopt_pdlp_mitt.json`, and the YAML of every shard.
+- `diffs/`: the harness diffs above, as run, and cpo3's runner diff. `evidence/clarabel_tol_infeas_2026-12-10/`: the Clarabel A/B of the QPLIB
   section. `evidence/cudss_hosts/`: the cuDSS count of "Solvers". `records/`: `rerun_shards.tsv` (sha256 of the 43
-  D36b and D60 re-run shards), `d36b_rows.tsv` (the 138 `bl_cuopt_fr` rows) and `REDACTED.tsv`.
+  shards of the cuOpt free-row and QPLIB re-runs), `d36b_rows.tsv` (the 138 `bl_cuopt_fr` rows) and `REDACTED.tsv`.
 - `tools/`: `build_folder.py` (assembles this folder and the archive's tree from the build machine's files),
+  `build_cpo3.py` (the cpo3 stage: the build's rows with cpo3's, verified and drawn as the build was),
+  `cpo3_records.py` (the cpo3 records), `rst_tables.py` (the page's list-tables, read by `build_folder.py`
+  and `check_folder.py`),
   `make_per_problem.py`, `make_readme_tables.py` (the tables of `README.md`), `check_folder.py` (writes
   `CHECKS.txt`) and the harness's `make_figures.py` above.
 - `SHA256SUMS` (every file but itself and `CHECKS.txt`), `CHECKS.txt`.
 
 A few text files of the folder name paths on the build machine. Here those paths are shortened, in this order: the
+cpo3 stage to `build_cpo3/`, cpo3's verified and raw shards to `verified_shards/` and `raw_shards/`, the
 build directory to `build/`, the merged SCS roots to `scs_roots/`, the verified baseline shards to
 `verified_shards/`, the raw baseline and SCS re-run shards to `raw_shards/` (the archive's directories), and any
 other path under the build machine's home directory to `<home>/`. `records/REDACTED.tsv` lists each such file with the
@@ -365,38 +429,52 @@ sha256 of its original, which is in the archive at the path given there; `tools/
 the substitutions to the original and compares.
 
 The full archive is the release asset `scs340_benchmarks_2026-12.tar.gz` of release `scs340-2026-12`
-(101,067,398 bytes, sha256 `1233d9285424cd6e728aee7042790c47959b1b621684a7e42d1df646ce9dfcbd`). It unpacks to `scs340_campaign_2026-12/`:
+(191,046,318 bytes, sha256 `26d8a02bc1635ca29a9f91c96536221ca5dddec4f414297d9979c23b6b3f25ce`). It unpacks to `scs340_campaign_2026-12/`:
 
 - `build/`: the final build as built (`merged/`, the 14 verified copies `verified/<family>_<target>/` and
-  `verify_tallies.json`, `stage/` with the baseline shards it read, `fig*/`, `logs/`, `SUMMARY.md`, `summary.csv`,
-  `CHECKS.txt`, `assembly.json`); `build_tools/`: its scripts, the harness's `make_figures.py` and the cuOpt QP pin.
+  `verify_tallies.json`, `stage/` with the baseline shards it read, `figin/` (the figure inputs), `fig*/`, `logs/`, `SUMMARY.md`, `summary.csv`,
+  `CHECKS.txt`, `assembly.json`); `build_tools/`: its scripts, the harness's `make_figures.py` (`harness_a3343b36/`) and the cuOpt
+  QP pin, and `build_cpo3.py`. `build_cpo3/`: the cpo3 stage as built (`merged/` and `verified/` of qp, lp, lpbig and
+  infeas, `fig/`, `fig_cpu/`, `fig_lp354/`, `logs/`, `assembly_cpo3.json`, `CHECKS_cpo3.txt`).
+- `raw_shards/<campaign>/<shard>/` and `verified_shards/scs340_cpo3*/`: cpo3's raw and per-shard verified
+  shards of `scs340_cpo3`, `scs340_cpo3_smoke` and `scs340_cpo3_thr`, with each launch's `verify_summary_*.json`.
 - `raw_shards/<campaign>/<shard>/`: every raw shard of the four campaigns with its `host.txt` (SCS shards hold
   `results.jsonl` and `host.txt`; baseline shards also `manifest.json` and `events.jsonl`), the 9e403685 box-family
-  shards and the 18 SCS D60 shards included.
+  shards and the 18 SCS QPLIB re-run shards included.
 - `scs_roots/`: the SCS shards as merged for the QPLIB re-run, as the build read them, with their verified copies,
   the merge report and the provenance files.
 - `verified_shards/`: the per-shard verified baseline runs (with the `host_*` and the 13 `manifest_*` copies above),
-  `verify_summary.json` and `verify_changes.csv`; `superseded_verified/`: the two snapshots of the D36b section.
-- `campaign_configs/`: the specs and YAMLs as run; `campaign_tools/`: the launch, verify and merge scripts as run;
-  `modal_logs/`: the launch logs (the Modal workspace name replaced by `<workspace>`); `docs_tables/`: the page's
-  tables with the scripts that wrote them; `diffs/`, `evidence/`, `records/` as here.
-- `ARCHIVE_README.md` and `SHA256SUMS` (every file of the archive).
+  `verify_summary.json` and `verify_changes.csv`; `superseded_verified/`: the two snapshots of the cuOpt free-row section.
+- `campaign_configs/`: the specs and YAMLs as run; `campaign_tools/`: the launch, verify and merge scripts as run (for the baseline: the versions in use at the end, the two driver files as they were before a driver restart on 2026-12-11 in `before_restart/`, and the versions of every launch to 2026-12-10 in `before_d77/`; `ARCHIVE_README.md` says which version drove which launch)
+  (their budget figures set to `None`); `modal_logs/`: the launch logs (the Modal workspace name replaced by
+  `<workspace>`, the budget and spend figures removed, other work's app names replaced by `<other app>`);
+  `docs_tables/`: `fill.py`, which filled the page's tables and numbers from `build/fig_docs/` and `build/figin/`, its
+  drafts, its output (`fill_out/`) and the page as tabled (`page/`); `diffs/`, `evidence/`, `records/` as here; `evidence/baseline_checks/`: the check outputs of the later
+  baseline launches.
+- `ARCHIVE_README.md`, `SHA256SUMS` (every file of the archive) and `REDACTED.md` (the internal notes removed from
+  the archive, file by file: personal attributions with message quotes and timestamps, Modal budget and spend
+  records, internal workflow ids, the budget figures in the campaign tools' code, and the names of other work's
+  Modal apps; no data, status, timing or figure changed).
 
-The archive keeps its files as written on the build machine, so some of them name its paths.
+The archive keeps its files as written on the build machine, so some of them name its paths; the files that
+`REDACTED.md` lists differ from those only by the notes removed and the placeholders put in their place.
 
-## Checks recorded (sha256 computed 2026-12-10)
+## Checks recorded (sha256 computed 2026-12-12)
 
 | File | sha256 |
 |---|---|
-| `archive:build/assembly.json` (the final build, 17:44:36Z) | `a2f2afb20e48f9decb1ab978de312ee275e7fa3e1140b5a668e6f86c0feed50f` |
-| `archive:build/CHECKS.txt` (159 passed, 0 failed) | `ae6c51a932e214e69201591b58bc58764986f4ec5667bb226c400fa9874b54d6` |
-| `archive:build/SUMMARY.md` | `86637b44994c8e86c906b062e7d1b1a892b4169e29acd373dfd5ed10d37c15a6` |
-| `tools/harness_d4d86f79/make_figures.py` (= `git show d4d86f79:tools/make_figures.py`) | `ef6ff8fa9e45c6c78d925fa48490c4e06da352b7d25bcf1c2bc44ec265090f93` |
-| `archive:verified_shards/verify_summary.json` (`--d60 C1+G3`, 12:13:29Z) | `9bf8ae63033a731e243cf31d4a7ecf95feec858960361883f63682923457550c` |
+| `archive:build/assembly.json` (the final build, 2026-12-12T03:14:46Z) | `e855a33bcbea5869db00815376c67fbd4487045aea05fdb20bd917ef2789b855` |
+| `archive:build/CHECKS.txt` (187 passed, 0 failed) | `2d2f4e2f8c6a3f6d59b6d45be815d9b7536462cd7f5cc26e2aefed7024a9525b` |
+| `archive:build/SUMMARY.md` | `fc9684d012620c799a5c21d37bcf67ec9bef4adc1a9cce74909f862faca38744` |
+| `tools/harness_a3343b36/make_figures.py` (= `git show a3343b36:tools/make_figures.py`) | `2dc95bdc5edd894cddf7d750097d37c28886b56a5694ccace9ee32dda0888f88` |
+| `archive:verified_shards/verify_summary.json` (written 2026-12-12T03:06Z by the verification of every baseline shard after the last launches) | `f14ad0f00a433a250f40a5d9af6f4f2c3cc96212aeec3da7d77411b6ce484eca` |
 | `archive:build_tools/pins/ref_cuopt_qp_d60.json` (cuOpt QP 154 / 154 / 152) | `220a7bd1687eaba79b9041c4374d845998285d959ebc5d7ea9d278b1ee2c079f` |
 | `evidence/clarabel_tol_infeas_2026-12-10/compare.txt` (Clarabel `tol_infeas_rel` A/B, sections A to C) | `95002088dc71cd13c643e81eb5e39eb84746dd9a744e423a845c499a3723f1b3` |
 | `archive:evidence/clarabel_tol_infeas_2026-12-10/run.py` | `cb84d73c617963ac5385e0290c7a9d919ef41be568ad64bc818936109564892c` |
 | `evidence/clarabel_tol_infeas_2026-12-10/out.jsonl` (32 local results) | `d7cc34db378ab440953ffad76b0ec884f79bf2dcd97ef06219c2d47d2769d20a` |
+| `archive:build_cpo3/assembly_cpo3.json` (the cpo3 stage) | `5eae26f0a0690fea9b59d1cd466f9a22a729f0e51be2b16990886610e96e2428` |
+| `archive:build_cpo3/CHECKS_cpo3.txt` (the cpo3 stage's checks: 296 passed, 0 failed) | `514220a7ff7394a3f31740fd5c367e42c0996daa2171d8f1990b89889db98ae4` |
+| `archive:docs_tables/page/benchmarks_index.rst` (cvxgrp/scs `docs/src/benchmarks/index.rst` as tabled) | `428b37918a924c75584008b35dc2aa7e9ab8b2d5f9fc8936fc78b7cac8b26be9` |
 | `evidence/cudss_hosts/cudss_hosts.txt` (cuDSS per GPU container block: 225) | `67649bab7ede91aa59d0cb8865bef7f4e27d8a10544f2054c523dc0bf2bf79d8` |
 
 Every sha256 in this file, with the file it is of (`tools/check_folder.py` checks each line; `git:<commit>:<path>`
@@ -407,6 +485,14 @@ e7c1746f89ec9d3b7bc0166a298f38e6811c1f5b99acbf41b9e072f3f86a25c9  diffs/sb-basel
 17713b880aefc1083c5ff7aac592be23d82ee963e06ae17827b5c5fad36dfb0b  diffs/sb-340f-d60_daa3e999..929d312.diff
 17713b880aefc1083c5ff7aac592be23d82ee963e06ae17827b5c5fad36dfb0b  diffs/sb-baseline-d60_564249b..2813b20.diff
 95cde7e440eda672cd0f9c5e18bba358f02417f2547b4c0d46216c701f6ab820  diffs/sb-baseline_daa3e999..847b4aa7_runner_only.diff
+09d6f04239b3a4470f6db7d53690d2d1b8165051d1d22b86a27c59eda55d75fe  diffs/sb-cpo3_68e18b53..d8c325fb_runner_only.diff
+9c7a95740d82c824a3918c251e6352abf2d318d981870ff332b3445f05570022  configs/scs340f_bl/spec_bl_def_mitt.json
+74471856bc1f445181b1c9ec2d9bcde6956e6ed79e2231b3a6ff4d8a42509a06  configs/scs340f_bl/spec_bl_def_ipm.json
+981b79be5e46d392937410b8330525d0206405ccf54f938de66c93e6a010491f  configs/scs340f_bl/spec_bl_def_qplib.json
+aca727b17734e299b0bec9d29e6a25ead4db6f3cfee007b7860140ebf1d4395a  configs/scs340f_bl/spec_bl_osqp_mitt.json
+4a86f2545b767e4c40d69494d946e98f6d18250a3069c23391d6c852000a3bba  configs/scs340f_bl/spec_bl_cuopt_barrier_qp.json
+fb598fbf1225611568f725c6c6d16aa4ae0c6fe5a9a74e518c648c38bddf7ca8  configs/scs340f_bl/spec_bl_cuopt_pdlp_lp.json
+159ed0cd938fabc604f981ae3b13d3ba1ff37bba90480a1679ca6d81ab8eeb54  configs/scs340f_bl/spec_bl_cuopt_pdlp_mitt.json
 6eb973b8d1d881e9d7e54598271b81f719a510219e659c1a3809b9794a1fc2ac  archive:raw_shards/scs340f_bl/qp_maros_meszaros_cuopt_1e-4_fr/results.jsonl
 b656a1a4eac09793b2c840d9f8993c5d6731d424ae185c7823541ebe1bd17839  archive:raw_shards/scs340f_bl/qp_maros_meszaros_cuopt_1e-4_fr/manifest.json
 7220e56c1fb2ddf6c09992caf60b9f29fbd5c92096a90d1b93f4ecb777b2c303  archive:raw_shards/scs340f_bl/qp_maros_meszaros_cuopt_1e-4_fr/host.txt
@@ -446,17 +532,20 @@ c392cdfdb4fc0e245472763dcd5e8f24df94f49b9ef04e351be2376b4fd070dd  archive:scs_ro
 b11d858c806c9a25d280123fa11725f7f35934aa2fa3848713d6164a88785a84  archive:scs_roots/340g/provenance_d60.tsv
 2f9d08e76e0fff448b400d127eb9d2451804b40217a1e4f5856f2a47019d1801  archive:scs_roots/MERGE_REPORT_real_20261210_125329.txt
 3244b2b0ad589a8777682d65ea922a21be52aef17069a5c353fac2f01f0a23b4  git:847b4aa7e87840957e01f2746332f63b5887b46f:tools/make_figures.py
-ef6ff8fa9e45c6c78d925fa48490c4e06da352b7d25bcf1c2bc44ec265090f93  git:d4d86f7968ad5a59270481c705418858a0c9bec0:tools/make_figures.py
-ef6ff8fa9e45c6c78d925fa48490c4e06da352b7d25bcf1c2bc44ec265090f93  tools/harness_d4d86f79/make_figures.py
-ef6ff8fa9e45c6c78d925fa48490c4e06da352b7d25bcf1c2bc44ec265090f93  archive:build_tools/harness_d4d86f79/make_figures.py
-a2f2afb20e48f9decb1ab978de312ee275e7fa3e1140b5a668e6f86c0feed50f  archive:build/assembly.json
-ae6c51a932e214e69201591b58bc58764986f4ec5667bb226c400fa9874b54d6  archive:build/CHECKS.txt
-86637b44994c8e86c906b062e7d1b1a892b4169e29acd373dfd5ed10d37c15a6  archive:build/SUMMARY.md
-9bf8ae63033a731e243cf31d4a7ecf95feec858960361883f63682923457550c  archive:verified_shards/verify_summary.json
+2dc95bdc5edd894cddf7d750097d37c28886b56a5694ccace9ee32dda0888f88  git:a3343b368ffc9d13a0cedacd9fb17d0a683c877b:tools/make_figures.py
+2dc95bdc5edd894cddf7d750097d37c28886b56a5694ccace9ee32dda0888f88  tools/harness_a3343b36/make_figures.py
+2dc95bdc5edd894cddf7d750097d37c28886b56a5694ccace9ee32dda0888f88  archive:build_tools/harness_a3343b36/make_figures.py
+e855a33bcbea5869db00815376c67fbd4487045aea05fdb20bd917ef2789b855  archive:build/assembly.json
+5eae26f0a0690fea9b59d1cd466f9a22a729f0e51be2b16990886610e96e2428  archive:build_cpo3/assembly_cpo3.json
+514220a7ff7394a3f31740fd5c367e42c0996daa2171d8f1990b89889db98ae4  archive:build_cpo3/CHECKS_cpo3.txt
+2d2f4e2f8c6a3f6d59b6d45be815d9b7536462cd7f5cc26e2aefed7024a9525b  archive:build/CHECKS.txt
+fc9684d012620c799a5c21d37bcf67ec9bef4adc1a9cce74909f862faca38744  archive:build/SUMMARY.md
+f14ad0f00a433a250f40a5d9af6f4f2c3cc96212aeec3da7d77411b6ce484eca  archive:verified_shards/verify_summary.json
 220a7bd1687eaba79b9041c4374d845998285d959ebc5d7ea9d278b1ee2c079f  archive:build_tools/pins/ref_cuopt_qp_d60.json
 95002088dc71cd13c643e81eb5e39eb84746dd9a744e423a845c499a3723f1b3  evidence/clarabel_tol_infeas_2026-12-10/compare.txt
 cb84d73c617963ac5385e0290c7a9d919ef41be568ad64bc818936109564892c  archive:evidence/clarabel_tol_infeas_2026-12-10/run.py
 d7cc34db378ab440953ffad76b0ec884f79bf2dcd97ef06219c2d47d2769d20a  evidence/clarabel_tol_infeas_2026-12-10/out.jsonl
 67649bab7ede91aa59d0cb8865bef7f4e27d8a10544f2054c523dc0bf2bf79d8  evidence/cudss_hosts/cudss_hosts.txt
-1233d9285424cd6e728aee7042790c47959b1b621684a7e42d1df646ce9dfcbd  release:scs340_benchmarks_2026-12.tar.gz
+428b37918a924c75584008b35dc2aa7e9ab8b2d5f9fc8936fc78b7cac8b26be9  archive:docs_tables/page/benchmarks_index.rst
+26d8a02bc1635ca29a9f91c96536221ca5dddec4f414297d9979c23b6b3f25ce  release:scs340_benchmarks_2026-12.tar.gz
 ```

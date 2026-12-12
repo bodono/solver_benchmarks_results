@@ -1,0 +1,27 @@
+run:
+  name: lpbig_mittelmann1_cuopt_pdlp_1e-5_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann1
+    include:
+    - Primal2_1000
+    - bharat
+    - dlr1
+    - irish-electricity
+    - neos-5052403-cygnet
+    - physiciansched3-3
+solvers:
+- id: cuopt_pdlp_1e-5
+  solver: cuopt
+  settings:
+    eps: 1.0e-05
+    method: 1
+    infeasibility_detection: true
+    time_limit: 1800.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

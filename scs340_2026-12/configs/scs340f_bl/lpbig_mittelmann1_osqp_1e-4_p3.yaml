@@ -1,0 +1,26 @@
+run:
+  name: lpbig_mittelmann1_osqp_1e-4_p3
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann1
+    include:
+    - datt256_lp
+    - dlr2
+    - irish-electricity
+    - neos-5052403-cygnet
+    - s100
+    - supportcase10
+solvers:
+- id: osqp_1e-4
+  solver: osqp
+  settings:
+    eps_abs: 0.0001
+    eps_rel: 0.0001
+    max_iter: 1000000
+    time_limit: 1800.0
+    eps_prim_inf: 0.0001
+    eps_dual_inf: 0.0001

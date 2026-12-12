@@ -1,0 +1,27 @@
+run:
+  name: lp_miplib_relax_clarabel_1e-8_big6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - neos-2075418-temuka
+    - neos-3402454-bohle
+    - neos-5114902-kasavu
+    - square41
+    - square47
+    - supportcase19
+solvers:
+- id: clarabel_1e-8
+  solver: clarabel
+  settings:
+    tol_feas: 1.0e-08
+    tol_gap_abs: 1.0e-08
+    tol_gap_rel: 1.0e-08
+    time_limit: 300.0
+    tol_infeas_abs: 1.0e-08
+    tol_infeas_rel: 1.0e-08
+    threads: 4

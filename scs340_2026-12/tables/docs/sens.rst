@@ -1,4 +1,4 @@
-.. list-table:: Verified solves and shifted geometric mean time (s) at the 1e-4 and 1e-5 targets; the interior-point and simplex solvers are shown from the same run at both
+.. list-table:: Verified solves and shifted geometric mean time (s) at the 1e-4 and 1e-5 targets
    :header-rows: 1
    :widths: 30 24 12 12 12 12
 
@@ -9,7 +9,7 @@
      - solved 1e-5
      - time 1e-5
    * - Maros-Meszaros and QPLIB QPs, largest quartile (40)
-     - cuOpt (GPU)
+     - cuOpt barrier (GPU)
      - 38
      - 4
      - 38
@@ -29,15 +29,15 @@
    * - 
      - Clarabel
      - 37
-     - 11
+     - 12
      - 37
-     - 11
+     - 12
    * - 
      - PIQP
-     - 37
-     - 12
-     - 37
-     - 12
+     - 36
+     - 13
+     - 36
+     - 13
    * - 
      - OSQP
      - 31
@@ -47,9 +47,9 @@
    * - 
      - ProxQP
      - 17
+     - 182
+     - 17
      - 185
-     - 16
-     - 205
    * - 
      - HiGHS
      - 12
@@ -76,28 +76,28 @@
      - 32
    * - 
      - Clarabel
-     - 74
-     - 61
-     - 70
-     - 72
+     - 73
+     - 62
+     - 73
+     - 62
    * - 
      - PIQP
-     - 62
-     - 55
      - 61
-     - 57
+     - 56
+     - 60
+     - 58
+   * - 
+     - cuOpt PDLP (GPU)
+     - 47
+     - 89
+     - 52
+     - 68
    * - 
      - PDLP (OR-Tools)
-     - 55
-     - 134
-     - 51
-     - 162
-   * - 
-     - cuOpt (GPU)
-     - 52
-     - 64
-     - 48
-     - 77
+     - 45
+     - 157
+     - 39
+     - 213
    * - 
      - OSQP
      - 44
@@ -117,17 +117,17 @@
      - 25
      - 336
    * - 
+     - cuOpt PDLP (GPU)
+     - 24
+     - 123
+     - 21
+     - 202
+   * - 
      - Clarabel
      - 21
-     - 672
+     - 743
      - 21
-     - 672
-   * - 
-     - cuOpt (GPU)
-     - 25
-     - 110
-     - 16
-     - 412
+     - 743
    * - 
      - HiGHS
      - 15
@@ -136,13 +136,19 @@
      - 1697
    * - 
      - PDLP (OR-Tools)
-     - 21
-     - 676
+     - 18
+     - 739
      - 14
      - 1207
    * - 
+     - OSQP
+     - 17
+     - 1146
+     - 14
+     - 1673
+   * - 
      - PIQP
-     - 11
-     - 1684
-     - 10
-     - 1743
+     - 12
+     - 1384
+     - 12
+     - 1384

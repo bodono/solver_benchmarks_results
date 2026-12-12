@@ -1,0 +1,18 @@
+run:
+  name: lpbig_mittelmann1_piqp_dflt_1e-8_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann1
+    include:
+    - Primal2_1000
+    - physiciansched3-3
+solvers:
+- id: piqp_dflt_1e-8
+  solver: piqp
+  settings:
+    threads: 4
+    time_limit: 1800.0

@@ -1,0 +1,67 @@
+run:
+  name: lp_miplib_relax_cuopt_pdlp_1e-6_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - app1-2
+    - cbs-cta
+    - cmflsp50-24-8-8
+    - comp07-2idx
+    - cryptanalysiskb128n5obj16
+    - csched007
+    - csched008
+    - dano3_3
+    - drayage-100-23
+    - drayage-25-23
+    - dws008-01
+    - germanrr
+    - glass-sc
+    - gmu-35-40
+    - gmu-35-50
+    - h80x6320d
+    - highschool1-aigio
+    - ic97_potential
+    - icir97_tension
+    - k1mushroom
+    - map16715-04
+    - mc11
+    - mcsched
+    - neos-1171448
+    - neos-1582420
+    - neos-3046615-murg
+    - neos-3754224-navua
+    - neos-4300652-rahue
+    - neos-4647030-tutaki
+    - neos-4954672-berkel
+    - neos-5075914-elvire
+    - neos-5188808-nattai
+    - neos5
+    - neos8
+    - ns1644855
+    - ns1760995
+    - physiciansched6-2
+    - pk1
+    - qap10
+    - radiationm18-12-05
+    - rococoC11-011100
+    - sing44
+    - supportcase6
+    - toll-like
+    - uct-subprob
+    - var-smallemery-m6j6
+solvers:
+- id: cuopt_pdlp_1e-6
+  solver: cuopt
+  settings:
+    eps: 1.0e-06
+    method: 1
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

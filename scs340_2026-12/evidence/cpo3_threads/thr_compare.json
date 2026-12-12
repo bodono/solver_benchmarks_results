@@ -1,0 +1,301 @@
+{
+ "launch": "c3_thr",
+ "margin": 0.1,
+ "decision_threads": 1,
+ "why": "T: equal verified solves; D = 0.372 < 0.90",
+ "invalid": [],
+ "too_few_timed": [],
+ "groups": {
+  "cpo3_cpu_small": {
+   "decision_problems": 4,
+   "solved_t4": 4,
+   "solved_t1": 4,
+   "moved_to_time": [],
+   "both_solved": 4,
+   "timed": 4,
+   "r_time_weighted": 0.3592033082079218,
+   "r_decision": 0.3592033082079218,
+   "geomean": 0.5739581306517527,
+   "sgm10_ratio": 0.5317382589744369
+  },
+  "cpo3_cpu": {
+   "decision_problems": 4,
+   "solved_t4": 4,
+   "solved_t1": 4,
+   "moved_to_time": [],
+   "both_solved": 4,
+   "timed": 4,
+   "r_time_weighted": 0.38076260640871723,
+   "r_decision": 0.38076260640871723,
+   "geomean": 0.4709666522852236,
+   "sgm10_ratio": 0.42190456133096776
+  }
+ },
+ "D": 0.37185339541199924,
+ "S_g": {
+  "cpo3_cpu_small": 3.121320555555552,
+  "cpo3_cpu": 4.431927500000001
+ },
+ "per_problem": [
+  {
+   "runner": "cpo3_cpu_small",
+   "role": "decision",
+   "dataset": "miplib_relax",
+   "problem": "tbfp-network",
+   "clarabel_s": 3.067,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 27,
+    "secs": 1.7450624299999902,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 27,
+    "secs": 2.240460573,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 1.2838856275187889
+  },
+  {
+   "runner": "cpo3_cpu_small",
+   "role": "decision",
+   "dataset": "miplib_relax",
+   "problem": "cryptanalysiskb128n5obj14",
+   "clarabel_s": 7.195,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 9,
+    "secs": 5.390500813999999,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 9,
+    "secs": 1.3399290729999995,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.2485722791322075
+  },
+  {
+   "runner": "cpo3_cpu_small",
+   "role": "decision",
+   "dataset": "miplib_relax",
+   "problem": "neos-3402294-bobin",
+   "clarabel_s": 16.615,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 13,
+    "secs": 1.3014049419999978,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 13,
+    "secs": 1.2940652890000006,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.9943602081388153
+  },
+  {
+   "runner": "cpo3_cpu_small",
+   "role": "decision",
+   "dataset": "miplib_relax",
+   "problem": "opm2-z10-s4",
+   "clarabel_s": 44.084,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 33,
+    "secs": 107.04370275199999,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 33,
+    "secs": 36.6065841,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.34197793199297793
+  },
+  {
+   "runner": "cpo3_cpu_small",
+   "role": "named",
+   "dataset": "miplib_relax",
+   "problem": "glass-sc",
+   "clarabel_s": 0.276,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 26,
+    "secs": 3.879511679,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 26,
+    "secs": 0.35351377700000075,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.09112326659914168
+  },
+  {
+   "runner": "cpo3_cpu_small",
+   "role": "named",
+   "dataset": "miplib_relax",
+   "problem": "irp",
+   "clarabel_s": 0.986,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 32,
+    "secs": 13.021182810000003,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 32,
+    "secs": 0.9002836460000001,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.06913992831039902
+  },
+  {
+   "runner": "cpo3_cpu",
+   "role": "decision",
+   "dataset": "mittelmann1",
+   "problem": "datt256_lp",
+   "clarabel_s": 28.976,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 9,
+    "secs": 35.352218695,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 9,
+    "secs": 8.321064324,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.23537601404284367
+  },
+  {
+   "runner": "cpo3_cpu",
+   "role": "decision",
+   "dataset": "mittelmann0",
+   "problem": "graph40-40",
+   "clarabel_s": 37.585,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 9,
+    "secs": 0.783923863,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 9,
+    "secs": 0.995509363,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 1.269905675776067
+  },
+  {
+   "runner": "cpo3_cpu",
+   "role": "decision",
+   "dataset": "mittelmann1",
+   "problem": "neos-5052403-cygnet",
+   "clarabel_s": 111.759,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 27,
+    "secs": 69.647507347,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 27,
+    "secs": 40.350160059000004,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.5793482293338391
+  },
+  {
+   "runner": "cpo3_cpu",
+   "role": "decision",
+   "dataset": "mittelmann2",
+   "problem": "savsched1",
+   "clarabel_s": 146.968,
+   "t4": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 21,
+    "secs": 97.13471672700001,
+    "threads": 4,
+    "solved": true,
+    "limit_fail": false
+   },
+   "t1": {
+    "status": "optimal",
+    "raw": "optimal",
+    "iters": 21,
+    "secs": 27.596992420999996,
+    "threads": 1,
+    "solved": true,
+    "limit_fail": false
+   },
+   "ratio": 0.2841104946912252
+  }
+ ]
+}

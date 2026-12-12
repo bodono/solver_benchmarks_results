@@ -1,0 +1,46 @@
+diff --git a/tools/bench_modal.py b/tools/bench_modal.py
+index 554171f..46280bc 100644
+--- a/tools/bench_modal.py
++++ b/tools/bench_modal.py
+@@ -74,6 +74,18 @@ them is set by environment variables on the launching machine:
+     ``vcs cpo3 ...`` line and ``cpo3_build`` lines with the Rust toolchain)
+     record it. A shard in the spec may carry ``cpo3_ref``: the run refuses to
+     start unless the images build that commit.
++
++The Modal app's name (its description in ``modal app list``) is set on the
++launching machine too:
++
++``BENCH_MODAL_APP=NAME``
++    Default ``scs-bench``. A second campaign can then run beside one that
++    uses the default, under a name that tools watching the first can tell
++    apart. Letters, digits, '.', '_' and '-', at most 63 characters. Inside a
++    container the variable is unset and the app takes the default name, which
++    does not matter there: a container finds its functions by the run's app
++    id, not by the name. Only the name changes; the images and volumes are
++    the same.
+ """
+ 
+ from __future__ import annotations
+@@ -90,7 +102,12 @@ from pathlib import Path
+ 
+ import modal
+ 
+-app = modal.App("scs-bench")
++DEFAULT_APP_NAME = "scs-bench"
++APP_NAME = os.environ.get("BENCH_MODAL_APP") or DEFAULT_APP_NAME
++if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,62}", APP_NAME):
++    raise SystemExit(f"BENCH_MODAL_APP={APP_NAME!r}: give letters, digits, '.', '_' or '-' "
++                     "(at most 63 characters, starting with a letter or digit)")
++app = modal.App(APP_NAME)
+ REPO = Path(__file__).resolve().parents[1]
+ data_vol = modal.Volume.from_name("scs-bench-data", create_if_missing=True)
+ results_vol = modal.Volume.from_name("scs-bench-results", create_if_missing=True)
+@@ -1170,6 +1187,8 @@ def main(
+     shards = _prepare_shards(shards, cpu_kind=cpu_kind, big=big, threads=threads, require_cpu=require_cpu,
+                              require_gpu=require_gpu, scs_python_ref=SCS_PYTHON_REF,
+                              scs_build_threads=SCS_BUILD_THREADS, cpo3_ref=CPO3_REF)
++    if APP_NAME != DEFAULT_APP_NAME:
++        print(f"modal app {APP_NAME} (BENCH_MODAL_APP)", flush=True)
+     print(f"scs-python {SCS_PYTHON_REF or '(PyPI scs; GPU image: default branch)'}; "
+           f"cpo3 {CPO3_REF or '(PyPI or CPO3_REPO)'}; "
+           f"SCS_BUILD_THREADS={SCS_BUILD_THREADS or '0'}; "

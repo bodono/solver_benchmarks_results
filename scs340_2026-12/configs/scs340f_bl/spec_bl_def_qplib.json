@@ -1,0 +1,48 @@
+[
+ {
+  "name": "qp_qplib_piqp_dflt_1e-8_offdiag",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "piqp_dflt_1e-8",
+  "tol": 1e-08,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_qplib_piqp_dflt_1e-8_offdiag.yaml",
+  "problems": 8,
+  "est_hours": 0.079,
+  "est_usd": 0.09,
+  "cons_usd": 0.09,
+  "campaign": "scs340f_bl",
+  "launch": "bl_def_qplib",
+  "series": "new",
+  "estimate_from": "piqp_1e-6 (Dec rows, memo cost model) x1.15",
+  "group": "qp_qplib_piqp_dflt_1e-8_offdiag",
+  "time_limit_secs": 300.0,
+  "like_for_like_with": [
+   "qp_qplib_piqp_1e-6"
+  ]
+ },
+ {
+  "name": "qp_qplib_clarabel_1e-8_offdiag",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "clarabel_1e-8",
+  "tol": 1e-08,
+  "gpu": false,
+  "runner": "cpu",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_qplib_clarabel_1e-8_offdiag.yaml",
+  "problems": 8,
+  "est_hours": 0.07,
+  "est_usd": 0.08,
+  "cons_usd": 0.08,
+  "campaign": "scs340f_bl",
+  "launch": "bl_def_qplib",
+  "series": "new",
+  "estimate_from": "clarabel_1e-6 (Dec rows, memo cost model) x1.15",
+  "group": "qp_qplib_clarabel_1e-8_offdiag",
+  "time_limit_secs": 300.0,
+  "like_for_like_with": [
+   "qp_qplib_clarabel_1e-6"
+  ]
+ }
+]

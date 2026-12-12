@@ -1,0 +1,50 @@
+[
+ {
+  "name": "qp_maros_meszaros_cuopt_barrier_1e-4",
+  "family": "qp",
+  "dataset": "maros_meszaros",
+  "solver_id": "cuopt_barrier_1e-4",
+  "tol": 0.0001,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_maros_meszaros_cuopt_barrier_1e-4.yaml",
+  "problems": 138,
+  "est_hours": 0.245,
+  "est_usd": 1.51,
+  "cons_usd": 1.51,
+  "cons_hours": 0.245,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_barrier_qp",
+  "series": "new",
+  "estimate_from": "cuopt_1e-4 stored rows (same computation)",
+  "group": "qp_maros_meszaros_cuopt_barrier_1e-4",
+  "time_limit_secs": 300.0,
+  "like_for_like_with": [
+   "qp_maros_meszaros_cuopt_1e-4"
+  ]
+ },
+ {
+  "name": "qp_qplib_cuopt_barrier_1e-4",
+  "family": "qp",
+  "dataset": "qplib",
+  "solver_id": "cuopt_barrier_1e-4",
+  "tol": 0.0001,
+  "gpu": true,
+  "runner": "cuopt",
+  "config": "<home>/scs33_tools/baseline_340f/spec/configs/scs340f_bl/qp_qplib_cuopt_barrier_1e-4.yaml",
+  "problems": 19,
+  "est_hours": 0.195,
+  "est_usd": 1.2,
+  "cons_usd": 1.2,
+  "cons_hours": 0.195,
+  "campaign": "scs340f_bl",
+  "launch": "bl_cuopt_barrier_qp",
+  "series": "new",
+  "estimate_from": "cuopt_1e-4 stored rows (same computation)",
+  "group": "qp_qplib_cuopt_barrier_1e-4",
+  "time_limit_secs": 300.0,
+  "like_for_like_with": [
+   "qp_qplib_cuopt_1e-4"
+  ]
+ }
+]

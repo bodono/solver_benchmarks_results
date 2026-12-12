@@ -1,39 +1,69 @@
 # tools/check_folder.py on scs340_2026-12 with the release archive and the build directory
-PASS  SHA256SUMS lists every file of the folder with its sha256: 1323 entries, 0 unlisted, 0 listed but absent, 0 mismatched
+PASS  SHA256SUMS lists every file of the folder with its sha256: 1507 entries, 0 unlisted, 0 listed but absent, 0 mismatched
 PASS  MANIFEST.md has no unfilled marker
-PASS  every line of MANIFEST.md's sha256 block matches its file: 56 checked
-PASS  every sha256 named in MANIFEST.md's text is in its sha256 block: 53 distinct
-PASS  every relative link of README.md and MANIFEST.md resolves: 36 links
-PASS  no text file of the folder names a path on the build machine or the Modal workspace: 1049 text files
-PASS  README.md's tables equal those regenerated from figures/ and tables/build/SUMMARY.md: 8 tables
-PASS  merged/qp: 4396 rows (assembly.json 4396), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4, 1e-5, 1e-6)
-PASS  merged/lp: 9912 rows (assembly.json 9912), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4, 1e-5, 1e-6)
-PASS  merged/mittelmann: 703 rows (assembly.json 703), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4, 1e-5)
-PASS  merged/sdp: 1410 rows (assembly.json 1410), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4, 1e-6)
-PASS  merged/infeas: 928 rows (assembly.json 928), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4, 1e-6, 1e-8)
-PASS  merged/infsdp: 40 rows (assembly.json 40), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4)
-PASS  figures/all byte-equal to the archive's build/fig: 100 files
-PASS  figures/cpu byte-equal to the archive's build/fig_cpu: 100 files
+PASS  every line of MANIFEST.md's sha256 block matches its file: 67 checked
+PASS  every sha256 named in MANIFEST.md's text is in its sha256 block: 56 distinct
+PASS  every relative link of README.md and MANIFEST.md resolves: 38 links
+PASS  no text file of the folder names a path on the build machine or the Modal workspace: 1233 text files
+PASS  README.md's tables equal those regenerated from figures/, tables/build/SUMMARY.md and records/cpo3_shards.tsv: 8 tables
+PASS  cpo3: the stage read the campaign's cpo3 tooling directory (tables/cpo3/assembly_cpo3.json cpo3_root): <home>/scs33_tools/cpo3_340, want <home>/scs33_tools/cpo3_340
+PASS  cpo3: all five launches in the stage (tables/cpo3/assembly_cpo3.json): c3_qp, c3_infeas, c3_lp, c3_mitt_6, c3_mitt_4
+PASS  cpo3 rows of merged/: one row per problem in each cpo3 series (cpo3_1e-4 and cpo3_1e-6; Netlib infeasible also cpo3_1e-8), none on sdp or infsdp, cpo3 commit 3d20e201 on every row that recorded its runtime, cpo3 threads 1 on every row it returned: 1183 rows
+PASS  cpo3's added failure rows (worker_error, with build_cpo3.py's out-of-memory text naming their shard, in merged/ and in tables/cpo3/assembly_cpo3.json) are exactly the one-problem shards with no row (assembly_cpo3.json added_rows and sources): 2 rows: L1_sixm1000obs cpo3_1e-4, L1_sixm1000obs cpo3_1e-6
+PASS  cpo3 is in no text file of figures/docs or tables/docs (the SCS documentation's; their PNGs: the figures/docs byte comparisons and --docs-site): 23 text files of 109
+PASS  README tables: a cpo3 row in the QP, LP, Mittelmann and Netlib-infeasible tables, none in the SDP, SDPLIB-infeasible and per-tolerance tables: cpo3 rows in ['infeas', 'lp', 'mittelmann', 'qp']
+PASS  README.md's and MANIFEST.md's campaign dates end on the last container's end date: README 2026-12-12, MANIFEST 2026-12-12, want 2026-12-12 (the latest of 1071 container ends in the archive's raw_shards/*/*/host.txt, 2026-12-12T02:57:25Z)
+PASS  figures/all, cpu and lp354: every cpo3 row of geomean_summary.csv shows the run build_cpo3.py draws (cpo3_1e-6 on qp, lp and lpbig at every target, cpo3's run at the target on infeas; source_run), on every plot of the families cpo3 ran and on no other: 50 cpo3 rows
+PASS  configs/scs340_cpo3: 45 shard configs, cpo3 at the tag (tol_feas, tol_gap_abs, tol_gap_rel, tol_infeas_abs), tol_infeas_rel 1e-8, max_iters 200, threads 1
+PASS  MANIFEST.md's merged row counts with cpo3 equal tables/cpo3/assembly_cpo3.json's (counts.merged_rows of qp, lp, lpbig, infeas): MANIFEST [5181, 12390, 999, 1102], assembly [5181, 12390, 999, 1102]
+PASS  README.md's cpo3 thread figures equal evidence/cpo3_threads/rows.tsv's (small, big, combined; 2 places): README ('0.36', '0.38', '0.37'), rows.tsv ('0.36', '0.38', '0.37')
+PASS  merged/qp: 5181 rows (assembly.json 4867 + cpo3 314, tables/cpo3/assembly_cpo3.json), byte-equal to the archive's build_cpo3/merged, the build's rows first byte for byte; per solver id equal to each verified copy (1e-4, 1e-5, 1e-6)
+PASS  merged/lp: 12390 rows (assembly.json 11682 + cpo3 708, tables/cpo3/assembly_cpo3.json), byte-equal to the archive's build_cpo3/merged, the build's rows first byte for byte; per solver id equal to each verified copy (1e-4, 1e-5, 1e-6)
+PASS  merged/mittelmann: 999 rows (assembly.json 925 + cpo3 74, tables/cpo3/assembly_cpo3.json), byte-equal to the archive's build_cpo3/merged, the build's rows first byte for byte; per solver id equal to each verified copy (1e-4, 1e-5)
+PASS  merged/sdp: 1598 rows (assembly.json 1598), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4, 1e-6)
+PASS  merged/infeas: 1102 rows (assembly.json 1015 + cpo3 87, tables/cpo3/assembly_cpo3.json), byte-equal to the archive's build_cpo3/merged, the build's rows first byte for byte; per solver id equal to each verified copy (1e-4, 1e-6, 1e-8)
+PASS  merged/infsdp: 48 rows (assembly.json 48), byte-equal to the archive's build/merged; per solver id equal to each verified copy (1e-4)
+PASS  configs/scs340f_bl: the specs of the 20 baseline launches, exactly: 20 specs (15 launches of assembly.json + 5 replacing), each equal to the archive's (directly or through records/REDACTED.tsv)
+PASS  figures/all byte-equal to the archive's build_cpo3/fig: 100 files
+PASS  figures/cpu byte-equal to the archive's build_cpo3/fig_cpu: 100 files
 PASS  figures/docs byte-equal to the archive's build/fig_docs: 100 files
-PASS  figures/lp354 byte-equal to the archive's build/fig_lp354: 24 files
+PASS  figures/lp354 byte-equal to the archive's build_cpo3/fig_lp354: 24 files
 PASS  tables/build/summary.csv byte-equal to the archive's build/summary.csv: 1 files
-PASS  figures/all byte-equal to the build directory's fig: 100 files
-PASS  figures/cpu byte-equal to the build directory's fig_cpu: 100 files
+PASS  figures/all byte-equal to the cpo3 stage's fig: 100 files
+PASS  figures/cpu byte-equal to the cpo3 stage's fig_cpu: 100 files
 PASS  figures/docs byte-equal to the build directory's fig_docs: 100 files
-PASS  figures/lp354 byte-equal to the build directory's fig_lp354: 24 files
+PASS  figures/lp354 byte-equal to the cpo3 stage's fig_lp354: 24 files
 PASS  tables/build/summary.csv byte-equal to the build directory's summary.csv: 1 files
-PASS  tables/docs byte-equal to the archive's docs_tables/tables/ (values.tsv: see REDACTED.tsv): 9 files
-PASS  tables/docs byte-equal to the documentation tables directory (values.tsv: see REDACTED.tsv): 9 files
-PASS  the archive's build/ byte-equal to the build directory: 1204 files
-PASS  each file of records/REDACTED.tsv equals its archive original with the path substitutions: 45 files
-PASS  every source of assembly.json is in the archive with its recorded sha256: 768 sources
-PASS  every source run of merged/*/manifest.json is a directory of the archive: 691 sources
+PASS  the archive's build/ byte-equal to the build directory: 1478 files
+PASS  the archive's build_cpo3/ byte-equal to the cpo3 stage directory: 307 files
+PASS  tables/docs holds one file per list-table of the documentation's benchmarks page and fill_log.json: 9 files
+PASS  tables/docs/*.rst equal the list-tables of --docs-site's benchmarks/index.rst, byte for byte, one file per table: 8 tables
+PASS  tables/docs/*.rst equal the list-tables of the archive's docs_tables/page/benchmarks_index.rst, byte for byte, one file per table: 8 tables
+PASS  tables/docs: the 7 data tables (all but solvers.rst, edited on the page by hand) equal those of fill.py's benchmarks_index.rst in --docs: 7 tables
+PASS  tables/docs/fill_log.json byte-equal to fill.py's in --docs: 1 files
+PASS  tables/docs: the 7 data tables (all but solvers.rst, edited on the page by hand) equal those of fill.py's benchmarks_index.rst in the archive's docs_tables/fill_out/: 7 tables
+PASS  tables/docs/fill_log.json byte-equal to fill.py's in the archive's docs_tables/fill_out/: 1 files
+PASS  the SCS documentation's figures (files/bench/*.png) are figures/docs files byte for byte, its benchmarks page holds every table of tables/docs as is, and the page does not name cpo3: 10 figures, 8 tables
+PASS  the SCS documentation's benchmarks/index.rst has the sha256 of MANIFEST.md's line archive:docs_tables/page/benchmarks_index.rst: page 428b37918a92, MANIFEST ['428b37918a92']
+PASS  no archive: line of MANIFEST.md's sha256 block and no original of records/REDACTED.tsv is a file the redaction changed (REDACTED.md): 136 changed files in REDACTED.md, 48 archive: lines, 57 originals, 0 overlaps
+PASS  each file of records/REDACTED.tsv equals its archive original with the path substitutions: 57 files
+PASS  every source of assembly.json is in the archive with its recorded sha256: 884 sources
+PASS  every source run of merged/*/manifest.json is a directory of the archive: 188 sources
 PASS  SCS 3.4.0 rows: afb60b25 (scs340g_afb60b25_v333) on qp, lp, Mittelmann and Netlib infeasible, 9e403685 (scs340f_v333) on sdp and SDPLIB infeasible: 0 sources elsewhere
 PASS  the 13 manifest_<bl_dflt_cvxopt shard>.json copies equal their shards' manifests: 13 copies
+PASS  campaign_tools/baseline/before_restart/ and before_d77/ hold exactly the older baseline launch tools, each with its recorded sha256 (in a redacted copy: or listed in REDACTED.md): 0 equal to their sha256, 6 listed in REDACTED.md
 PASS  records/rerun_shards.tsv: every re-run shard's files in the archive with their sha256: 43 shards
 PASS  records/d36b_rows.tsv: every line sha256 matches its row in the archive's raw shard: 138 rows
-PASS  per_problem/ equal to make_per_problem.py run on the archive's build/: 14 files
+PASS  per_problem/ equal to make_per_problem.py run on the archive's build/ and build_cpo3/: 14 files
+PASS  the archive's build_cpo3/ is built on its build/: the build's merged rows it read, and the build's verified rows first, byte for byte, in each of its verified copies: 4 merged, 11 verified copies
+PASS  every cpo3 source of assembly_cpo3.json is in the archive (raw_shards/ and verified_shards/ scs340_cpo3) with its recorded sha256: 45 shards, 177 raw files
+PASS  records/cpo3_shards.tsv equals cpo3_records.py run on the archive (and the archive's copy)
+PASS  every cpo3 shard has container blocks, each on host type 25/1 with 4 threads (records/cpo3_shards.tsv; the shards with no row too): 73 blocks in 45 shards; exit statuses (per shard, distinct) {'0': 43, 'none': 3}
+PASS  every cpo3 shard with rows has a container that ended with exit 0; the shards with no row are the out-of-memory ones of assembly_cpo3.json: 43 shards with rows, 2 without (lpbig_mittelmann2_cpo3_1e-4_solo_L1_sixm1000obs, lpbig_mittelmann2_cpo3_1e-6_solo_L1_sixm1000obs)
+PASS  evidence/cpo3_threads/ and evidence/cpo3_smoke/ equal to the archive's (rows.tsv written again from its verified_shards/scs340_cpo3_thr/)
+PASS  figures/all, cpu and lp354: every row of geomean_summary.csv and verification_summary.csv that is not cpo3's equals the archive's build/ (adding cpo3 changed no other number): 34 files
+PASS  the archive's build_cpo3/figin/: each figure input is the build's (build/figin/), byte for byte, followed by one row per problem of the cpo3 series the figure shows (cpo3_1e-6 on qp, lp and lpbig, cpo3_<target> on infeas): 11 figure inputs
 PASS  evidence/cudss_hosts/cudss_hosts.txt equals cudss_hosts.py run on the archive's scs_roots/
-PASS  the archive's SHA256SUMS lists every archive file with its sha256: 9804 entries
-PASS  the archive's Modal logs name no Modal workspace: 73 logs
-# 37 passed, 0 failed, 0 skipped
+PASS  the archive's SHA256SUMS lists every archive file with its sha256: 11971 entries
+PASS  the archive's Modal logs name no Modal workspace: 95 logs
+# 67 passed, 0 failed, 0 skipped

@@ -1,0 +1,69 @@
+run:
+  name: lp_miplib_relax_cuopt_pdlp_1e-6_p2
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - 50v-10
+    - bab6
+    - bnatt500
+    - buildingenergy
+    - cod105
+    - eil33-2
+    - enlight_hard
+    - ex9
+    - fhnw-binpack4-48
+    - hypothyroid-k1
+    - istanbul-no-cutoff
+    - lectsched-5-obj
+    - leo1
+    - map10
+    - mik-250-20-75-4
+    - mzzv11
+    - n2seq36q
+    - n3div36
+    - neos-1122047
+    - neos-1354092
+    - neos-1445765
+    - neos-3004026-krka
+    - neos-3381206-awhea
+    - neos-3627168-kasai
+    - neos-3754480-nidda
+    - neos-4532248-waihi
+    - neos-4763324-toguru
+    - neos-911970
+    - neos-957323
+    - neos17
+    - nu25-pr12
+    - nursesched-sprint02
+    - physiciansched3-3
+    - piperout-08
+    - rail01
+    - rail507
+    - rmatr200-p5
+    - s100
+    - s250r10
+    - satellites2-40
+    - satellites2-60-fs
+    - sp97ar
+    - supportcase26
+    - swath1
+    - thor50dday
+    - traininstance2
+    - trento1
+    - uccase12
+solvers:
+- id: cuopt_pdlp_1e-6
+  solver: cuopt
+  settings:
+    eps: 1.0e-06
+    method: 1
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

@@ -1,0 +1,70 @@
+run:
+  name: lp_netlib_cuopt_pdlp_1e-6_p1
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: netlib
+    id: netlib
+    dataset_options:
+      subset: feasible
+    include:
+    - 25fv47
+    - adlittle
+    - agg2
+    - agg3
+    - blend
+    - bnl2
+    - boeing2
+    - brandy
+    - czprob
+    - d6cube
+    - degen2
+    - degen3
+    - e226
+    - fffff800
+    - fit1d
+    - fit1p
+    - fit2d
+    - fit2p
+    - forplan
+    - ganges
+    - gfrd-pnc
+    - greenbeb
+    - kb2
+    - lotfi
+    - maros
+    - modszk1
+    - perold
+    - pilot.ja
+    - pilot87
+    - pilotnov
+    - recipe
+    - sc105
+    - scagr25
+    - scagr7
+    - scfxm3
+    - scsd6
+    - seba
+    - ship04l
+    - ship08s
+    - ship12l
+    - ship12s
+    - sierra
+    - stair
+    - standgub
+    - standmps
+    - stocfor1
+    - vtp.base
+solvers:
+- id: cuopt_pdlp_1e-6
+  solver: cuopt
+  settings:
+    eps: 1.0e-06
+    method: 1
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

@@ -1,0 +1,17 @@
+# cpo3 at 4 and at 1 thread on the same problems, tag 1e-6, 300 s per row (campaign scs340_cpo3_thr), from the release archive (tools/cpo3_records.py).
+# status: verified at 10 x the tag, promote; a solve is a verified optimum within 1.01 x the limit.
+# role: decision = one of the 8 problems picked before the run by a fixed rule (spread over Clarabel's times), whose times decide the setting; repeat = irp or glass-sc, the two problems with the largest 4-thread slowdowns in an earlier test on a Mac, run again to see whether that holds on these hosts, and not used in the decision.
+runner	role	dataset	problem	status_t4	iterations_t4	seconds_t4	status_t1	iterations_t1	seconds_t1
+cpo3_cpu_small	decision	miplib_relax	cryptanalysiskb128n5obj14	optimal	9	5.391	optimal	9	1.340
+cpo3_cpu_small	decision	miplib_relax	neos-3402294-bobin	optimal	13	1.301	optimal	13	1.294
+cpo3_cpu_small	decision	miplib_relax	opm2-z10-s4	optimal	33	107.044	optimal	33	36.607
+cpo3_cpu_small	decision	miplib_relax	tbfp-network	optimal	27	1.745	optimal	27	2.240
+cpo3_cpu_small	repeat	miplib_relax	glass-sc	optimal	26	3.880	optimal	26	0.354
+cpo3_cpu_small	repeat	miplib_relax	irp	optimal	32	13.021	optimal	32	0.900
+cpo3_cpu	decision	mittelmann0	graph40-40	optimal	9	0.784	optimal	9	0.996
+cpo3_cpu	decision	mittelmann1	datt256_lp	optimal	9	35.352	optimal	9	8.321
+cpo3_cpu	decision	mittelmann1	neos-5052403-cygnet	optimal	27	69.648	optimal	27	40.350
+cpo3_cpu	decision	mittelmann2	savsched1	optimal	21	97.135	optimal	21	27.597
+# cpo3_cpu: 4 decision problems verified at both settings; time-weighted ratio (1 thread / 4 threads) 0.381; weight 4.43 (thr_compare.json S_g: the hours of cpo3 solving on this container kind in the main runs that the thread count could change, as estimated before they ran; rows expected to reach the time limit left out)
+# cpo3_cpu_small: 4 decision problems verified at both settings; time-weighted ratio (1 thread / 4 threads) 0.359; weight 3.12 (thr_compare.json S_g: the hours of cpo3 solving on this container kind in the main runs that the thread count could change, as estimated before they ran; rows expected to reach the time limit left out)
+# weighted ratio D = 0.372 (thr_compare.json: 0.372); cpo3 threads in every cpo3 run: 1

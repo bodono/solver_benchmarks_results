@@ -1,0 +1,26 @@
+run:
+  name: qp_qplib_piqp_dflt_1e-8_offdiag
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: qplib
+    id: qplib
+    dataset_options:
+      subset: all
+    include:
+    - '8515'
+    - '8559'
+    - '8567'
+    - '8790'
+    - '8792'
+    - '8845'
+    - '8906'
+    - '8991'
+solvers:
+- id: piqp_dflt_1e-8
+  solver: piqp
+  settings:
+    threads: 4
+    time_limit: 300.0

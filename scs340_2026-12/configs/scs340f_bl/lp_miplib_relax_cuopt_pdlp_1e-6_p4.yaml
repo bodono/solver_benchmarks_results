@@ -1,0 +1,68 @@
+run:
+  name: lp_miplib_relax_cuopt_pdlp_1e-6_p4
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - beasleyC3
+    - blp-ar98
+    - brazil3
+    - chromaticindex512-7
+    - cost266-UUE
+    - dano3_5
+    - eilA101-2
+    - fast0507
+    - fhnw-binpack4-4
+    - fiball
+    - gen-ip002
+    - gfd-schedulen180f7d50m30k18
+    - glass4
+    - graph20-20-1rand
+    - irp
+    - lotsize
+    - markshare_4_0
+    - mas74
+    - neos-3216931-puriri
+    - neos-3656078-kumeu
+    - neos-4338804-snowy
+    - neos-4738912-atrato
+    - neos-5093327-huahum
+    - neos-5104907-jarama
+    - neos-5107597-kakapo
+    - neos-5195221-niemur
+    - neos-631710
+    - neos-873061
+    - neos-960392
+    - net12
+    - ns1830653
+    - p200x1188c
+    - pg
+    - pg5_34
+    - proteindesign122trx11p8
+    - ran14x18-disj-8
+    - rocI-4-11
+    - rococoB10-011000
+    - seymour1
+    - sorrell3
+    - sp98ar
+    - supportcase12
+    - supportcase18
+    - supportcase40
+    - swath3
+    - tbfp-network
+    - triptim1
+solvers:
+- id: cuopt_pdlp_1e-6
+  solver: cuopt
+  settings:
+    eps: 1.0e-06
+    method: 1
+    infeasibility_detection: true
+    time_limit: 300.0
+    primal_infeasible_tolerance: 1.0e-10
+    dual_infeasible_tolerance: 1.0e-10
+    threads: 4

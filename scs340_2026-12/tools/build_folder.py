@@ -1,14 +1,24 @@
 #!/usr/bin/env python3
 """Assemble the folder scs340_2026-12 and stage the tree of its release archive.
 
-Usage: python3 -I -B tools/build_folder.py FOLDER STAGE
+Usage: python3 -I -B tools/build_folder.py FOLDER STAGE --cpo3 CPO3_STAGE [--partial]
 
 FOLDER  the repository folder (scs340_2026-12). This script writes merged/, figures/, tables/, configs/, diffs/,
         evidence/ and records/ in it. README.md, MANIFEST.md, per_problem/ (tools/make_per_problem.py), SHA256SUMS
-        and CHECKS.txt (tools/check_folder.py) are written by the other steps.
+        and CHECKS.txt (tools/check_folder.py) are written by the other steps; the tables of README.md by
+        tools/make_readme_tables.py --write.
 STAGE   an empty directory. The archive tree is written as STAGE/scs340_campaign_2026-12: APFS clones of the source
         files (byte for byte), the Modal logs with the workspace name replaced by <workspace>, and the 13 copies of
         the bl_dflt_cvxopt shard manifests beside the verified shards they supersede.
+--cpo3  the cpo3 stage written by tools/build_cpo3.py (the build's rows plus cpo3's, verified and drawn as the build
+        was). merged/ of qp, lp, Mittelmann and Netlib infeasible and figures/all, cpu and lp354 come from it, and it
+        goes into the archive as build_cpo3/, with cpo3's raw and verified shards (raw_shards/ and verified_shards/
+        scs340_cpo3, plus the smoke and thread-measurement campaigns scs340_cpo3_smoke and scs340_cpo3_thr), configs,
+        tools, logs, the runner diff and evidence, all read from the cpo3 tooling directory the stage names
+        (assembly_cpo3.json `cpo3_root`). figures/docs is the build's, unchanged, and tables/docs holds the page's own
+        tables: the SCS documentation does not show cpo3.
+--partial  accept a partial (test) cpo3 stage, one built with build_cpo3.py --partial. Without it such a stage stops
+        the build; tools/check_folder.py reports a partial stage as a failure unless it is given --partial too.
 
 After it, the archive tree gets ARCHIVE_README.md and SHA256SUMS (sha256 of every other file, sorted by path) and is
 packed with the macOS tar, file list sorted, no extended attributes, owner `user`, gzip without a name or time stamp:
@@ -20,21 +30,27 @@ archive's.)
 
 It only reads its sources (under the build machine's home directory, as laid out when the campaign ran) and
 refuses to write into an existing target. Text files that name a path on the build machine are written into the
-folder with the substitutions of RULES (in order); their originals are in the archive, at the path that
-REDACTED.tsv names, so tools/check_folder.py can re-apply the rules and compare.
+folder with the substitutions of RULES (in order; the cpo3 rules, C3_RULES, go first); their originals are in the
+archive, at the path that REDACTED.tsv names, so tools/check_folder.py can re-apply the rules and compare.
 """
+import argparse
 import ctypes
 import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cpo3_records  # noqa: E402
+import rst_tables  # noqa: E402
+
 HOME = Path.home()
 T = HOME / "scs33_tools"
-WORK = T / "profiles_340f" / "work"                      # the final build (stage (e), 2026-12-10T17:44:36Z)
+WORK = T / "profiles_340f" / "work"                      # the final build (assembled 2026-12-12T03:14:46Z)
 PF = T / "profiles_340f"
 BL = T / "baseline_340f"
 SUITE = T / "refresh_333" / "suite"
@@ -42,10 +58,29 @@ G340 = T / "refresh_333" / "suite_340g"
 R = T / "rerun_d60"
 SM = R / "merge" / "scs_merge"
 CONS = R / "merge" / "rebuild" / "consumers"
-DOCS = CONS / "docs_rn"
 KIT_SCS = R / "kit_scs"
 KIT_BL = R / "kit_bl"
 D36 = BL / "rerun_d36b"
+# cpo3 (campaign scs340_cpo3; launch tooling, checked shards, per-shard verification, logs). main() takes the
+# directory from the cpo3 stage's assembly_cpo3.json (`cpo3_root`, the one build_cpo3.py read); this is the campaign's.
+C3_CAMPAIGN_ROOT = T / "cpo3_340"
+C3 = C3_CAMPAIGN_ROOT
+C3_CAMPAIGNS = ["scs340_cpo3", "scs340_cpo3_smoke", "scs340_cpo3_thr"]
+C3_FULL_SPECS = ["spec_c3_qp.json", "spec_c3_infeas.json", "spec_c3_lp.json", "spec_c3_mitt_6.json",
+                 "spec_c3_mitt_4.json"]
+C3_SPECS = {"scs340_cpo3": C3_FULL_SPECS, "scs340_cpo3_smoke": ["spec_c3_smoke.json"],
+            "scs340_cpo3_thr": ["spec_c3_thr.json", "thr_selection.json"]}
+# The launch tools as run. Left out: the cost-control files (caps.json, APPROVAL.json, ledger.py, gate_c3.py), the
+# cost model (estimate/) and the tooling's own README.md: no row depends on them.
+C3_TOOLS = ["campaign.env", "c3_common.py", "c3_driver.py", "launch_c3.sh", "preflight_c3.py", "run_full_chain.sh",
+            "thr_compare.py", "thr_margin.py", "spec/make_spec.py", "spec/make_spec.diff", "pins/cpo3-pins.json"]
+# The harness cpo3 ran with: bodono/solver_benchmarks 68e18b53 (#164's change, on master 5ce75630) + the runner-only
+# commit d8c325fb (the Modal app's name from BENCH_MODAL_APP). Its diff is written from the runner worktree by git.
+C3_RUNNER = HOME / "git" / "solver_benchmarks-worktrees" / "cpo3-340-runner"
+C3_DIFF = ("68e18b535b1ccb20b3261ff6044d68fb2b438601", "d8c325fbce73874411b124e2cd004f24c0977478",
+           "sb-cpo3_68e18b53..d8c325fb_runner_only.diff",
+           "09d6f04239b3a4470f6db7d53690d2d1b8165051d1d22b86a27c59eda55d75fe")
+C3_FAMILIES = {"qp", "lp", "lpbig", "infeas"}             # the families cpo3 ran (no PSD cone: no sdp, infsdp)
 
 H = str(HOME) + "/"
 RULES = [
@@ -59,13 +94,61 @@ RULES = [
 ]
 WORKSPACE_RE = re.compile(r"(modal\.com/apps/)([^/\s]+)(/)")
 
+
+def c3_rules(stage):
+    """The cpo3 substitutions, ahead of RULES: the cpo3 stage directory, cpo3's verified and raw shards."""
+    return [(str(stage) + "/", "build_cpo3/"), (str(stage) + '"', 'build_cpo3"'),
+            (str(C3) + "/results_verified/", "verified_shards/"),
+            (str(C3) + "/results/", "raw_shards/")]
+
 FAMILIES = [("qp", "qp"), ("lp", "lp"), ("lpbig", "mittelmann"), ("sdp", "sdp"), ("infeas", "infeas"),
             ("infsdp", "infsdp")]
 FIG_SETS = [("fig", "all"), ("fig_cpu", "cpu"), ("fig_docs", "docs"), ("fig_lp354", "lp354")]
-DOCS_TABLES = ["qp.rst", "lp.rst", "lpbig.rst", "sdp.rst", "infeas.rst", "infsdp.rst", "sens.rst", "accuracy.rst",
-               "accuracy_values.tsv"]
+FIG_FROM_CPO3 = {"fig", "fig_cpu", "fig_lp354"}           # fig_docs (the documentation's) stays the build's
+# The SCS documentation's benchmarks page (docs/src/benchmarks/index.rst of cvxgrp/scs, as the folder tables it) and
+# the fill step that wrote its numbers: fill.py with its two drafts (it reads them from its own directory), and its
+# output on this build (written with fill.py --work <build> --out FILL_OUT --set C47=false).
+NOTES = HOME / "git" / "scs-worktrees" / "issue-499-notes" / "rerun_prep_2026-11-30"
+DOCS_PAGE = HOME / "git" / "scs-worktrees" / "docs-340-prep" / "docs" / "src" / "benchmarks" / "index.rst"
+DOCS_PAGE_SHA256 = "428b37918a924c75584008b35dc2aa7e9ab8b2d5f9fc8936fc78b7cac8b26be9"
+FILL_DIR = NOTES / "docs_draft_2026-12-12"
+FILL_FILES = ["fill.py", "benchmarks_index.rst.draft", "index.rst.draft"]
+FILL_OUT = NOTES / "results_refresh_2026-12-12" / "fill_out_stage_f"
+FILL_OUT_FILES = ["index.rst", "benchmarks_index.rst", "fill_log.json", "claims.txt", "facts.txt"]
 BL_LAUNCHES = ["bl_mitt", "bl_mitt_x", "bl_lp", "bl_sdp", "bl_qp", "bl_infeas", "bl_dflt_highs", "bl_cuopt", "bl_cert",
-               "bl_dflt_cvxopt", "bl_cuopt_fr", "bl_qplib_offdiag", "bl_qplib_offdiag_cuopt"]
+               "bl_dflt_cvxopt", "bl_cuopt_fr", "bl_qplib_offdiag", "bl_qplib_offdiag_cuopt",
+               "bl_def_mitt", "bl_def_ipm", "bl_def_qplib", "bl_osqp_mitt", "bl_cuopt_barrier_qp", "bl_cuopt_pdlp_lp",
+               "bl_cuopt_pdlp_mitt"]
+# The baseline launch tools as each launch ran them (ARCHIVE_README.md says which version drove which launch):
+# campaign_tools/baseline/ holds the versions in use at the end; before_restart/ the bl_common.py and bl_driver.py in
+# use until the driver restart of 2026-12-11 (they drove the cuOpt forced-method smoke, bl_cuopt_barrier_qp and the
+# first part of bl_cuopt_pdlp_lp's driver run); before_d77/ the four tools that ran every launch to 2026-12-10.
+# {archive name: (source, sha256)}; a source with another sha256 stops the build.
+BL_BEFORE_RESTART = {
+    "bl_common.py": (BL / "bl_common.py.bak_par", "00c5dd62cfaf0b1818deaf9f05ee7940bcc95c6c021737212295408eca32c508"),
+    "bl_driver.py": (BL / "bl_driver.py.bak_par", "bca826d24a47296a39a17a142f33273d92c887b5073caeb752aa708dddbc3ea8"),
+}
+BL_BEFORE_D77 = {
+    "bl_common.py": (BL / "bl_common.py.bak_d77", "442695fdf4fec70c30f525bd8377d3cadeb7a8e237ceabc24bc3f2701398866c"),
+    "bl_driver.py": (BL / "bl_driver.py.bak_d77", "a659368cb5e9fb6df251fabe5e9ca4cd857fef158de43c87cc8370fa8f16c945"),
+    "launch_bl.sh": (BL / "launch_bl.sh.bak_d77", "50a2ac7733b6e1ac17db60b22c408be0e625a00c2d6a848f64c4483da3edcd59"),
+    "make_spec.py": (BL / "spec" / "make_spec.py.bak_d77",
+                     "9faa5ede31f59c9e3b6c9a80ea3bed09dbd2b8429c56e11fa68f353cbeb95036"),
+}
+# The scripts of the later baseline launches (default runs, OSQP on the Mittelmann set, cuOpt with its method forced),
+# kept below campaign_tools/baseline/ with their own directory names. Left out, as C3_TOOLS leaves out cost control:
+# the plans, patches/, concurrent/, the gate, ledger and caps files, evidence with cost records, the stage/ copies of
+# the specs and dry/; no row depends on them.
+BL_LATER = {"addendum_d77": ["make_d77_spec.py", "defaults_d77.py", "check_qplib_d77.py", "reqtol_d77.py",
+                             "compare_d77.py", "planned_d77.py", "oom_stop_d77/finish_allowed_oom.py",
+                             "objcmp_triage/triage.py", "objcmp_triage/TRIAGE.md", "objcmp_triage/triage*.json",
+                             "objcmp_triage/triage*.txt"],
+            "addendum_d81": ["make_d81_spec.py", "check_method_d81.py", "planned_d81.py"]}
+# the check outputs of the later baseline launches (archive only)
+BL_CHECKS = ["verify_bl_full_d77_20261212.txt", "verify_bl_d81only_20261211.txt", "check_qplib_d77_20261212.txt",
+             "objcmp_bl_d77_20261212.txt", "check_method_d81_bl_cuopt_barrier_qp.txt",
+             "check_method_d81_bl_cuopt_pdlp_lp.txt", "check_method_d81_bl_cuopt_pdlp_mitt.txt",
+             "check_method_d81_qpcompare.txt"]
 WAVES = ["w1", "w2", "w3", "r5", "r6", "r6s"]
 DIFFS = ["sb-340f-d60_daa3e999..929d312.diff", "sb-baseline-d60_564249b..2813b20.diff",
          "sb-baseline_847b4aa7..564249b_d36b_cuopt_free_rows.diff", "sb-baseline_daa3e999..847b4aa7_runner_only.diff"]
@@ -143,23 +226,119 @@ def same_tree(a, b):
     return fa == fb and all(sha256(Path(a) / r) == sha256(Path(b) / r) for r in fa)
 
 
+def runner_diff():
+    """The cpo3 runner's diff from #164's change, as `git diff` prints it, checked against its recorded sha256."""
+    a, b, name, want = C3_DIFF
+    out = subprocess.run(["git", "-C", str(C3_RUNNER), "-c", "core.quotepath=false", "diff", "--no-color",
+                          "--no-ext-diff", a, b], capture_output=True)
+    if out.returncode != 0 or hashlib.sha256(out.stdout).hexdigest() != want:
+        sys.exit(f"git diff {a[:8]}..{b[:8]} in {C3_RUNNER} is not the recorded diff (sha256 {want})")
+    return name, out.stdout
+
+
+def write_new(dst, data):
+    dst = Path(dst)
+    if dst.exists():
+        sys.exit(f"refusing to overwrite {dst}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+
+
+def cpo3_archive(A, C3S, asm3):
+    """cpo3's part of the archive: the stage, the raw and verified shards of its three campaigns, configs, tools,
+    logs, the runner diff and the evidence of the smoke and the thread measurement."""
+    print("build_cpo3/", clone_tree(C3S, A / "build_cpo3"))
+    clone(Path(__file__).resolve().parent / "build_cpo3.py", A / "build_tools" / "build_cpo3.py")
+    included = {s["shard"] for s in asm3["sources"]}
+    for camp in C3_CAMPAIGNS:
+        raw, ver = C3 / "results" / camp, C3 / "results_verified" / camp
+        for d in sorted(p for p in raw.iterdir() if p.is_dir()):
+            if camp == "scs340_cpo3" and d.name not in included:
+                continue                       # a partial stage: shards of launches it left out stay out
+            clone_tree(d, A / "raw_shards" / camp / d.name)
+        for d in sorted(p for p in ver.iterdir() if p.is_dir()):
+            if camp == "scs340_cpo3" and d.name not in included:
+                continue
+            clone_tree(d, A / "verified_shards" / camp / d.name)
+        for f in sorted(ver.glob("verify_summary_*.json")):
+            launch = f.stem[len("verify_summary_"):]
+            if camp != "scs340_cpo3" or asm3["launches"].get(launch) == "included":
+                clone(f, A / "verified_shards" / camp / f.name)
+        print("raw_shards, verified_shards", camp, sum(1 for _ in (A / "raw_shards" / camp).iterdir()))
+        for s in C3_SPECS[camp]:
+            clone(C3 / "spec" / s, A / "campaign_configs" / camp / s)
+        clone_tree(C3 / "spec" / "configs" / camp, A / "campaign_configs" / camp / "configs")
+    clone(C3 / "spec" / "coverage.txt", A / "campaign_configs" / "scs340_cpo3" / "coverage.txt")
+    for f in C3_TOOLS:
+        clone(C3 / f, A / "campaign_tools" / "cpo3" / f)
+    logs = sorted(C3.joinpath("logs").glob("c3_*.log")) + sorted(C3.joinpath("logs").glob("chain_*.out"))
+    for f in logs:
+        redact_workspace(f, A / "modal_logs" / "cpo3" / f.name)
+    print("modal_logs cpo3", len(logs))
+    for f in ("thr_DECISION_RULE.md", "driver/thr_compare.txt", "driver/thr_compare.json", "driver/c3_thr_check.txt"):
+        clone(C3 / f, A / "evidence" / "cpo3_threads" / Path(f).name)
+    clone(C3 / "driver" / "c3_smoke_check.txt", A / "evidence" / "cpo3_smoke" / "c3_smoke_check.txt")
+
+
+def cpo3_folder(folder, A, C3S):
+    """cpo3's files of the folder besides merged/ and figures/."""
+    clone(C3S / "CHECKS_cpo3.txt", folder / "tables" / "cpo3" / "CHECKS_cpo3.txt")
+    redact(C3S / "assembly_cpo3.json", folder / "tables" / "cpo3" / "assembly_cpo3.json", "build_cpo3/assembly_cpo3.json")
+    for s in C3_FULL_SPECS:
+        redact(C3 / "spec" / s, folder / "configs" / "scs340_cpo3" / s, f"campaign_configs/scs340_cpo3/{s}")
+    for y in sorted((C3 / "spec" / "configs" / "scs340_cpo3").glob("*.yaml")):
+        clone(y, folder / "configs" / "scs340_cpo3" / y.name)
+    clone(C3 / "spec" / "coverage.txt", folder / "configs" / "scs340_cpo3" / "coverage.txt")
+    name, data = runner_diff()
+    write_new(folder / "diffs" / name, data)
+    write_new(A / "diffs" / name, data)
+    clone(C3 / "driver" / "thr_compare.json", folder / "evidence" / "cpo3_threads" / "thr_compare.json")
+    clone(C3 / "results_verified" / "scs340_cpo3_smoke" / "verify_summary_c3_smoke.json",
+          folder / "evidence" / "cpo3_smoke" / "verify_summary_c3_smoke.json")
+    rec = cpo3_records.shards_tsv(A).encode("utf-8")
+    write_new(folder / "records" / "cpo3_shards.tsv", rec)
+    write_new(A / "records" / "cpo3_shards.tsv", rec)
+    write_new(folder / "evidence" / "cpo3_threads" / "rows.tsv", cpo3_records.threads_tsv(A).encode("utf-8"))
+
+
 def main():
-    if len(sys.argv) != 3:
-        sys.exit(__doc__)
-    folder = Path(sys.argv[1]).resolve()
-    stage = Path(sys.argv[2]).resolve()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("folder")
+    ap.add_argument("stage")
+    ap.add_argument("--cpo3", required=True)
+    ap.add_argument("--partial", action="store_true")
+    args = ap.parse_args()
+    folder = Path(args.folder).resolve()
+    stage = Path(args.stage).resolve()
+    C3S = Path(args.cpo3).resolve()
     A = stage / "scs340_campaign_2026-12"
     if A.exists():
         sys.exit(f"{A} exists")
     for sub in ("merged", "figures", "tables", "configs", "diffs", "evidence", "records"):
         if (folder / sub).exists():
             sys.exit(f"{folder / sub} exists")
+    asm3 = json.loads((C3S / "assembly_cpo3.json").read_text())
+    if asm3.get("out_dir") != str(C3S):
+        sys.exit(f"{C3S}/assembly_cpo3.json was written for {asm3.get('out_dir')}")
+    if asm3["partial"] and not args.partial:
+        sys.exit("the cpo3 stage is a partial test build (" + "; ".join(
+            f"{k}: {v}" for k, v in asm3["launches"].items() if v != "included") + "); build it again when every "
+            "launch is verified, or pass --partial for a test folder")
+    if asm3["partial"]:
+        print("PARTIAL TEST FOLDER: cpo3 launches left out: " + ", ".join(
+            k for k, v in asm3["launches"].items() if v != "included"), flush=True)
+    global C3
+    C3 = Path(asm3["cpo3_root"])
+    if C3 != C3_CAMPAIGN_ROOT:
+        print(f"TEST FOLDER: cpo3's files from {C3}, not the campaign's {C3_CAMPAIGN_ROOT} (tools/check_folder.py "
+              "reports this as a failure)", flush=True)
+    RULES[:0] = c3_rules(C3S)
 
     # ---- archive: the build, as built
     print("build/", clone_tree(WORK, A / "build"))
     for fn in ("build.py", "mkfig.py", "run_all.sh", "check.py", "summary.py"):
         clone(PF / fn, A / "build_tools" / fn)
-    clone(PF / "harness_d4d86f79" / "make_figures.py", A / "build_tools" / "harness_d4d86f79" / "make_figures.py")
+    clone(PF / "harness_a3343b36" / "make_figures.py", A / "build_tools" / "harness_a3343b36" / "make_figures.py")
     clone(R / "merge" / "rebuild" / "pins" / "ref_cuopt_qp_d60.json", A / "build_tools" / "pins" / "ref_cuopt_qp_d60.json")
 
     # ---- archive: raw shards as written on the Modal volume
@@ -251,13 +430,24 @@ def main():
             redact_workspace(f, A / "modal_logs" / sub / f.name)
         print("modal_logs", sub, len(files))
 
-    # ---- docs tables and their tools (archive: as written; folder: the tables the page shows)
-    clone_tree(DOCS / "tables", A / "docs_tables" / "tables")
-    clone_tree(DOCS / "d55_infsdp", A / "docs_tables" / "d55_infsdp")
-    clone_tree(DOCS / "tools", A / "docs_tables" / "tools")
-    for fn in DOCS_TABLES:
-        clone(DOCS / "tables" / fn, folder / "tables" / "docs" / fn)
-    redact(DOCS / "tables" / "values.tsv", folder / "tables" / "docs" / "values.tsv", "docs_tables/tables/values.tsv")
+    # ---- docs tables (folder: the page's list-tables as they are on the page, and fill.py's log of every number it
+    # wrote; archive: fill.py with its drafts, so that `fill.py --work <archive>/build` writes the numbers again, its
+    # output on this build, and the page as tabled)
+    if sha256(DOCS_PAGE) != DOCS_PAGE_SHA256:
+        sys.exit(f"{DOCS_PAGE} is not the page this folder tables (sha256 {DOCS_PAGE_SHA256})")
+    try:
+        tables = rst_tables.tables_by_name(DOCS_PAGE.read_text(encoding="utf-8"))
+    except ValueError as e:
+        sys.exit(f"{DOCS_PAGE}: {e}")
+    for name in rst_tables.FILES:
+        write_new(folder / "tables" / "docs" / name, tables[name].encode("utf-8"))
+    clone(FILL_OUT / "fill_log.json", folder / "tables" / "docs" / "fill_log.json")
+    for fn in FILL_FILES:
+        clone(FILL_DIR / fn, A / "docs_tables" / fn)
+    for fn in FILL_OUT_FILES:
+        clone(FILL_OUT / fn, A / "docs_tables" / "fill_out" / fn)
+    clone(DOCS_PAGE, A / "docs_tables" / "page" / "benchmarks_index.rst")
+    print("tables/docs", len(tables) + 1, "docs_tables", len(FILL_FILES) + len(FILL_OUT_FILES) + 1)
 
     # ---- campaign tools (archive only, as run)
     tools = {
@@ -270,23 +460,45 @@ def main():
         "d60": [KIT_BL / n for n in ("rerun_modal_d60.py", "make_spec_d60.py", "run_rerun_d60.sh")]
                + [KIT_SCS / n for n in ("make_configs_d60.py", "launch_d60_suite.sh", "launch_d60_340g.sh")],
     }
+    tools["baseline"] += [BL / "launch_bl_d77.sh", BL / "objcmp_bl.py"]
     for sub, files in tools.items():
         for f in files:
             clone(f, A / "campaign_tools" / sub / f.name)
+    for sub, versions in (("before_restart", BL_BEFORE_RESTART), ("before_d77", BL_BEFORE_D77)):
+        for name, (src, want) in versions.items():
+            if sha256(src) != want:
+                sys.exit(f"{src} is not the version that ran (sha256 {want})")
+            clone(src, A / "campaign_tools" / "baseline" / sub / name)
+    for sub, pats in BL_LATER.items():
+        for pat in pats:
+            found = sorted(p for p in (BL / sub).glob(pat) if p.is_file())
+            if not found:
+                sys.exit(f"no file {BL / sub / pat}")
+            for f in found:
+                clone(f, A / "campaign_tools" / "baseline" / sub / f.relative_to(BL / sub))
+    for fn in BL_CHECKS:
+        clone(BL / "logs" / fn, A / "evidence" / "baseline_checks" / fn)
 
-    # ---- merged/ (folder): rows byte for byte, manifests with RULES
+    # ---- cpo3 (archive): the stage, shards, configs, tools, logs, evidence
+    cpo3_archive(A, C3S, asm3)
+
+    # ---- merged/ (folder): rows byte for byte, manifests with RULES; the cpo3 families from the cpo3 stage (the
+    # build's rows first, byte for byte, then cpo3's)
     for fam, name in FAMILIES:
-        clone(WORK / "merged" / fam / "results.jsonl", folder / "merged" / name / "results.jsonl")
-        redact(WORK / "merged" / fam / "manifest.json", folder / "merged" / name / "manifest.json",
-               f"build/merged/{fam}/manifest.json")
-    # ---- figures/ (folder): the build's four figure sets, byte for byte
+        src, arel = (C3S, "build_cpo3") if fam in C3_FAMILIES else (WORK, "build")
+        clone(src / "merged" / fam / "results.jsonl", folder / "merged" / name / "results.jsonl")
+        redact(src / "merged" / fam / "manifest.json", folder / "merged" / name / "manifest.json",
+               f"{arel}/merged/{fam}/manifest.json")
+    # ---- figures/ (folder): byte for byte; all, cpu and lp354 from the cpo3 stage (the build's figure calls with cpo3
+    # added), docs (the SCS documentation's) the build's own
     for src, dst in FIG_SETS:
-        print("figures", dst, clone_tree(WORK / src, folder / "figures" / dst))
+        base = C3S if src in FIG_FROM_CPO3 else WORK
+        print("figures", dst, clone_tree(base / src, folder / "figures" / dst))
     # ---- tables/build (folder)
     clone(WORK / "summary.csv", folder / "tables" / "build" / "summary.csv")
     for fn in ("SUMMARY.md", "CHECKS.txt", "assembly.json"):
         redact(WORK / fn, folder / "tables" / "build" / fn, f"build/{fn}")
-    clone(PF / "harness_d4d86f79" / "make_figures.py", folder / "tools" / "harness_d4d86f79" / "make_figures.py")
+    clone(PF / "harness_a3343b36" / "make_figures.py", folder / "tools" / "harness_a3343b36" / "make_figures.py")
     # ---- diffs, evidence, records
     for fn in DIFFS:
         clone(CONS / "manifest_scs340_diffs" / fn, folder / "diffs" / fn)
@@ -306,6 +518,8 @@ def main():
            "records/rerun_shards.tsv")
     clone(CONS / "MANIFEST_DRAFT_scs340_2026-12_d36b_rows.tsv", folder / "records" / "d36b_rows.tsv")
     clone(CONS / "MANIFEST_DRAFT_scs340_2026-12_d36b_rows.tsv", A / "records" / "d36b_rows.tsv")
+
+    cpo3_folder(folder, A, C3S)
 
     # ---- REDACTED.tsv (folder): which files carry RULES, and their originals in the archive
     lines = ["# Files of this folder written with the path substitutions of tools/build_folder.py (RULES, in order).",

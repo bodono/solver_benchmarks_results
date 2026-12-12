@@ -1,0 +1,29 @@
+run:
+  name: lpbig_mittelmann2_clarabel_1e-8_p0
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann2
+    include:
+    - L2CTA3D
+    - Linf_520c
+    - brazil3
+    - rmine15
+    - s250r10
+    - savsched1
+    - square41
+    - woodlands09
+solvers:
+- id: clarabel_1e-8
+  solver: clarabel
+  settings:
+    tol_feas: 1.0e-08
+    tol_gap_abs: 1.0e-08
+    tol_gap_rel: 1.0e-08
+    time_limit: 1800.0
+    tol_infeas_abs: 1.0e-08
+    tol_infeas_rel: 1.0e-08
+    threads: 4

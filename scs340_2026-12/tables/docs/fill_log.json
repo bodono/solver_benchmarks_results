@@ -1,0 +1,1242 @@
+{
+ "CUPDLP_LP4_PSLP_N": {
+  "value": 77,
+  "source": "figin/lp_1e-4, cuOpt PDLP's demoted reported optima with kkt.dual_res_l2 >= 100 x info.lp_stats.dual_residual (the PSLP 0.1.0 postsolve mark, DIAG.md)"
+ },
+ "CUPDLP_MIT4_PSLP_N": {
+  "value": 5,
+  "source": "as above, figin/lpbig_1e-4"
+ },
+ "INF4_ALL_CLAR_N": {
+  "value": 27,
+  "source": "fig_docs/infeas_1e-4/geomean_summary.csv family=infeas tol=1e-4 subset=all label='Clarabel' success_count"
+ },
+ "INF4_ALL_CLAR_T2": {
+  "value": "3.92",
+  "source": "table cell"
+ },
+ "INF4_ALL_HIGHS_N": {
+  "value": 25,
+  "source": "fig_docs/infeas_1e-4/geomean_summary.csv family=infeas tol=1e-4 subset=all label='HiGHS' success_count"
+ },
+ "INF4_ALL_HIGHS_T2": {
+  "value": "9.10",
+  "source": "table cell"
+ },
+ "INF4_ALL_OSQP_N": {
+  "value": 16,
+  "source": "table cell"
+ },
+ "INF4_ALL_OSQP_T2": {
+  "value": "72.06",
+  "source": "table cell"
+ },
+ "INF4_ALL_PDLP_N": {
+  "value": 24,
+  "source": "table cell"
+ },
+ "INF4_ALL_PDLP_T2": {
+  "value": "30.51",
+  "source": "table cell"
+ },
+ "INF4_ALL_PIQP_N": {
+  "value": 27,
+  "source": "table cell"
+ },
+ "INF4_ALL_PIQP_T2": {
+  "value": "3.77",
+  "source": "table cell"
+ },
+ "INF4_ALL_SCSCPU_N": {
+  "value": 26,
+  "source": "table cell"
+ },
+ "INF4_ALL_SCSCPU_T2": {
+  "value": "6.15",
+  "source": "table cell"
+ },
+ "INF4_ALL_SCSGPU_N": {
+  "value": 27,
+  "source": "table cell"
+ },
+ "INF4_ALL_SCSGPU_T2": {
+  "value": "5.26",
+  "source": "table cell"
+ },
+ "INF6_ALL_CLAR_N": {
+  "value": 27,
+  "source": "fig_docs/infeas_1e-6/geomean_summary.csv family=infeas tol=1e-6 subset=all label='Clarabel' success_count"
+ },
+ "INF6_ALL_CLAR_T2": {
+  "value": "3.92",
+  "source": "table cell"
+ },
+ "INF6_ALL_HIGHS_N": {
+  "value": 25,
+  "source": "fig_docs/infeas_1e-6/geomean_summary.csv family=infeas tol=1e-6 subset=all label='HiGHS' success_count"
+ },
+ "INF6_ALL_HIGHS_T2": {
+  "value": "9.10",
+  "source": "table cell"
+ },
+ "INF6_ALL_OSQP_N": {
+  "value": 17,
+  "source": "table cell"
+ },
+ "INF6_ALL_OSQP_T2": {
+  "value": "64.88",
+  "source": "table cell"
+ },
+ "INF6_ALL_PDLP_N": {
+  "value": 24,
+  "source": "table cell"
+ },
+ "INF6_ALL_PDLP_T2": {
+  "value": "30.57",
+  "source": "table cell"
+ },
+ "INF6_ALL_PIQP_N": {
+  "value": 24,
+  "source": "table cell"
+ },
+ "INF6_ALL_PIQP_T2": {
+  "value": "12.00",
+  "source": "table cell"
+ },
+ "INF6_ALL_SCSCPU_N": {
+  "value": 26,
+  "source": "table cell"
+ },
+ "INF6_ALL_SCSCPU_T2": {
+  "value": "6.14",
+  "source": "table cell"
+ },
+ "INF6_ALL_SCSGPU_N": {
+  "value": 26,
+  "source": "table cell"
+ },
+ "INF6_ALL_SCSGPU_T2": {
+  "value": "6.28",
+  "source": "table cell"
+ },
+ "INF8_ALL_CLAR_N": {
+  "value": 23,
+  "source": "fig_docs/infeas_1e-8/geomean_summary.csv family=infeas tol=1e-8 subset=all label='Clarabel' success_count"
+ },
+ "INF8_ALL_CLAR_T2": {
+  "value": "15.92",
+  "source": "table cell"
+ },
+ "INF8_ALL_HIGHS_N": {
+  "value": 24,
+  "source": "fig_docs/infeas_1e-8/geomean_summary.csv family=infeas tol=1e-8 subset=all label='HiGHS' success_count"
+ },
+ "INF8_ALL_HIGHS_T2": {
+  "value": "12.96",
+  "source": "table cell"
+ },
+ "INF8_ALL_OSQP_N": {
+  "value": 15,
+  "source": "table cell"
+ },
+ "INF8_ALL_OSQP_T2": {
+  "value": "88.81",
+  "source": "table cell"
+ },
+ "INF8_ALL_PDLP_N": {
+  "value": 24,
+  "source": "fig_docs/infeas_1e-8/geomean_summary.csv family=infeas tol=1e-8 subset=all label='PDLP (OR-Tools)' success_count"
+ },
+ "INF8_ALL_PDLP_T2": {
+  "value": "30.83",
+  "source": "table cell"
+ },
+ "INF8_ALL_PIQP_N": {
+  "value": 18,
+  "source": "fig_docs/infeas_1e-8/geomean_summary.csv family=infeas tol=1e-8 subset=all label='PIQP' success_count"
+ },
+ "INF8_ALL_PIQP_T2": {
+  "value": "45.71",
+  "source": "table cell"
+ },
+ "INF8_ALL_SCSCPU_N": {
+  "value": 26,
+  "source": "fig_docs/infeas_1e-8/geomean_summary.csv family=infeas tol=1e-8 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "INF8_ALL_SCSCPU_T2": {
+  "value": "6.13",
+  "source": "table cell"
+ },
+ "INF8_ALL_SCSGPU_N": {
+  "value": 27,
+  "source": "fig_docs/infeas_1e-8/geomean_summary.csv family=infeas tol=1e-8 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "INF8_ALL_SCSGPU_T2": {
+  "value": "5.45",
+  "source": "table cell"
+ },
+ "INF_CLAR_MISS8_N": {
+  "value": 4,
+  "source": "INF6_ALL_CLAR_N minus INF8_ALL_CLAR_N (one run, clarabel_1e-8, checked at 1e-5 and 1e-7)"
+ },
+ "INF_MIN_SCS_N": {
+  "value": 26,
+  "source": "min of INF{4,6,8}_ALL_{SCSCPU,SCSGPU}_N"
+ },
+ "ISD4_ALL_CLAR_N": {
+  "value": 4,
+  "source": "table cell"
+ },
+ "ISD4_ALL_CLAR_T2": {
+  "value": "0.13",
+  "source": "table cell"
+ },
+ "ISD4_ALL_CVXOPT_N": {
+  "value": 4,
+  "source": "table cell"
+ },
+ "ISD4_ALL_CVXOPT_T2": {
+  "value": "0.17",
+  "source": "table cell"
+ },
+ "ISD4_ALL_SCSCPU_N": {
+  "value": 4,
+  "source": "table cell"
+ },
+ "ISD4_ALL_SCSCPU_T2": {
+  "value": "0.01",
+  "source": "table cell"
+ },
+ "ISD4_ALL_SCSGPU_N": {
+  "value": 4,
+  "source": "table cell"
+ },
+ "ISD4_ALL_SCSGPU_T2": {
+  "value": "0.03",
+  "source": "table cell"
+ },
+ "ISD4_ALL_SDPA_N": {
+  "value": 4,
+  "source": "table cell"
+ },
+ "ISD4_ALL_SDPA_T2": {
+  "value": "0.02",
+  "source": "table cell"
+ },
+ "LP4_ALL_CLAR_N": {
+  "value": 335,
+  "source": "table cell"
+ },
+ "LP4_ALL_CLAR_T1": {
+  "value": "8.7",
+  "source": "table cell"
+ },
+ "LP4_ALL_CUPDLP_N": {
+  "value": 212,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=all label='cuOpt PDLP (GPU)' success_count"
+ },
+ "LP4_ALL_CUPDLP_T1": {
+  "value": "55.5",
+  "source": "table cell"
+ },
+ "LP4_ALL_HIGHS_N": {
+  "value": 341,
+  "source": "table cell"
+ },
+ "LP4_ALL_HIGHS_T1": {
+  "value": "5.3",
+  "source": "table cell"
+ },
+ "LP4_ALL_HIGHS_T2": {
+  "value": "5.28",
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=all label='HiGHS' run_time_seconds (T2)"
+ },
+ "LP4_ALL_OSQP_N": {
+  "value": 263,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=all label='OSQP' success_count"
+ },
+ "LP4_ALL_OSQP_T1": {
+  "value": "41.9",
+  "source": "table cell"
+ },
+ "LP4_ALL_PDLP_N": {
+  "value": 285,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=all label='PDLP (OR-Tools)' success_count"
+ },
+ "LP4_ALL_PDLP_T1": {
+  "value": "25.7",
+  "source": "table cell"
+ },
+ "LP4_ALL_PIQP_N": {
+  "value": 322,
+  "source": "table cell"
+ },
+ "LP4_ALL_PIQP_T1": {
+  "value": "8.5",
+  "source": "table cell"
+ },
+ "LP4_ALL_SCSCPU_N": {
+  "value": 341,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "LP4_ALL_SCSCPU_T1": {
+  "value": "6.3",
+  "source": "table cell"
+ },
+ "LP4_ALL_SCSGPU_N": {
+  "value": 344,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "LP4_ALL_SCSGPU_T1": {
+  "value": "5.3",
+  "source": "table cell"
+ },
+ "LP4_ALL_SCSGPU_T2": {
+  "value": "5.33",
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=all label='SCS (GPU, cuDSS)' run_time_seconds (T2)"
+ },
+ "LP4_LG_CLAR_N": {
+  "value": 73,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='Clarabel' success_count"
+ },
+ "LP4_LG_CLAR_T0": {
+  "value": "62",
+  "source": "table cell"
+ },
+ "LP4_LG_CLAR_T1": {
+  "value": "62.4",
+  "source": "table cell"
+ },
+ "LP4_LG_CUPDLP_N": {
+  "value": 47,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='cuOpt PDLP (GPU)' success_count"
+ },
+ "LP4_LG_CUPDLP_T0": {
+  "value": "89",
+  "source": "table cell"
+ },
+ "LP4_LG_CUPDLP_T1": {
+  "value": "89.4",
+  "source": "table cell"
+ },
+ "LP4_LG_HIGHS_N": {
+  "value": 76,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='HiGHS' success_count"
+ },
+ "LP4_LG_HIGHS_T0": {
+  "value": "32",
+  "source": "table cell"
+ },
+ "LP4_LG_HIGHS_T1": {
+  "value": "32.4",
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='HiGHS' run_time_seconds (T1)"
+ },
+ "LP4_LG_OSQP_N": {
+  "value": 44,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='OSQP' success_count"
+ },
+ "LP4_LG_OSQP_T0": {
+  "value": "223",
+  "source": "table cell"
+ },
+ "LP4_LG_OSQP_T1": {
+  "value": "223.5",
+  "source": "table cell"
+ },
+ "LP4_LG_PDLP_N": {
+  "value": 45,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='PDLP (OR-Tools)' success_count"
+ },
+ "LP4_LG_PDLP_T0": {
+  "value": "157",
+  "source": "table cell"
+ },
+ "LP4_LG_PDLP_T1": {
+  "value": "156.6",
+  "source": "table cell"
+ },
+ "LP4_LG_PIQP_N": {
+  "value": 61,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='PIQP' success_count"
+ },
+ "LP4_LG_PIQP_T0": {
+  "value": "56",
+  "source": "table cell"
+ },
+ "LP4_LG_PIQP_T1": {
+  "value": "56.2",
+  "source": "table cell"
+ },
+ "LP4_LG_SCSCPU_N": {
+  "value": 82,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "LP4_LG_SCSCPU_T0": {
+  "value": "26",
+  "source": "table cell"
+ },
+ "LP4_LG_SCSCPU_T1": {
+  "value": "26.3",
+  "source": "table cell"
+ },
+ "LP4_LG_SCSGPU_N": {
+  "value": 85,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='SCS (GPU, cuDSS)' success_count"
+ },
+ "LP4_LG_SCSGPU_T0": {
+  "value": "19",
+  "source": "table cell"
+ },
+ "LP4_LG_SCSGPU_T1": {
+  "value": "18.5",
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lp tol=1e-4 subset=largest label='SCS (GPU, cuDSS)' run_time_seconds (T1)"
+ },
+ "LP5_LG_CLAR_N": {
+  "value": 73,
+  "source": "table cell"
+ },
+ "LP5_LG_CLAR_T0": {
+  "value": "62",
+  "source": "table cell"
+ },
+ "LP5_LG_CUPDLP_N": {
+  "value": 52,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lp tol=1e-5 subset=largest label='cuOpt PDLP (GPU)' success_count"
+ },
+ "LP5_LG_CUPDLP_T0": {
+  "value": "68",
+  "source": "table cell"
+ },
+ "LP5_LG_HIGHS_N": {
+  "value": 76,
+  "source": "table cell"
+ },
+ "LP5_LG_HIGHS_T0": {
+  "value": "32",
+  "source": "table cell"
+ },
+ "LP5_LG_OSQP_N": {
+  "value": 33,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lp tol=1e-5 subset=largest label='OSQP' success_count"
+ },
+ "LP5_LG_OSQP_T0": {
+  "value": "346",
+  "source": "table cell"
+ },
+ "LP5_LG_PDLP_N": {
+  "value": 39,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lp tol=1e-5 subset=largest label='PDLP (OR-Tools)' success_count"
+ },
+ "LP5_LG_PDLP_T0": {
+  "value": "213",
+  "source": "table cell"
+ },
+ "LP5_LG_PIQP_N": {
+  "value": 60,
+  "source": "table cell"
+ },
+ "LP5_LG_PIQP_T0": {
+  "value": "58",
+  "source": "table cell"
+ },
+ "LP5_LG_SCSCPU_N": {
+  "value": 79,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lp tol=1e-5 subset=largest label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "LP5_LG_SCSCPU_T0": {
+  "value": "38",
+  "source": "table cell"
+ },
+ "LP5_LG_SCSGPU_N": {
+  "value": 82,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lp tol=1e-5 subset=largest label='SCS (GPU, cuDSS)' success_count"
+ },
+ "LP5_LG_SCSGPU_T0": {
+  "value": "25",
+  "source": "table cell"
+ },
+ "LP6_ALL_CLAR_N": {
+  "value": 329,
+  "source": "table cell"
+ },
+ "LP6_ALL_CLAR_T1": {
+  "value": "10.1",
+  "source": "table cell"
+ },
+ "LP6_ALL_CUPDLP_N": {
+  "value": 239,
+  "source": "table cell"
+ },
+ "LP6_ALL_CUPDLP_T1": {
+  "value": "38.6",
+  "source": "table cell"
+ },
+ "LP6_ALL_HIGHS_N": {
+  "value": 341,
+  "source": "table cell"
+ },
+ "LP6_ALL_HIGHS_T1": {
+  "value": "5.3",
+  "source": "table cell"
+ },
+ "LP6_ALL_OSQP_N": {
+  "value": 178,
+  "source": "table cell"
+ },
+ "LP6_ALL_OSQP_T1": {
+  "value": "128.8",
+  "source": "table cell"
+ },
+ "LP6_ALL_PDLP_N": {
+  "value": 266,
+  "source": "table cell"
+ },
+ "LP6_ALL_PDLP_T1": {
+  "value": "38.8",
+  "source": "table cell"
+ },
+ "LP6_ALL_PIQP_N": {
+  "value": 315,
+  "source": "table cell"
+ },
+ "LP6_ALL_PIQP_T1": {
+  "value": "9.9",
+  "source": "table cell"
+ },
+ "LP6_ALL_SCSCPU_N": {
+  "value": 331,
+  "source": "table cell"
+ },
+ "LP6_ALL_SCSCPU_T1": {
+  "value": "10.8",
+  "source": "table cell"
+ },
+ "LP6_ALL_SCSGPU_N": {
+  "value": 333,
+  "source": "table cell"
+ },
+ "LP6_ALL_SCSGPU_T1": {
+  "value": "9.8",
+  "source": "table cell"
+ },
+ "LP6_LG_CLAR_N": {
+  "value": 72,
+  "source": "table cell"
+ },
+ "LP6_LG_CLAR_T1": {
+  "value": "64.6",
+  "source": "table cell"
+ },
+ "LP6_LG_CUPDLP_N": {
+  "value": 51,
+  "source": "table cell"
+ },
+ "LP6_LG_CUPDLP_T1": {
+  "value": "75.3",
+  "source": "table cell"
+ },
+ "LP6_LG_HIGHS_N": {
+  "value": 76,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=lp tol=1e-6 subset=largest label='HiGHS' success_count"
+ },
+ "LP6_LG_HIGHS_T1": {
+  "value": "32.4",
+  "source": "table cell"
+ },
+ "LP6_LG_OSQP_N": {
+  "value": 20,
+  "source": "table cell"
+ },
+ "LP6_LG_OSQP_T1": {
+  "value": "469.9",
+  "source": "table cell"
+ },
+ "LP6_LG_PDLP_N": {
+  "value": 40,
+  "source": "table cell"
+ },
+ "LP6_LG_PDLP_T1": {
+  "value": "224.5",
+  "source": "table cell"
+ },
+ "LP6_LG_PIQP_N": {
+  "value": 58,
+  "source": "table cell"
+ },
+ "LP6_LG_PIQP_T1": {
+  "value": "62.7",
+  "source": "table cell"
+ },
+ "LP6_LG_SCSCPU_N": {
+  "value": 75,
+  "source": "table cell"
+ },
+ "LP6_LG_SCSCPU_T1": {
+  "value": "46.8",
+  "source": "table cell"
+ },
+ "LP6_LG_SCSGPU_N": {
+  "value": 77,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=lp tol=1e-6 subset=largest label='SCS (GPU, cuDSS)' success_count"
+ },
+ "LP6_LG_SCSGPU_T1": {
+  "value": "36.8",
+  "source": "table cell"
+ },
+ "MIT4_ALL_CLAR_N": {
+  "value": 21,
+  "source": "table cell"
+ },
+ "MIT4_ALL_CLAR_T0": {
+  "value": "743",
+  "source": "table cell"
+ },
+ "MIT4_ALL_CUPDLP_N": {
+  "value": 24,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lpbig tol=1e-4 subset=all label='cuOpt PDLP (GPU)' success_count"
+ },
+ "MIT4_ALL_CUPDLP_T0": {
+  "value": "123",
+  "source": "table cell"
+ },
+ "MIT4_ALL_HIGHS_N": {
+  "value": 15,
+  "source": "table cell"
+ },
+ "MIT4_ALL_HIGHS_T0": {
+  "value": "1697",
+  "source": "table cell"
+ },
+ "MIT4_ALL_OSQP_N": {
+  "value": 17,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lpbig tol=1e-4 subset=all label='OSQP' success_count"
+ },
+ "MIT4_ALL_OSQP_T0": {
+  "value": "1146",
+  "source": "table cell"
+ },
+ "MIT4_ALL_PDLP_N": {
+  "value": 18,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lpbig tol=1e-4 subset=all label='PDLP (OR-Tools)' success_count"
+ },
+ "MIT4_ALL_PDLP_T0": {
+  "value": "739",
+  "source": "table cell"
+ },
+ "MIT4_ALL_PIQP_N": {
+  "value": 12,
+  "source": "table cell"
+ },
+ "MIT4_ALL_PIQP_T0": {
+  "value": "1384",
+  "source": "table cell"
+ },
+ "MIT4_ALL_SCSCPU_N": {
+  "value": 27,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lpbig tol=1e-4 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "MIT4_ALL_SCSCPU_T0": {
+  "value": "228",
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lpbig tol=1e-4 subset=all label='SCS (CPU, MKL Pardiso)' run_time_seconds (T0)"
+ },
+ "MIT4_ALL_SCSGPU_N": {
+  "value": 27,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lpbig tol=1e-4 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "MIT4_ALL_SCSGPU_T0": {
+  "value": "178",
+  "source": "fig_docs/1e-4/geomean_summary.csv family=lpbig tol=1e-4 subset=all label='SCS (GPU, cuDSS)' run_time_seconds (T0)"
+ },
+ "MIT4_BESTIPM_N": {
+  "value": 21,
+  "source": "MIT4_ALL_<best IPM>_N"
+ },
+ "MIT4_BESTIPM_NAME": {
+  "value": "Clarabel",
+  "source": "rank (solves, then SGM) of Clarabel and PIQP on MIT4_ALL"
+ },
+ "MIT4_BESTIPM_T0": {
+  "value": "743",
+  "source": "MIT4_ALL_<best IPM>_T0"
+ },
+ "MIT5_ALL_CLAR_N": {
+  "value": 21,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='Clarabel' success_count"
+ },
+ "MIT5_ALL_CLAR_T0": {
+  "value": "743",
+  "source": "table cell"
+ },
+ "MIT5_ALL_CUPDLP_N": {
+  "value": 21,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='cuOpt PDLP (GPU)' success_count"
+ },
+ "MIT5_ALL_CUPDLP_T0": {
+  "value": "202",
+  "source": "table cell"
+ },
+ "MIT5_ALL_HIGHS_N": {
+  "value": 15,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='HiGHS' success_count"
+ },
+ "MIT5_ALL_HIGHS_T0": {
+  "value": "1697",
+  "source": "table cell"
+ },
+ "MIT5_ALL_OSQP_N": {
+  "value": 14,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='OSQP' success_count"
+ },
+ "MIT5_ALL_OSQP_T0": {
+  "value": "1673",
+  "source": "table cell"
+ },
+ "MIT5_ALL_PDLP_N": {
+  "value": 14,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='PDLP (OR-Tools)' success_count"
+ },
+ "MIT5_ALL_PDLP_T0": {
+  "value": "1207",
+  "source": "table cell"
+ },
+ "MIT5_ALL_PIQP_N": {
+  "value": 12,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='PIQP' success_count"
+ },
+ "MIT5_ALL_PIQP_T0": {
+  "value": "1384",
+  "source": "table cell"
+ },
+ "MIT5_ALL_SCSCPU_N": {
+  "value": 25,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "MIT5_ALL_SCSCPU_T0": {
+  "value": "336",
+  "source": "table cell"
+ },
+ "MIT5_ALL_SCSGPU_N": {
+  "value": 25,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=lpbig tol=1e-5 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "MIT5_ALL_SCSGPU_T0": {
+  "value": "253",
+  "source": "table cell"
+ },
+ "OPT_LP4_CUPDLP_CLAIMS": {
+  "value": 349,
+  "source": "figin/lp_1e-4 rows of cuopt_pdlp_1e-4: kkt_verify original_status optimal, verdict kept or demoted"
+ },
+ "OPT_LP4_CUPDLP_FAILED": {
+  "value": 137,
+  "source": "figin/lp_1e-4 rows of cuopt_pdlp_1e-4: kkt_verify original_status optimal, verdict demoted"
+ },
+ "OPT_LP4_PDLP_CLAIMS": {
+  "value": 311,
+  "source": "figin/lp_1e-4 rows of pdlp_1e-4: kkt_verify original_status optimal, verdict kept or demoted"
+ },
+ "OPT_LP4_PDLP_FAILED": {
+  "value": 28,
+  "source": "figin/lp_1e-4 rows of pdlp_1e-4: kkt_verify original_status optimal, verdict demoted"
+ },
+ "OPT_LP5_PDLP_CLAIMS": {
+  "value": 298,
+  "source": "figin/lp_1e-5 rows of pdlp_1e-5: kkt_verify original_status optimal, verdict kept or demoted"
+ },
+ "OPT_LP5_PDLP_FAILED": {
+  "value": 33,
+  "source": "figin/lp_1e-5 rows of pdlp_1e-5: kkt_verify original_status optimal, verdict demoted"
+ },
+ "OPT_MIT4_CUPDLP_CLAIMS": {
+  "value": 36,
+  "source": "figin/lpbig_1e-4 rows of cuopt_pdlp_1e-4: kkt_verify original_status optimal, verdict kept or demoted"
+ },
+ "OPT_MIT4_CUPDLP_FAILED": {
+  "value": 12,
+  "source": "figin/lpbig_1e-4 rows of cuopt_pdlp_1e-4: kkt_verify original_status optimal, verdict demoted"
+ },
+ "OPT_QP4_CUBAR_CLAIMS": {
+  "value": 155,
+  "source": "figin/qp_1e-4 rows of cuopt_barrier_1e-4: kkt_verify original_status optimal, verdict kept or demoted"
+ },
+ "OPT_QP4_CUBAR_FAILED": {
+  "value": 1,
+  "source": "figin/qp_1e-4 rows of cuopt_barrier_1e-4: kkt_verify original_status optimal, verdict demoted"
+ },
+ "QP4_ALL_CLAR_N": {
+  "value": 152,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=all label='Clarabel' success_count"
+ },
+ "QP4_ALL_CLAR_T1": {
+  "value": "3.0",
+  "source": "table cell"
+ },
+ "QP4_ALL_CUBAR_N": {
+  "value": 154,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=all label='cuOpt barrier (GPU)' success_count"
+ },
+ "QP4_ALL_CUBAR_T1": {
+  "value": "1.3",
+  "source": "table cell"
+ },
+ "QP4_ALL_HIGHS_N": {
+  "value": 105,
+  "source": "table cell"
+ },
+ "QP4_ALL_HIGHS_T1": {
+  "value": "50.6",
+  "source": "table cell"
+ },
+ "QP4_ALL_OSQP_N": {
+  "value": 140,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=all label='OSQP' success_count"
+ },
+ "QP4_ALL_OSQP_T1": {
+  "value": "9.7",
+  "source": "table cell"
+ },
+ "QP4_ALL_PIQP_N": {
+  "value": 152,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=all label='PIQP' success_count"
+ },
+ "QP4_ALL_PIQP_T1": {
+  "value": "2.8",
+  "source": "table cell"
+ },
+ "QP4_ALL_PROXQP_N": {
+  "value": 116,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=all label='ProxQP' success_count"
+ },
+ "QP4_ALL_PROXQP_T1": {
+  "value": "30.0",
+  "source": "table cell"
+ },
+ "QP4_ALL_SCSCPU_N": {
+  "value": 152,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "QP4_ALL_SCSCPU_T1": {
+  "value": "3.5",
+  "source": "table cell"
+ },
+ "QP4_ALL_SCSGPU_N": {
+  "value": 152,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "QP4_ALL_SCSGPU_T1": {
+  "value": "3.6",
+  "source": "table cell"
+ },
+ "QP4_LG_CLAR_N": {
+  "value": 37,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=largest label='Clarabel' success_count"
+ },
+ "QP4_LG_CLAR_T0": {
+  "value": "12",
+  "source": "table cell"
+ },
+ "QP4_LG_CLAR_T1": {
+  "value": "11.5",
+  "source": "table cell"
+ },
+ "QP4_LG_CUBAR_N": {
+  "value": 38,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=largest label='cuOpt barrier (GPU)' success_count"
+ },
+ "QP4_LG_CUBAR_T0": {
+  "value": "4",
+  "source": "table cell"
+ },
+ "QP4_LG_CUBAR_T1": {
+  "value": "3.6",
+  "source": "table cell"
+ },
+ "QP4_LG_HIGHS_N": {
+  "value": 12,
+  "source": "table cell"
+ },
+ "QP4_LG_HIGHS_T0": {
+  "value": "363",
+  "source": "table cell"
+ },
+ "QP4_LG_HIGHS_T1": {
+  "value": "363.4",
+  "source": "table cell"
+ },
+ "QP4_LG_OSQP_N": {
+  "value": 31,
+  "source": "table cell"
+ },
+ "QP4_LG_OSQP_T0": {
+  "value": "32",
+  "source": "table cell"
+ },
+ "QP4_LG_OSQP_T1": {
+  "value": "31.9",
+  "source": "table cell"
+ },
+ "QP4_LG_PIQP_N": {
+  "value": 36,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=largest label='PIQP' success_count"
+ },
+ "QP4_LG_PIQP_T0": {
+  "value": "13",
+  "source": "table cell"
+ },
+ "QP4_LG_PIQP_T1": {
+  "value": "13.0",
+  "source": "table cell"
+ },
+ "QP4_LG_PROXQP_N": {
+  "value": 17,
+  "source": "table cell"
+ },
+ "QP4_LG_PROXQP_T0": {
+  "value": "182",
+  "source": "table cell"
+ },
+ "QP4_LG_PROXQP_T1": {
+  "value": "181.8",
+  "source": "table cell"
+ },
+ "QP4_LG_SCSCPU_N": {
+  "value": 39,
+  "source": "table cell"
+ },
+ "QP4_LG_SCSCPU_T0": {
+  "value": "8",
+  "source": "table cell"
+ },
+ "QP4_LG_SCSCPU_T1": {
+  "value": "8.3",
+  "source": "table cell"
+ },
+ "QP4_LG_SCSGPU_N": {
+  "value": 39,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=qp tol=1e-4 subset=largest label='SCS (GPU, cuDSS)' success_count"
+ },
+ "QP4_LG_SCSGPU_T0": {
+  "value": "7",
+  "source": "table cell"
+ },
+ "QP4_LG_SCSGPU_T1": {
+  "value": "7.4",
+  "source": "table cell"
+ },
+ "QP5_LG_CLAR_N": {
+  "value": 37,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=qp tol=1e-5 subset=largest label='Clarabel' success_count"
+ },
+ "QP5_LG_CLAR_T0": {
+  "value": "12",
+  "source": "table cell"
+ },
+ "QP5_LG_CUBAR_N": {
+  "value": 38,
+  "source": "table cell"
+ },
+ "QP5_LG_CUBAR_T0": {
+  "value": "4",
+  "source": "table cell"
+ },
+ "QP5_LG_HIGHS_N": {
+  "value": 9,
+  "source": "table cell"
+ },
+ "QP5_LG_HIGHS_T0": {
+  "value": "412",
+  "source": "table cell"
+ },
+ "QP5_LG_OSQP_N": {
+  "value": 31,
+  "source": "table cell"
+ },
+ "QP5_LG_OSQP_T0": {
+  "value": "37",
+  "source": "table cell"
+ },
+ "QP5_LG_PIQP_N": {
+  "value": 36,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=qp tol=1e-5 subset=largest label='PIQP' success_count"
+ },
+ "QP5_LG_PIQP_T0": {
+  "value": "13",
+  "source": "table cell"
+ },
+ "QP5_LG_PROXQP_N": {
+  "value": 17,
+  "source": "table cell"
+ },
+ "QP5_LG_PROXQP_T0": {
+  "value": "185",
+  "source": "table cell"
+ },
+ "QP5_LG_SCSCPU_N": {
+  "value": 38,
+  "source": "table cell"
+ },
+ "QP5_LG_SCSCPU_T0": {
+  "value": "12",
+  "source": "table cell"
+ },
+ "QP5_LG_SCSGPU_N": {
+  "value": 38,
+  "source": "fig_docs/1e-5/geomean_summary.csv family=qp tol=1e-5 subset=largest label='SCS (GPU, cuDSS)' success_count"
+ },
+ "QP5_LG_SCSGPU_T0": {
+  "value": "10",
+  "source": "table cell"
+ },
+ "QP6_ALL_CLAR_N": {
+  "value": 151,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=all label='Clarabel' success_count"
+ },
+ "QP6_ALL_CLAR_T1": {
+  "value": "3.3",
+  "source": "table cell"
+ },
+ "QP6_ALL_CUBAR_N": {
+  "value": 153,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=all label='cuOpt barrier (GPU)' success_count"
+ },
+ "QP6_ALL_CUBAR_T1": {
+  "value": "1.6",
+  "source": "table cell"
+ },
+ "QP6_ALL_HIGHS_N": {
+  "value": 87,
+  "source": "table cell"
+ },
+ "QP6_ALL_HIGHS_T1": {
+  "value": "79.0",
+  "source": "table cell"
+ },
+ "QP6_ALL_OSQP_N": {
+  "value": 126,
+  "source": "table cell"
+ },
+ "QP6_ALL_OSQP_T1": {
+  "value": "23.8",
+  "source": "table cell"
+ },
+ "QP6_ALL_PIQP_N": {
+  "value": 152,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=all label='PIQP' success_count"
+ },
+ "QP6_ALL_PIQP_T1": {
+  "value": "2.8",
+  "source": "table cell"
+ },
+ "QP6_ALL_PROXQP_N": {
+  "value": 113,
+  "source": "table cell"
+ },
+ "QP6_ALL_PROXQP_T1": {
+  "value": "33.1",
+  "source": "table cell"
+ },
+ "QP6_ALL_SCSCPU_N": {
+  "value": 148,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "QP6_ALL_SCSCPU_T1": {
+  "value": "6.1",
+  "source": "table cell"
+ },
+ "QP6_ALL_SCSGPU_N": {
+  "value": 148,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "QP6_ALL_SCSGPU_T1": {
+  "value": "6.1",
+  "source": "table cell"
+ },
+ "QP6_LG_CLAR_N": {
+  "value": 36,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=largest label='Clarabel' success_count"
+ },
+ "QP6_LG_CLAR_T1": {
+  "value": "13.8",
+  "source": "table cell"
+ },
+ "QP6_LG_CUBAR_N": {
+  "value": 38,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=largest label='cuOpt barrier (GPU)' success_count"
+ },
+ "QP6_LG_CUBAR_T1": {
+  "value": "3.6",
+  "source": "table cell"
+ },
+ "QP6_LG_HIGHS_N": {
+  "value": 8,
+  "source": "table cell"
+ },
+ "QP6_LG_HIGHS_T1": {
+  "value": "459.3",
+  "source": "table cell"
+ },
+ "QP6_LG_OSQP_N": {
+  "value": 31,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=largest label='OSQP' success_count"
+ },
+ "QP6_LG_OSQP_T1": {
+  "value": "41.9",
+  "source": "table cell"
+ },
+ "QP6_LG_PIQP_N": {
+  "value": 36,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=largest label='PIQP' success_count"
+ },
+ "QP6_LG_PIQP_T1": {
+  "value": "13.0",
+  "source": "table cell"
+ },
+ "QP6_LG_PROXQP_N": {
+  "value": 15,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=largest label='ProxQP' success_count"
+ },
+ "QP6_LG_PROXQP_T1": {
+  "value": "224.1",
+  "source": "table cell"
+ },
+ "QP6_LG_SCSCPU_N": {
+  "value": 35,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=largest label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "QP6_LG_SCSCPU_T1": {
+  "value": "16.4",
+  "source": "table cell"
+ },
+ "QP6_LG_SCSGPU_N": {
+  "value": 35,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=qp tol=1e-6 subset=largest label='SCS (GPU, cuDSS)' success_count"
+ },
+ "QP6_LG_SCSGPU_T1": {
+  "value": "14.2",
+  "source": "table cell"
+ },
+ "SDP31_CLAR_N": {
+  "value": 19,
+  "source": "figin/sdp_1e-4: rows of the drawn CLAR series on the 31 relaxations (theta*, mcp*, maxG*, qpG*, equalG*, G40mc) with status optimal (verified at 1e-3) and run_time_seconds <= 909"
+ },
+ "SDP31_CVXOPT_N": {
+  "value": 20,
+  "source": "figin/sdp_1e-4: rows of the drawn CVXOPT series on the 31 relaxations (theta*, mcp*, maxG*, qpG*, equalG*, G40mc) with status optimal (verified at 1e-3) and run_time_seconds <= 909"
+ },
+ "SDP31_SCSCPU_N": {
+  "value": 29,
+  "source": "figin/sdp_1e-4: rows of the drawn SCSCPU series on the 31 relaxations (theta*, mcp*, maxG*, qpG*, equalG*, G40mc) with status optimal (verified at 1e-3) and run_time_seconds <= 909"
+ },
+ "SDP31_SCSGPU_N": {
+  "value": 29,
+  "source": "figin/sdp_1e-4: rows of the drawn SCSGPU series on the 31 relaxations (theta*, mcp*, maxG*, qpG*, equalG*, G40mc) with status optimal (verified at 1e-3) and run_time_seconds <= 909"
+ },
+ "SDP31_SDPA_N": {
+  "value": 30,
+  "source": "figin/sdp_1e-4: rows of the drawn SDPA series on the 31 relaxations (theta*, mcp*, maxG*, qpG*, equalG*, G40mc) with status optimal (verified at 1e-3) and run_time_seconds <= 909"
+ },
+ "SDP4_ALL_CLAR_N": {
+  "value": 71,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=sdp tol=1e-4 subset=all label='Clarabel' success_count"
+ },
+ "SDP4_ALL_CLAR_T1": {
+  "value": "61.9",
+  "source": "table cell"
+ },
+ "SDP4_ALL_CVXOPT_N": {
+  "value": 67,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=sdp tol=1e-4 subset=all label='CVXOPT' success_count"
+ },
+ "SDP4_ALL_CVXOPT_T1": {
+  "value": "101.8",
+  "source": "table cell"
+ },
+ "SDP4_ALL_SCSCPU_N": {
+  "value": 87,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=sdp tol=1e-4 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "SDP4_ALL_SCSCPU_T1": {
+  "value": "52.0",
+  "source": "table cell"
+ },
+ "SDP4_ALL_SCSGPU_N": {
+  "value": 83,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=sdp tol=1e-4 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "SDP4_ALL_SCSGPU_T1": {
+  "value": "55.9",
+  "source": "table cell"
+ },
+ "SDP4_ALL_SDPA_N": {
+  "value": 61,
+  "source": "fig_docs/1e-4/geomean_summary.csv family=sdp tol=1e-4 subset=all label='SDPA' success_count"
+ },
+ "SDP4_ALL_SDPA_T1": {
+  "value": "93.2",
+  "source": "table cell"
+ },
+ "SDP4_LG_CLAR_N": {
+  "value": 12,
+  "source": "table cell"
+ },
+ "SDP4_LG_CLAR_T1": {
+  "value": "288.1",
+  "source": "table cell"
+ },
+ "SDP4_LG_CVXOPT_N": {
+  "value": 19,
+  "source": "table cell"
+ },
+ "SDP4_LG_CVXOPT_T1": {
+  "value": "116.9",
+  "source": "table cell"
+ },
+ "SDP4_LG_SCSCPU_N": {
+  "value": 22,
+  "source": "table cell"
+ },
+ "SDP4_LG_SCSCPU_T1": {
+  "value": "318.7",
+  "source": "table cell"
+ },
+ "SDP4_LG_SCSGPU_N": {
+  "value": 19,
+  "source": "table cell"
+ },
+ "SDP4_LG_SCSGPU_T1": {
+  "value": "332.1",
+  "source": "table cell"
+ },
+ "SDP4_LG_SDPA_N": {
+  "value": 15,
+  "source": "table cell"
+ },
+ "SDP4_LG_SDPA_T1": {
+  "value": "144.0",
+  "source": "table cell"
+ },
+ "SDP4_SCSCPU_FAILS": {
+  "value": 7,
+  "source": "SDP4_ALL_SCSCPU_M minus SDP4_ALL_SCSCPU_N"
+ },
+ "SDP6_ALL_CLAR_N": {
+  "value": 69,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=sdp tol=1e-6 subset=all label='Clarabel' success_count"
+ },
+ "SDP6_ALL_CVXOPT_N": {
+  "value": 67,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=sdp tol=1e-6 subset=all label='CVXOPT' success_count"
+ },
+ "SDP6_ALL_SCSCPU_N": {
+  "value": 62,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=sdp tol=1e-6 subset=all label='SCS (CPU, MKL Pardiso)' success_count"
+ },
+ "SDP6_ALL_SCSGPU_N": {
+  "value": 65,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=sdp tol=1e-6 subset=all label='SCS (GPU, cuDSS)' success_count"
+ },
+ "SDP6_ALL_SDPA_N": {
+  "value": 60,
+  "source": "fig_docs/1e-6/geomean_summary.csv family=sdp tol=1e-6 subset=all label='SDPA' success_count"
+ }
+}

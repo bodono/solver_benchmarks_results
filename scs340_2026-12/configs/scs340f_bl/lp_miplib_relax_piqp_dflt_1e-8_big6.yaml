@@ -1,0 +1,22 @@
+run:
+  name: lp_miplib_relax_piqp_dflt_1e-8_big6
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 360.0
+  datasets:
+  - name: miplib
+    id: miplib_relax
+    include:
+    - neos-2075418-temuka
+    - neos-3402454-bohle
+    - neos-5114902-kasavu
+    - square41
+    - square47
+    - supportcase19
+solvers:
+- id: piqp_dflt_1e-8
+  solver: piqp
+  settings:
+    threads: 4
+    time_limit: 300.0
