@@ -1,0 +1,17 @@
+family,tol,subset,solver_id,run_time_seconds,mode,shift,max_value,success_count,failure_count,max_value_by_dataset,label,source_run,verify_rule,verify_tol
+infeas,1e-8,all,cpo3_1e-8,3.6593442028528713,penalized,10.0,900.0,27,2,,cpo3,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,all,scs333_cudss_1e-8,5.451050987746875,penalized,10.0,900.0,27,2,,"SCS (GPU, cuDSS)",1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,all,scs333_cpu_1e-8,6.134728077564922,penalized,10.0,900.0,26,3,,"SCS (CPU, MKL Pardiso)",1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,all,highs_1e-8,12.964269258538756,penalized,10.0,900.0,24,5,,HiGHS,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,all,pdlp_1e-8,30.83288942184098,penalized,10.0,900.0,24,5,,PDLP (OR-Tools),1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,all,clarabel_1e-8,15.92119170696952,penalized,10.0,900.0,23,6,,Clarabel,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,all,piqp_dflt_inf8_1e-8,45.714890754187,penalized,10.0,900.0,18,11,,PIQP,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,all,osqp_1e-8,88.8137982018199,penalized,10.0,900.0,15,14,,OSQP,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,cpo3_1e-8,0.02083271453733815,penalized,10.0,900.0,8,0,,cpo3,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,scs333_cpu_1e-8,0.3329593757038438,penalized,10.0,900.0,8,0,,"SCS (CPU, MKL Pardiso)",1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,scs333_cudss_1e-8,0.46485999759539354,penalized,10.0,900.0,8,0,,"SCS (GPU, cuDSS)",1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,highs_1e-8,11.300097719845478,penalized,10.0,900.0,7,1,,HiGHS,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,clarabel_1e-8,23.0540257326765,penalized,10.0,900.0,6,2,,Clarabel,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,pdlp_1e-8,95.06251829414327,penalized,10.0,900.0,6,2,,PDLP (OR-Tools),1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,piqp_dflt_inf8_1e-8,161.64692625940293,penalized,10.0,900.0,3,5,,PIQP,1e-8,recorded (fixed 1e-07),1e-07
+infeas,1e-8,largest,osqp_1e-8,389.8309244083521,penalized,10.0,900.0,2,6,,OSQP,1e-8,recorded (fixed 1e-07),1e-07

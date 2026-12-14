@@ -1,4 +1,4 @@
-.. list-table:: Solvers, the test sets each ran and their settings; "target" is the accuracy of the plot or table (1e-4, 1e-5 or 1e-6 on the optimality sets, down to 1e-8 for certificates)
+.. list-table:: Solvers, their test sets and settings; "target" is the accuracy of the plot or table (1e-4, 1e-5 or 1e-6 on the optimality sets, down to 1e-8 for certificates)
    :header-rows: 1
    :widths: 30 26 44
 

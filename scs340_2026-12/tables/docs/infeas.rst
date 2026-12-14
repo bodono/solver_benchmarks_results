@@ -1,4 +1,4 @@
-.. list-table:: Infeasibility detection, Netlib infeasible LPs (29 problems): verified certificates of infeasibility or unboundedness at each target, checked at ten times the target, and shifted geometric mean time (s) with failures charged three times the 300 s limit
+.. list-table:: Netlib infeasible LPs (29 problems): verified certificates at each target, checked at ten times the target, and shifted geometric mean time (s), failures charged three times the 300 s limit
    :header-rows: 1
    :widths: 28 12 12 12 12 12 12
 

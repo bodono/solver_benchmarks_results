@@ -6,9 +6,9 @@ Usage: python3 -I -B tools/cpo3_records.py ARCHIVE_DIR   (prints both records)
 tools/build_folder.py writes them into the folder; tools/check_folder.py --archive writes them again and compares.
 
 - shards_tsv(A) -> records/cpo3_shards.tsv: one line per cpo3 shard of the stage (A/build_cpo3/assembly_cpo3.json
-  `sources`, in its order): launch, shard, family, solver id, rows, the container blocks of its host.txt (count, host
-  types, `threads` lines, first start, last end, exit statuses), and the sha256 of its raw files
-  (A/raw_shards/scs340_cpo3/<shard>/) and of its per-shard verified results (A/verified_shards/scs340_cpo3/<shard>/).
+  `sources`, in its order): campaign, launch, shard, family, solver id, rows, the container blocks of its host.txt
+  (count, host types, `threads` lines, first start, last end, exit statuses), and the sha256 of its raw files
+  (A/raw_shards/<campaign>/<shard>/) and of its per-shard verified results (A/verified_shards/<campaign>/<shard>/).
 - threads_tsv(A) -> evidence/cpo3_threads/rows.tsv: the thread measurement made before the cpo3 launches (campaign
   scs340_cpo3_thr): per problem, cpo3 at 4 and at 1 thread, each row's verified status (10 x the 1e-6 tag, promote),
   iterations and run time, from A/verified_shards/scs340_cpo3_thr/; the problem's role and the groups' weights from
@@ -25,10 +25,12 @@ from pathlib import Path
 
 CAMPAIGN = "scs340_cpo3"
 THR = "scs340_cpo3_thr"
+# the re-run of 27 rows on cpo3-org/cpo3#32 (a source's campaign; its sentence of run_block)
+PATCH = {"campaign": "scs340_cpo3_patch", "pr": "cpo3-org/cpo3#32", "ref": "2f8d9da9"}
 FILES = ("results.jsonl", "manifest.json", "host.txt", "events.jsonl")
 BLOCK = re.compile(r"(?m)^=== container start (\S+) task=\S* rows_before=\d+ host=(\S+)$")
 END = re.compile(r"(?m)^=== container end (\S+) exit=(\S+) rows_after=\d+$")
-HEAD = ["launch", "shard", "family", "solver_id", "rows", "containers", "hosts", "threads", "first_start", "last_end",
+HEAD = ["campaign", "launch", "shard", "family", "solver_id", "rows", "containers", "hosts", "threads", "first_start", "last_end",
         "exits", *[f"{f}_sha256" for f in FILES], "verified_results_sha256"]
 # thr_compare.json's roles, as rows.tsv writes them
 ROLE = {"decision": "decision", "named": "repeat"}
@@ -67,19 +69,20 @@ def joined(values):
 def shards_tsv(A):
     A = Path(A)
     asm = json.loads((A / "build_cpo3" / "assembly_cpo3.json").read_text(encoding="utf-8"))
-    out = ["# cpo3's shards (campaign scs340_cpo3), from the release archive: raw_shards/scs340_cpo3/<shard>/ and "
-           "verified_shards/scs340_cpo3/<shard>/ (tools/cpo3_records.py).",
+    out = ["# cpo3's shards (campaigns scs340_cpo3 and scs340_cpo3_patch), from the release archive: "
+           "raw_shards/<campaign>/<shard>/ and verified_shards/<campaign>/<shard>/ (tools/cpo3_records.py).",
            "# containers, hosts, threads, first_start, last_end, exits: the container blocks of the shard's host.txt "
            "(host type = cpu family/model; threads = the container's thread count).",
            "\t".join(HEAD)]
     for s in asm["sources"]:
-        raw = A / "raw_shards" / CAMPAIGN / s["shard"]
-        ver = A / "verified_shards" / CAMPAIGN / s["shard"] / "results.jsonl"
+        camp = s.get("campaign", CAMPAIGN)
+        raw = A / "raw_shards" / camp / s["shard"]
+        ver = A / "verified_shards" / camp / s["shard"] / "results.jsonl"
         text = (raw / "host.txt").read_text(encoding="utf-8") if (raw / "host.txt").is_file() else ""
         st, en, ho, th, ex = containers(text)
         nrows = sum(1 for x in (raw / "results.jsonl").read_bytes().split(b"\n") if x.strip()) \
             if (raw / "results.jsonl").is_file() else 0
-        out.append("\t".join([s["launch"], s["shard"], s["family"], s["solver_id"], str(nrows), str(len(st)),
+        out.append("\t".join([camp, s["launch"], s["shard"], s["family"], s["solver_id"], str(nrows), str(len(st)),
                               joined(ho), joined(th), min(st) if st else "-", max(e for e in en if e) if any(en) else "-",
                               joined(ex), *[sha256(raw / f) if (raw / f).is_file() else "-" for f in FILES],
                               sha256(ver) if ver.is_file() else "-"]))
@@ -141,33 +144,43 @@ def threads_tsv(A):
 
 
 def run_block(folder):
+    """One sentence per campaign (scs340_cpo3, then the re-run), from records/cpo3_shards.tsv."""
     p = Path(folder) / "records" / "cpo3_shards.tsv"
-    rows = [ln.split("\t") for ln in p.read_text(encoding="utf-8").splitlines()
-            if ln and not ln.startswith("#") and not ln.startswith("launch\t")]
+    allrows = [ln.split("\t") for ln in p.read_text(encoding="utf-8").splitlines()
+               if ln and not ln.startswith("#") and not ln.startswith("campaign\t")]
     col = {h: i for i, h in enumerate(HEAD)}
-    n_rows = sum(int(r[col["rows"]]) for r in rows)
-    n_cont = sum(int(r[col["containers"]]) for r in rows)
-    hosts = sorted({h for r in rows for h in r[col["hosts"]].split(",")})
-    threads = sorted({h for r in rows for h in r[col["threads"]].split(",")})
-    exits = sorted({h for r in rows for h in r[col["exits"]].split(",")})
-    first = min([r[col["first_start"]] for r in rows if r[col["first_start"]] != "-"] or ["-"])
-    last = max([r[col["last_end"]] for r in rows if r[col["last_end"]] != "-"] or ["-"])
-    launches = []
-    for r in rows:
-        if r[col["launch"]] not in launches:
-            launches.append(r[col["launch"]])
-    oom = [r[col["shard"]].split("_solo_", 1)[1] + " at " + r[col["solver_id"]].split("_", 1)[1]
-           for r in rows if r[col["rows"]] == "0" and "_solo_" in r[col["shard"]]]
-    text = (f"cpo3: {n_rows:,} rows in {len(rows)} shards ({len(launches)} launches), {n_cont} containers, first "
-            f"started {first}, last ended {last}; host types {', '.join(hosts)}, container threads "
-            f"{', '.join(threads)}, exit statuses {', '.join(exits)}")
-    if "none" in exits:
-        text += (" (none: a container with no end line, stopped from outside, by preemption or by running out of "
-                 "memory)")
-    if oom:
-        text += (f"; {len(oom)} one-problem shards have no row, out of memory ({', '.join(oom)}), each counted as a "
-                 "failure")
-    return text + " (`records/cpo3_shards.tsv`)."
+    out, explained = [], False
+    for camp in (CAMPAIGN, PATCH["campaign"]):
+        rows = [r for r in allrows if r[col["campaign"]] == camp]
+        if not rows:
+            continue
+        n_rows = sum(int(r[col["rows"]]) for r in rows)
+        n_cont = sum(int(r[col["containers"]]) for r in rows)
+        hosts = sorted({h for r in rows for h in r[col["hosts"]].split(",")})
+        threads = sorted({h for r in rows for h in r[col["threads"]].split(",")})
+        exits = sorted({h for r in rows for h in r[col["exits"]].split(",")})
+        first = min([r[col["first_start"]] for r in rows if r[col["first_start"]] != "-"] or ["-"])
+        last = max([r[col["last_end"]] for r in rows if r[col["last_end"]] != "-"] or ["-"])
+        launches = []
+        for r in rows:
+            if r[col["launch"]] not in launches:
+                launches.append(r[col["launch"]])
+        oom = [r[col["shard"]].split("_solo_", 1)[1] + " at "
+               + ("its defaults" if r[col["solver_id"]] == "cpo3_1e-8" else r[col["solver_id"]].split("_", 1)[1])
+               for r in rows if r[col["rows"]] == "0" and "_solo_" in r[col["shard"]]]
+        who = "cpo3" if camp == CAMPAIGN else f"Re-run on {PATCH['pr']} at `{PATCH['ref']}`"
+        text = (f"{who}: {n_rows:,} rows in {len(rows)} shards ({len(launches)} launches), {n_cont} containers, first "
+                f"started {first}, last ended {last}; host types {', '.join(hosts)}, container threads "
+                f"{', '.join(threads)}, exit statuses {', '.join(exits)}")
+        if "none" in exits and not explained:
+            text += (" (none: a container with no end line, stopped from outside, by preemption or by running out of "
+                     "memory)")
+            explained = True
+        if oom:
+            text += (f"; {len(oom)} one-problem shards have no row, out of memory ({', '.join(oom)}), each counted as "
+                     "a failure")
+        out.append(text + ".")
+    return " ".join(out)[:-1] + " (`records/cpo3_shards.tsv`)."
 
 
 if __name__ == "__main__":

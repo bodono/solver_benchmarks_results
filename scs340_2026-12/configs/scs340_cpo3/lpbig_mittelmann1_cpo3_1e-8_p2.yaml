@@ -1,0 +1,27 @@
+run:
+  name: lpbig_mittelmann1_cpo3_1e-8_p2
+  output_dir: results
+  parallelism: 1
+  resume: true
+  timeout_seconds: 1860.0
+  datasets:
+  - name: mittelmann
+    id: mittelmann1
+    include:
+    - bharat
+    - datt256_lp
+    - dlr2
+    - s100
+solvers:
+- id: cpo3_1e-8
+  solver: cpo3
+  settings:
+    tol_feas: 1.0e-08
+    tol_gap_abs: 1.0e-08
+    tol_gap_rel: 1.0e-08
+    max_iters: 200
+    time_limit: 1800.0
+    verbose: false
+    tol_infeas_abs: 1.0e-08
+    tol_infeas_rel: 1.0e-08
+    threads: 1

@@ -12,6 +12,7 @@ that is not indented; blank lines at its end are not part of it. Its text is kep
 included) and written with one newline at the end. The caption, the directive's argument, gives the file name
 (name_of()).
 """
+import re
 import sys
 from pathlib import Path
 
@@ -21,12 +22,20 @@ CAPTIONS = [("prefix", "Solvers", "solvers.rst"),
             ("prefix", "QP:", "qp.rst"),
             ("prefix", "LP:", "lp.rst"),
             ("prefix", "Mittelmann LP set", "mittelmann.rst"),
+            ("prefix", "Netlib infeasible LPs", "infeas.rst"),
+            ("prefix", "SDPLIB infeasible SDPs", "infsdp.rst"),
+            # fill.py's drafts (docs_tables/ in the release archive) caption these two tables as before the page's edit
             ("prefix", "Infeasibility detection, Netlib", "infeas.rst"),
             ("prefix", "Infeasibility detection, SDPLIB", "infsdp.rst"),
             ("prefix", "SDP:", "sdp.rst"),
             ("suffix", "at the 1e-4 and 1e-5 targets", "sens.rst")]
-FILES = [f for _, _, f in CAPTIONS]
+FILES = list(dict.fromkeys(f for _, _, f in CAPTIONS))
 DATA_FILES = [f for f in FILES if f != "solvers.rst"]    # filled by fill.py; the solver table was edited by hand
+
+
+def numbers(block):
+    """The numbers of a list-table's rows (its caption line left out), in order: fill.py --check-numbers' pattern."""
+    return re.findall(r"(?<![\w.])\d+(?:[.,]\d+)*(?![\w])", block.split("\n", 1)[1])
 
 
 def list_tables(text):

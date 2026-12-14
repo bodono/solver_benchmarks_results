@@ -1,12 +1,9 @@
 family,verify_rule,solver_id,requested_tol,source,tol,kept,demoted,promoted,over_limit,no_residuals,unverified,late,figure
 infeas,recorded (fixed 1e-05),clarabel_1e-8,,fixed,1e-05,27,1,1,0,0,0,0,
-infeas,recorded (fixed 1e-05),cpo3_1e-6,,fixed,1e-05,28,0,0,0,0,0,0,
-infeas,recorded (fixed 1e-05),cuopt_1e-6,,fixed,1e-05,0,23,0,0,23,0,0,
+infeas,recorded (fixed 1e-05),cpo3_inf6_1e-8,,fixed,1e-05,27,0,1,0,0,0,0,
 infeas,recorded (fixed 1e-05),highs_1e-7,,fixed,1e-05,25,4,0,0,4,0,0,
 infeas,recorded (fixed 1e-05),osqp_1e-6,,fixed,1e-05,18,1,0,0,0,0,0,
 infeas,recorded (fixed 1e-05),pdlp_1e-6,,fixed,1e-05,24,0,0,0,0,0,0,
 infeas,recorded (fixed 1e-05),piqp_dflt_inf6_1e-8,,fixed,1e-05,24,1,0,0,0,0,0,
-infeas,recorded (fixed 1e-05),scs332_cpu_1e-6,,fixed,1e-05,26,0,0,0,0,0,0,
-infeas,recorded (fixed 1e-05),scs332_cudss_1e-6,,fixed,1e-05,26,0,0,0,0,0,0,
 infeas,recorded (fixed 1e-05),scs333_cpu_1e-6,,fixed,1e-05,26,0,0,0,0,0,0,
 infeas,recorded (fixed 1e-05),scs333_cudss_1e-6,,fixed,1e-05,26,0,0,0,0,0,0,

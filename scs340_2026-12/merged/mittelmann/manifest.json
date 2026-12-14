@@ -328,6 +328,22 @@
           "verbose": false
         },
         "timeout_seconds": null
+      },
+      {
+        "id": "cpo3_1e-8",
+        "solver": "cpo3",
+        "settings": {
+          "max_iters": 200,
+          "threads": 1,
+          "time_limit": 1800.0,
+          "tol_feas": 1e-08,
+          "tol_gap_abs": 1e-08,
+          "tol_gap_rel": 1e-08,
+          "tol_infeas_abs": 1e-08,
+          "tol_infeas_rel": 1e-08,
+          "verbose": false
+        },
+        "timeout_seconds": null
       }
     ]
   },
@@ -476,8 +492,88 @@
         "rows": 1
       },
       {
-        "run_dir": "build_cpo3/stage/lpbig/_added",
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_kept/lpbig_mittelmann0_cpo3_1e-8_p0",
+        "rows": 3
+      },
+      {
+        "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann0_cpo3_1e-8_p1",
+        "rows": 6
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_kept/lpbig_mittelmann0_cpo3_1e-8_p2",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_kept/lpbig_mittelmann1_cpo3_1e-8_p0",
+        "rows": 0
+      },
+      {
+        "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-8_p1",
         "rows": 2
+      },
+      {
+        "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann1_cpo3_1e-8_p2",
+        "rows": 4
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_kept/lpbig_mittelmann1_cpo3_1e-8_p3",
+        "rows": 3
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_kept/lpbig_mittelmann2_cpo3_1e-8_p0",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_kept/lpbig_mittelmann2_cpo3_1e-8_p1",
+        "rows": 4
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_kept/lpbig_mittelmann2_cpo3_1e-8_p2",
+        "rows": 2
+      },
+      {
+        "run_dir": "raw_shards/scs340_cpo3/lpbig_mittelmann2_cpo3_1e-8_solo_L1_sixm250obs",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/stage/lpbig/_added",
+        "rows": 3
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann0_cpo3bp_1e-8_Dual2_5000",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann0_cpo3bp_1e-8_bdry2",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann0_cpo3bp_1e-8_fhnw-binschedule1",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann1_cpo3bp_1e-8_Primal2_1000",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann1_cpo3bp_1e-8_irish-electricity",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann1_cpo3bp_1e-8_thk_63",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann2_cpo3bp_1e-8_L2CTA3D",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann2_cpo3bp_1e-8_s82",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lpbig__cpo3_1e-8/_spliced/lpbig_mittelmann2_cpo3bp_1e-8_set-cover-model",
+        "rows": 1
       }
     ],
     "source_manifests": [
@@ -25678,7 +25774,2192 @@
         },
         "legacy_resume_signatures": {}
       },
-      {}
+      {
+        "run_id": "lpbig_mittelmann0_cpo3_1e-8_p0",
+        "created_at_utc": "2026-12-12T22:22:59.658102+00:00",
+        "config": {
+          "name": "lpbig_mittelmann0_cpo3_1e-8_p0",
+          "datasets": [
+            {
+              "id": "mittelmann0",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "bdry2",
+                "chromaticindex1024-7",
+                "fhnw-binschedule1",
+                "neos-5251015",
+                "scpm1"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "5c04b5bb4551",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3088.3550000000014,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706975232,
+            "available_bytes": 425422053376,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann0_cpo3_1e-8_p1",
+        "created_at_utc": "2026-12-12T22:22:21.088013+00:00",
+        "config": {
+          "name": "lpbig_mittelmann0_cpo3_1e-8_p1",
+          "datasets": [
+            {
+              "id": "mittelmann0",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "ex10",
+                "graph40-40",
+                "neos-3025225",
+                "qap15",
+                "supportcase19",
+                "thk_48"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "50ecc3d48236",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.9939999999997,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 848040423424,
+            "available_bytes": 847757271040,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann0_cpo3_1e-8_p2",
+        "created_at_utc": "2026-12-12T22:22:21.003385+00:00",
+        "config": {
+          "name": "lpbig_mittelmann0_cpo3_1e-8_p2",
+          "datasets": [
+            {
+              "id": "mittelmann0",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "Dual2_5000",
+                "a2864"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "6434fcb8440c",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.998,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 851628625920,
+            "available_bytes": 851343581184,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann1_cpo3_1e-8_p0",
+        "created_at_utc": "2026-12-12T22:22:19.103531+00:00",
+        "config": {
+          "name": "lpbig_mittelmann1_cpo3_1e-8_p0",
+          "datasets": [
+            {
+              "id": "mittelmann1",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "Primal2_1000",
+                "thk_63"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "1c45c8dbb02d",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3018.875,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707008000,
+            "available_bytes": 425421963264,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann1_cpo3_1e-8_p1",
+        "created_at_utc": "2026-12-12T22:22:20.023986+00:00",
+        "config": {
+          "name": "lpbig_mittelmann1_cpo3_1e-8_p1",
+          "datasets": [
+            {
+              "id": "mittelmann1",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "dlr1",
+                "tpl-tub-ws1617"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "f2b6f7de50b9",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3128.372000000001,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706979328,
+            "available_bytes": 425421873152,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann1_cpo3_1e-8_p2",
+        "created_at_utc": "2026-12-12T22:22:59.562258+00:00",
+        "config": {
+          "name": "lpbig_mittelmann1_cpo3_1e-8_p2",
+          "datasets": [
+            {
+              "id": "mittelmann1",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "bharat",
+                "datt256_lp",
+                "dlr2",
+                "s100"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "25ad5b11e31f",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.998,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 349611814912,
+            "available_bytes": 349328736256,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann1_cpo3_1e-8_p3",
+        "created_at_utc": "2026-12-12T22:22:21.439890+00:00",
+        "config": {
+          "name": "lpbig_mittelmann1_cpo3_1e-8_p3",
+          "datasets": [
+            {
+              "id": "mittelmann1",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "irish-electricity",
+                "neos-5052403-cygnet",
+                "physiciansched3-3",
+                "supportcase10"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "cc02bf86d0ed",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3101.6019999999994,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706983424,
+            "available_bytes": 425423958016,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann2_cpo3_1e-8_p0",
+        "created_at_utc": "2026-12-12T22:22:59.530910+00:00",
+        "config": {
+          "name": "lpbig_mittelmann2_cpo3_1e-8_p0",
+          "datasets": [
+            {
+              "id": "mittelmann2",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "L2CTA3D",
+                "rmine15"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "3323264734c5",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3096.830999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706999808,
+            "available_bytes": 425421815808,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann2_cpo3_1e-8_p1",
+        "created_at_utc": "2026-12-12T22:23:43.768593+00:00",
+        "config": {
+          "name": "lpbig_mittelmann2_cpo3_1e-8_p1",
+          "datasets": [
+            {
+              "id": "mittelmann2",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "Linf_520c",
+                "brazil3",
+                "s250r10",
+                "s82",
+                "woodlands09"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "88c9fcd4e07e",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3064.2099999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707003904,
+            "available_bytes": 425424003072,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann2_cpo3_1e-8_p2",
+        "created_at_utc": "2026-12-12T22:22:21.547822+00:00",
+        "config": {
+          "name": "lpbig_mittelmann2_cpo3_1e-8_p2",
+          "datasets": [
+            {
+              "id": "mittelmann2",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "savsched1",
+                "set-cover-model",
+                "square41"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "b04de4e274dd",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.998,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 353621716992,
+            "available_bytes": 353336680448,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lpbig_mittelmann2_cpo3_1e-8_solo_L1_sixm250obs",
+        "created_at_utc": "2026-12-12T22:23:48.418961+00:00",
+        "config": {
+          "name": "lpbig_mittelmann2_cpo3_1e-8_solo_L1_sixm250obs",
+          "datasets": [
+            {
+              "id": "mittelmann2",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "L1_sixm250obs"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "4db7865b8f01",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3102.807999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706983424,
+            "available_bytes": 425421938688,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {},
+      {
+        "run_id": "lpbig_mittelmann0_cpo3bp_1e-8_Dual2_5000",
+        "created_at_utc": "2026-12-13T18:35:43.425355+00:00",
+        "config": {
+          "name": "lpbig_mittelmann0_cpo3bp_1e-8_Dual2_5000",
+          "datasets": [
+            {
+              "id": "mittelmann0",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "Dual2_5000"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "4b3af8be5cfb",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3083.623,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706995712,
+            "available_bytes": 425423925248,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann0_cpo3bp_1e-8_Dual2_5000",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "109dc0470dd437f1361fffe55bf511375a5a4553ab13318582799c1b16048f72",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann0_cpo3_1e-8_p2",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "deba38fb8f23bb1a324eb833e18d69a35509762d800617b3b6b30d9deb7af0f8"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann0/Dual2_5000 (shard lpbig_mittelmann0_cpo3_1e-8_p2)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann0_cpo3bp_1e-8_bdry2",
+        "created_at_utc": "2026-12-13T18:36:19.642110+00:00",
+        "config": {
+          "name": "lpbig_mittelmann0_cpo3bp_1e-8_bdry2",
+          "datasets": [
+            {
+              "id": "mittelmann0",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "bdry2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "a0c31d3444a3",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3084.542000000001,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706979328,
+            "available_bytes": 425423941632,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann0_cpo3bp_1e-8_bdry2",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "68528ed6355db55bfb82d8ec77985f6e283f37014b486e418b94ab39213d6fb6",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann0_cpo3_1e-8_p0",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "fc0d866b96064a5f46e4e55c74ee973f3767d8b7fe73d6bfaa5cadb07f87c5ba"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann0/bdry2 (shard lpbig_mittelmann0_cpo3_1e-8_p0)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann0_cpo3bp_1e-8_fhnw-binschedule1",
+        "created_at_utc": "2026-12-13T18:36:19.306319+00:00",
+        "config": {
+          "name": "lpbig_mittelmann0_cpo3bp_1e-8_fhnw-binschedule1",
+          "datasets": [
+            {
+              "id": "mittelmann0",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "fhnw-binschedule1"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "16ca46aa9c81",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3092.733,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707008000,
+            "available_bytes": 425422053376,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann0_cpo3bp_1e-8_fhnw-binschedule1",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "773a7284d2769cfd6a3c56b4fd16c1f3540bd15b80f0de4761dbc91ae38a420e",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann0_cpo3_1e-8_p0",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "a7964eaa9fb02860315ef8e1b11f9619e4ce53450ee1a7af8c73393a556d064d"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann0/fhnw-binschedule1 (shard lpbig_mittelmann0_cpo3_1e-8_p0)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann1_cpo3bp_1e-8_Primal2_1000",
+        "created_at_utc": "2026-12-13T18:36:19.802209+00:00",
+        "config": {
+          "name": "lpbig_mittelmann1_cpo3bp_1e-8_Primal2_1000",
+          "datasets": [
+            {
+              "id": "mittelmann1",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "Primal2_1000"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "955dd6815b29",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3081.813999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706987520,
+            "available_bytes": 425421856768,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann1_cpo3bp_1e-8_Primal2_1000",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "226d57e68a4933f4a290bdfe30600373a297de52fb15e44192aea64641b3b8c6",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann1_cpo3_1e-8_p0",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "a65dea948c941f7ca599be3d25e0432a0adeff435b4210c704eded9e80e0f2a8"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann1/Primal2_1000 (shard lpbig_mittelmann1_cpo3_1e-8_p0)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann1_cpo3bp_1e-8_irish-electricity",
+        "created_at_utc": "2026-12-13T18:36:28.088895+00:00",
+        "config": {
+          "name": "lpbig_mittelmann1_cpo3bp_1e-8_irish-electricity",
+          "datasets": [
+            {
+              "id": "mittelmann1",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "irish-electricity"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "76fd078e0339",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3091.527999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707003904,
+            "available_bytes": 425421869056,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann1_cpo3bp_1e-8_irish-electricity",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "f54b4bf33548289aff3e47e6ed9b6f33d9781e1ab1cdf38049720da877349b52",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann1_cpo3_1e-8_p3",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "ffdc7268c27bdc3ec610420d6fcca81f02818b4fa4b1fa14e12247b5d6d5e70c"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann1/irish-electricity (shard lpbig_mittelmann1_cpo3_1e-8_p3)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann1_cpo3bp_1e-8_thk_63",
+        "created_at_utc": "2026-12-13T18:36:28.780765+00:00",
+        "config": {
+          "name": "lpbig_mittelmann1_cpo3bp_1e-8_thk_63",
+          "datasets": [
+            {
+              "id": "mittelmann1",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "thk_63"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "347553fe83cb",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3090.815000000001,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707012096,
+            "available_bytes": 425421938688,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann1_cpo3bp_1e-8_thk_63",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "016a2ac39126f8961a2c54db9ac362bd8a0b99b1eeafe9de413fa5a43600fbca",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann1_cpo3_1e-8_p0",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "d3c62f283a47ba77d7134e3a01634be478beb4c46bd0439fce95eb4ce0b6d318"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann1/thk_63 (shard lpbig_mittelmann1_cpo3_1e-8_p0)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann2_cpo3bp_1e-8_L2CTA3D",
+        "created_at_utc": "2026-12-13T18:36:36.530571+00:00",
+        "config": {
+          "name": "lpbig_mittelmann2_cpo3bp_1e-8_L2CTA3D",
+          "datasets": [
+            {
+              "id": "mittelmann2",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "L2CTA3D"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "4707bc55829b",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.998,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 353621725184,
+            "available_bytes": 353338646528,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann2_cpo3bp_1e-8_L2CTA3D",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "baac187f575f8f5b4d6e5ea00b2d8d5762cf52cdea877f7a6347cc78195a6549",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann2_cpo3_1e-8_p0",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "10da61371e0dfd76e750269c997204f735c99c5ad0a40a7e5cd53c26173b320a"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann2/L2CTA3D (shard lpbig_mittelmann2_cpo3_1e-8_p0)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann2_cpo3bp_1e-8_s82",
+        "created_at_utc": "2026-12-13T18:36:38.103117+00:00",
+        "config": {
+          "name": "lpbig_mittelmann2_cpo3bp_1e-8_s82",
+          "datasets": [
+            {
+              "id": "mittelmann2",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "s82"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "3f0d78708852",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3160.811999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707020288,
+            "available_bytes": 425423876096,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann2_cpo3bp_1e-8_s82",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "ca12d94f2d9480042a3275f37f52f1dea61f84d81ededaa7758de7ba88eb72b6",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann2_cpo3_1e-8_p1",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "589076e8a20649a800218d21e2890ad66a8b965f9bb62911d2bb67b177fe5553"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann2/s82 (shard lpbig_mittelmann2_cpo3_1e-8_p1)"
+        }
+      },
+      {
+        "run_id": "lpbig_mittelmann2_cpo3bp_1e-8_set-cover-model",
+        "created_at_utc": "2026-12-13T18:36:40.642628+00:00",
+        "config": {
+          "name": "lpbig_mittelmann2_cpo3bp_1e-8_set-cover-model",
+          "datasets": [
+            {
+              "id": "mittelmann2",
+              "name": "mittelmann",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "set-cover-model"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 1860.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "24f4d1053c79",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 1800.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3086.712,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707008000,
+            "available_bytes": 425422118912,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_mitt",
+          "shard": "lpbig_mittelmann2_cpo3bp_1e-8_set-cover-model",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "117ceb71219efac04676e96b917ca85ad39f58e73f7a00625e78e911b0efa1e8",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_mitt",
+            "shard": "lpbig_mittelmann2_cpo3_1e-8_p2",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "bf1517616ccbe55a558ffda4a1c17cba36acd5559847a381b1409dab16d4e212"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of mittelmann2/set-cover-model (shard lpbig_mittelmann2_cpo3_1e-8_p2)"
+        }
+      }
     ],
     "selections": [
       {
@@ -30112,8 +32393,393 @@
         ]
       },
       {
+        "datasets": [
+          {
+            "id": "mittelmann0",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "bdry2",
+              "chromaticindex1024-7",
+              "fhnw-binschedule1",
+              "neos-5251015",
+              "scpm1"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann0",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "ex10",
+              "graph40-40",
+              "neos-3025225",
+              "qap15",
+              "supportcase19",
+              "thk_48"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann0",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "Dual2_5000",
+              "a2864"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann1",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "Primal2_1000",
+              "thk_63"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann1",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "dlr1",
+              "tpl-tub-ws1617"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann1",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "bharat",
+              "datt256_lp",
+              "dlr2",
+              "s100"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann1",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "irish-electricity",
+              "neos-5052403-cygnet",
+              "physiciansched3-3",
+              "supportcase10"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann2",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "L2CTA3D",
+              "rmine15"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann2",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "Linf_520c",
+              "brazil3",
+              "s250r10",
+              "s82",
+              "woodlands09"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann2",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "savsched1",
+              "set-cover-model",
+              "square41"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann2",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "L1_sixm250obs"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
         "datasets": [],
         "solvers": []
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann0",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "Dual2_5000"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann0",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "bdry2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann0",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "fhnw-binschedule1"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann1",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "Primal2_1000"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann1",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "irish-electricity"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann1",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "thk_63"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann2",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "L2CTA3D"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann2",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "s82"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "mittelmann2",
+            "name": "mittelmann",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "set-cover-model"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
       }
     ],
     "duplicate_keys": 0,

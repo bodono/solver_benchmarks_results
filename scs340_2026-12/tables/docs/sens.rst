@@ -56,7 +56,7 @@
      - 363
      - 9
      - 412
-   * - Netlib, Kennington and MIPLIB-relaxation LPs, largest quartile (89)
+   * - Kennington and MIPLIB-relaxation LPs, largest quartile (89)
      - SCS (GPU, cuDSS)
      - 85
      - 19

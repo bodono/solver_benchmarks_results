@@ -1,12 +1,9 @@
 family,verify_rule,solver_id,requested_tol,source,tol,kept,demoted,promoted,over_limit,no_residuals,unverified,late,figure
 infeas,recorded (fixed 1e-07),clarabel_1e-8,,fixed,1e-07,23,5,1,0,0,0,0,
 infeas,recorded (fixed 1e-07),cpo3_1e-8,,fixed,1e-07,27,0,0,0,0,0,0,
-infeas,recorded (fixed 1e-07),cuopt_1e-8,,fixed,1e-07,0,23,0,0,23,0,0,
 infeas,recorded (fixed 1e-07),highs_1e-8,,fixed,1e-07,24,3,0,0,3,0,0,
 infeas,recorded (fixed 1e-07),osqp_1e-8,,fixed,1e-07,15,1,0,0,0,0,0,
 infeas,recorded (fixed 1e-07),pdlp_1e-8,,fixed,1e-07,24,0,0,0,0,0,0,
 infeas,recorded (fixed 1e-07),piqp_dflt_inf8_1e-8,,fixed,1e-07,18,0,0,0,0,0,0,
-infeas,recorded (fixed 1e-07),scs332_cpu_1e-8,,fixed,1e-07,26,0,0,0,0,0,0,
-infeas,recorded (fixed 1e-07),scs332_cudss_1e-8,,fixed,1e-07,26,0,0,0,0,0,0,
 infeas,recorded (fixed 1e-07),scs333_cpu_1e-8,,fixed,1e-07,26,0,0,0,0,0,0,
 infeas,recorded (fixed 1e-07),scs333_cudss_1e-8,,fixed,1e-07,27,0,0,0,0,0,0,

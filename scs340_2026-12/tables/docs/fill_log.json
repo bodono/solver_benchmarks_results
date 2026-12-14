@@ -1,12 +1,4 @@
 {
- "CUPDLP_LP4_PSLP_N": {
-  "value": 77,
-  "source": "figin/lp_1e-4, cuOpt PDLP's demoted reported optima with kkt.dual_res_l2 >= 100 x info.lp_stats.dual_residual (the PSLP 0.1.0 postsolve mark, DIAG.md)"
- },
- "CUPDLP_MIT4_PSLP_N": {
-  "value": 5,
-  "source": "as above, figin/lpbig_1e-4"
- },
  "INF4_ALL_CLAR_N": {
   "value": 27,
   "source": "fig_docs/infeas_1e-4/geomean_summary.csv family=infeas tol=1e-4 subset=all label='Clarabel' success_count"

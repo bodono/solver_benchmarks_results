@@ -467,6 +467,22 @@
           "verbose": false
         },
         "timeout_seconds": null
+      },
+      {
+        "id": "cpo3_1e-8",
+        "solver": "cpo3",
+        "settings": {
+          "max_iters": 200,
+          "threads": 1,
+          "time_limit": 300.0,
+          "tol_feas": 1e-08,
+          "tol_gap_abs": 1e-08,
+          "tol_gap_rel": 1e-08,
+          "tol_infeas_abs": 1e-08,
+          "tol_infeas_rel": 1e-08,
+          "verbose": false
+        },
+        "timeout_seconds": null
       }
     ]
   },
@@ -541,6 +557,30 @@
       {
         "run_dir": "raw_shards/scs340_cpo3/qp_qplib_cpo3_1e-6",
         "rows": 19
+      },
+      {
+        "run_dir": "raw_shards/scs340_cpo3/qp_maros_meszaros_cpo3_1e-8",
+        "rows": 138
+      },
+      {
+        "run_dir": "build_cpo3/splice/qp__cpo3_1e-8/_kept/qp_qplib_cpo3_1e-8",
+        "rows": 15
+      },
+      {
+        "run_dir": "build_cpo3/splice/qp__cpo3_1e-8/_spliced/qp_qplib_cpo3bp_1e-8_10034",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/qp__cpo3_1e-8/_spliced/qp_qplib_cpo3bp_1e-8_10038",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/qp__cpo3_1e-8/_spliced/qp_qplib_cpo3bp_1e-8_8547",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/qp__cpo3_1e-8/_spliced/qp_qplib_cpo3bp_1e-8_9002",
+        "rows": 1
       }
     ],
     "source_manifests": [
@@ -14373,6 +14413,840 @@
           }
         },
         "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "qp_maros_meszaros_cpo3_1e-8",
+        "created_at_utc": "2026-12-12T21:39:12.198255+00:00",
+        "config": {
+          "name": "qp_maros_meszaros_cpo3_1e-8",
+          "datasets": [
+            {
+              "id": "maros_meszaros",
+              "name": "maros_meszaros",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "AUG2D",
+                "AUG2DC",
+                "AUG2DCQP",
+                "AUG2DQP",
+                "AUG3D",
+                "AUG3DC",
+                "AUG3DCQP",
+                "AUG3DQP",
+                "BOYD1",
+                "BOYD2",
+                "CONT-050",
+                "CONT-100",
+                "CONT-101",
+                "CONT-200",
+                "CONT-201",
+                "CONT-300",
+                "CVXQP1_L",
+                "CVXQP1_M",
+                "CVXQP1_S",
+                "CVXQP2_L",
+                "CVXQP2_M",
+                "CVXQP2_S",
+                "CVXQP3_L",
+                "CVXQP3_M",
+                "CVXQP3_S",
+                "DPKLO1",
+                "DTOC3",
+                "DUAL1",
+                "DUAL2",
+                "DUAL3",
+                "DUAL4",
+                "DUALC1",
+                "DUALC2",
+                "DUALC5",
+                "DUALC8",
+                "EXDATA",
+                "GENHS28",
+                "GOULDQP2",
+                "GOULDQP3",
+                "HS118",
+                "HS21",
+                "HS268",
+                "HS35",
+                "HS35MOD",
+                "HS51",
+                "HS52",
+                "HS53",
+                "HS76",
+                "HUES-MOD",
+                "HUESTIS",
+                "KSIP",
+                "LASER",
+                "LISWET1",
+                "LISWET10",
+                "LISWET11",
+                "LISWET12",
+                "LISWET2",
+                "LISWET3",
+                "LISWET4",
+                "LISWET5",
+                "LISWET6",
+                "LISWET7",
+                "LISWET8",
+                "LISWET9",
+                "LOTSCHD",
+                "MOSARQP1",
+                "MOSARQP2",
+                "POWELL20",
+                "PRIMAL1",
+                "PRIMAL2",
+                "PRIMAL3",
+                "PRIMAL4",
+                "PRIMALC1",
+                "PRIMALC2",
+                "PRIMALC5",
+                "PRIMALC8",
+                "Q25FV47",
+                "QADLITTL",
+                "QAFIRO",
+                "QBANDM",
+                "QBEACONF",
+                "QBORE3D",
+                "QBRANDY",
+                "QCAPRI",
+                "QE226",
+                "QETAMACR",
+                "QFFFFF80",
+                "QFORPLAN",
+                "QGFRDXPN",
+                "QGROW15",
+                "QGROW22",
+                "QGROW7",
+                "QISRAEL",
+                "QPCBLEND",
+                "QPCBOEI1",
+                "QPCBOEI2",
+                "QPCSTAIR",
+                "QPILOTNO",
+                "QPTEST",
+                "QRECIPE",
+                "QSC205",
+                "QSCAGR25",
+                "QSCAGR7",
+                "QSCFXM1",
+                "QSCFXM2",
+                "QSCFXM3",
+                "QSCORPIO",
+                "QSCRS8",
+                "QSCSD1",
+                "QSCSD6",
+                "QSCSD8",
+                "QSCTAP1",
+                "QSCTAP2",
+                "QSCTAP3",
+                "QSEBA",
+                "QSHARE1B",
+                "QSHARE2B",
+                "QSHELL",
+                "QSHIP04L",
+                "QSHIP04S",
+                "QSHIP08L",
+                "QSHIP08S",
+                "QSHIP12L",
+                "QSHIP12S",
+                "QSIERRA",
+                "QSTAIR",
+                "QSTANDAT",
+                "S268",
+                "STADAT1",
+                "STADAT2",
+                "STADAT3",
+                "STCQP1",
+                "STCQP2",
+                "TAME",
+                "UBH1",
+                "VALUES",
+                "YAO",
+                "ZECEVIC2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "5d49f55f98f0",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3062.3430000000003,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706983424,
+            "available_bytes": 425423777792,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "qp_qplib_cpo3_1e-8",
+        "created_at_utc": "2026-12-12T21:39:12.081704+00:00",
+        "config": {
+          "name": "qp_qplib_cpo3_1e-8",
+          "datasets": [
+            {
+              "id": "qplib",
+              "name": "qplib",
+              "dataset_options": {
+                "subset": "all",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "10034",
+                "10038",
+                "8495",
+                "8500",
+                "8515",
+                "8547",
+                "8559",
+                "8567",
+                "8602",
+                "8616",
+                "8785",
+                "8790",
+                "8792",
+                "8845",
+                "8906",
+                "8938",
+                "8991",
+                "9002",
+                "9008"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "962ed9c5203f",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3129.9409999999993,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707020288,
+            "available_bytes": 425421918208,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "qp_qplib_cpo3bp_1e-8_10034",
+        "created_at_utc": "2026-12-13T18:24:30.667737+00:00",
+        "config": {
+          "name": "qp_qplib_cpo3bp_1e-8_10034",
+          "datasets": [
+            {
+              "id": "qplib",
+              "name": "qplib",
+              "dataset_options": {
+                "subset": "all",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "10034"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "713aec5d5a9a",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3113.64,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706991616,
+            "available_bytes": 425425661952,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "qp_qplib_cpo3bp_1e-8_10034",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "b81237b4d23da24566bf1be9b8602e442eaecdafddd0c23a4feeaaf1b18e4797",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_qp",
+            "shard": "qp_qplib_cpo3_1e-8",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "e8e6123cf600f36b0279030ebc2c8b2e4c016ab62941d75cdbcadd8f15a17608"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of qplib/10034 (shard qp_qplib_cpo3_1e-8)"
+        }
+      },
+      {
+        "run_id": "qp_qplib_cpo3bp_1e-8_10038",
+        "created_at_utc": "2026-12-13T18:24:32.365622+00:00",
+        "config": {
+          "name": "qp_qplib_cpo3bp_1e-8_10038",
+          "datasets": [
+            {
+              "id": "qplib",
+              "name": "qplib",
+              "dataset_options": {
+                "subset": "all",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "10038"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "cc096b851232",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3049.9959999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 180491988992,
+            "available_bytes": 180209754112,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "qp_qplib_cpo3bp_1e-8_10038",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "f4fc2cdfbbdb56387397880deb9728f37e36cfb00711e9bdffd950ce849e1b3b",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_qp",
+            "shard": "qp_qplib_cpo3_1e-8",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "53d4cc83c8a198bbf25b0199da4b8f284dcca4db90af61658856b32d1108412f"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of qplib/10038 (shard qp_qplib_cpo3_1e-8)"
+        }
+      },
+      {
+        "run_id": "qp_qplib_cpo3bp_1e-8_8547",
+        "created_at_utc": "2026-12-13T18:24:33.148769+00:00",
+        "config": {
+          "name": "qp_qplib_cpo3bp_1e-8_8547",
+          "datasets": [
+            {
+              "id": "qplib",
+              "name": "qplib",
+              "dataset_options": {
+                "subset": "all",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "8547"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "cee6d43fd4df",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3094.752999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707016192,
+            "available_bytes": 425425870848,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "qp_qplib_cpo3bp_1e-8_8547",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "ced14d005efedbdd3d9371bcd9156e5f3dc3a84348385d7445aea371373a143c",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_qp",
+            "shard": "qp_qplib_cpo3_1e-8",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "2a382146bb2acad595994414a6be3475a724b22d3b598d27372fc0829573ebed"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of qplib/8547 (shard qp_qplib_cpo3_1e-8)"
+        }
+      },
+      {
+        "run_id": "qp_qplib_cpo3bp_1e-8_9002",
+        "created_at_utc": "2026-12-13T18:24:33.987333+00:00",
+        "config": {
+          "name": "qp_qplib_cpo3bp_1e-8_9002",
+          "datasets": [
+            {
+              "id": "qplib",
+              "name": "qplib",
+              "dataset_options": {
+                "subset": "all",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "9002"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "5107ac1f3602",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.9959999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 353621704704,
+            "available_bytes": 353341362176,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "qp_qplib_cpo3bp_1e-8_9002",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "d9c2bb9cbc8d4ef3069f324ca6756103105dc6d7159b7a357c799a0305adc22c",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_qp",
+            "shard": "qp_qplib_cpo3_1e-8",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "f6ab691763754cc9d08411ff71f353de5d2ee6b1256b47f64ac935c863f8fc3e"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of qplib/9002 (shard qp_qplib_cpo3_1e-8)"
+        }
       }
     ],
     "selections": [
@@ -18843,6 +19717,274 @@
         ],
         "solvers": [
           "cpo3_1e-6"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "maros_meszaros",
+            "name": "maros_meszaros",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "AUG2D",
+              "AUG2DC",
+              "AUG2DCQP",
+              "AUG2DQP",
+              "AUG3D",
+              "AUG3DC",
+              "AUG3DCQP",
+              "AUG3DQP",
+              "BOYD1",
+              "BOYD2",
+              "CONT-050",
+              "CONT-100",
+              "CONT-101",
+              "CONT-200",
+              "CONT-201",
+              "CONT-300",
+              "CVXQP1_L",
+              "CVXQP1_M",
+              "CVXQP1_S",
+              "CVXQP2_L",
+              "CVXQP2_M",
+              "CVXQP2_S",
+              "CVXQP3_L",
+              "CVXQP3_M",
+              "CVXQP3_S",
+              "DPKLO1",
+              "DTOC3",
+              "DUAL1",
+              "DUAL2",
+              "DUAL3",
+              "DUAL4",
+              "DUALC1",
+              "DUALC2",
+              "DUALC5",
+              "DUALC8",
+              "EXDATA",
+              "GENHS28",
+              "GOULDQP2",
+              "GOULDQP3",
+              "HS118",
+              "HS21",
+              "HS268",
+              "HS35",
+              "HS35MOD",
+              "HS51",
+              "HS52",
+              "HS53",
+              "HS76",
+              "HUES-MOD",
+              "HUESTIS",
+              "KSIP",
+              "LASER",
+              "LISWET1",
+              "LISWET10",
+              "LISWET11",
+              "LISWET12",
+              "LISWET2",
+              "LISWET3",
+              "LISWET4",
+              "LISWET5",
+              "LISWET6",
+              "LISWET7",
+              "LISWET8",
+              "LISWET9",
+              "LOTSCHD",
+              "MOSARQP1",
+              "MOSARQP2",
+              "POWELL20",
+              "PRIMAL1",
+              "PRIMAL2",
+              "PRIMAL3",
+              "PRIMAL4",
+              "PRIMALC1",
+              "PRIMALC2",
+              "PRIMALC5",
+              "PRIMALC8",
+              "Q25FV47",
+              "QADLITTL",
+              "QAFIRO",
+              "QBANDM",
+              "QBEACONF",
+              "QBORE3D",
+              "QBRANDY",
+              "QCAPRI",
+              "QE226",
+              "QETAMACR",
+              "QFFFFF80",
+              "QFORPLAN",
+              "QGFRDXPN",
+              "QGROW15",
+              "QGROW22",
+              "QGROW7",
+              "QISRAEL",
+              "QPCBLEND",
+              "QPCBOEI1",
+              "QPCBOEI2",
+              "QPCSTAIR",
+              "QPILOTNO",
+              "QPTEST",
+              "QRECIPE",
+              "QSC205",
+              "QSCAGR25",
+              "QSCAGR7",
+              "QSCFXM1",
+              "QSCFXM2",
+              "QSCFXM3",
+              "QSCORPIO",
+              "QSCRS8",
+              "QSCSD1",
+              "QSCSD6",
+              "QSCSD8",
+              "QSCTAP1",
+              "QSCTAP2",
+              "QSCTAP3",
+              "QSEBA",
+              "QSHARE1B",
+              "QSHARE2B",
+              "QSHELL",
+              "QSHIP04L",
+              "QSHIP04S",
+              "QSHIP08L",
+              "QSHIP08S",
+              "QSHIP12L",
+              "QSHIP12S",
+              "QSIERRA",
+              "QSTAIR",
+              "QSTANDAT",
+              "S268",
+              "STADAT1",
+              "STADAT2",
+              "STADAT3",
+              "STCQP1",
+              "STCQP2",
+              "TAME",
+              "UBH1",
+              "VALUES",
+              "YAO",
+              "ZECEVIC2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "qplib",
+            "name": "qplib",
+            "dataset_options": {
+              "subset": "all",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "10034",
+              "10038",
+              "8495",
+              "8500",
+              "8515",
+              "8547",
+              "8559",
+              "8567",
+              "8602",
+              "8616",
+              "8785",
+              "8790",
+              "8792",
+              "8845",
+              "8906",
+              "8938",
+              "8991",
+              "9002",
+              "9008"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "qplib",
+            "name": "qplib",
+            "dataset_options": {
+              "subset": "all",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "10034"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "qplib",
+            "name": "qplib",
+            "dataset_options": {
+              "subset": "all",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "10038"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "qplib",
+            "name": "qplib",
+            "dataset_options": {
+              "subset": "all",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "8547"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "qplib",
+            "name": "qplib",
+            "dataset_options": {
+              "subset": "all",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "9002"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
         ]
       }
     ],

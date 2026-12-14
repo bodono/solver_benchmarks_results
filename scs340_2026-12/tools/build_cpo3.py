@@ -12,8 +12,10 @@ OUT     a new (or empty) directory; the stage is written there and nowhere else.
         assembly_cpo3.json, which tools/check_folder.py then reports). Without it a launch that is not ready stops
         the build before anything is written.
 
-The build (profiles_340f/work, assembled 2026-12-12T03:14:46Z) is read, never changed. cpo3 ran in five launches
-(campaign scs340_cpo3, 45 shards: qp 4, Netlib infeasible 3, lp 14, Mittelmann 12 + 12); a launch is ready when its log
+The build (profiles_340f/work, assembled 2026-12-12T03:14:46Z) is read, never changed. cpo3 ran in nine launches
+(campaign scs340_cpo3, 68 shards: those of 2026-12-11, qp 4, Netlib infeasible 3, lp 14, Mittelmann 12 + 12, and at
+its defaults with max_iters 200 qp 2, Netlib infeasible 2, lp 7, Mittelmann 12); 27 rows of the max_iters 200 series
+are from a re-run on cpo3-org/cpo3#32 (campaign scs340_cpo3_patch; step B2, the splice); a launch is ready when its log
 has a DONE marker, its check passed (driver/CHECKED_<launch>), its checked shards are in results/scs340_cpo3/ and its
 per-shard verification (10 x the shard's tag, promote) is in results_verified/scs340_cpo3/ with
 verify_summary_<launch>.json naming the sha256 of exactly those raw rows.
@@ -25,6 +27,8 @@ Steps, each checked (exit 1 on anything unexpected):
      were) must have the container record the launch check requires (host.txt with at least one container block; its
      raw files' sha256 are recorded) and gets an explicit failure row (worker_error, metadata.added_by
      tools/build_cpo3.py) in stage/<family>/_added/, as the build did for Clarabel's.
+  B2 (the end of A) the splice, splice/<family>__<series>/: the 27 re-run rows replace the rows they re-ran, under the
+     series id and with metadata.splice (make_readme_figs.splice); B merges the kept shards and the re-run rows.
   B  merged/<family> = derive.merge_runs([the build's merged/<family>, cpo3's shards, _added]) for qp, lp, lpbig and
      infeas. The build's rows come first and byte for byte; every cpo3 series has one row per problem of the family.
   C  verified/<family>_<target> = derive.kkt_verify(merged/<family>, tol=10 x target, promote=True), the build's 11
@@ -35,9 +39,10 @@ Steps, each checked (exit 1 on anything unexpected):
      the one cpo3 series that figure shows (CPO3_DRAW); stops unless the build's part is byte for byte and every
      problem's size is unchanged.
   D  fig/, fig_cpu/, fig_lp354/: the build's figure calls (run_all.sh, through mkfig.py and make_figures.py of
-     harness a3343b36, every call with --solved-panel), with cpo3 no longer excluded. cpo3 is shown from its 1e-6 run
-     on the optimality figures (`--use-run cpo3=1e-6`) and from its run at each target on the Netlib infeasible
-     figures. SDP and SDPLIB-infeasible plots read the build's figure inputs (cpo3 has no PSD cone and did not run
+     harness a3343b36, every call with --solved-panel), with cpo3 no longer excluded. cpo3 is shown from its run at
+     its defaults with max_iters 200 on the optimality figures (`--use-run <family>:cpo3=1e-8`), and on the Netlib
+     infeasible figures from cpo3_inf4_1e-8 at 1e-4, cpo3_inf6_1e-8 at 1e-6 and cpo3_1e-8 at 1e-8. SDP and
+     SDPLIB-infeasible plots read the build's figure inputs (cpo3 has no PSD cone and did not run
      there). The docs set (fig_docs) is not drawn here: the SCS documentation keeps the build's figures, without
      cpo3.
   E  every row of every geomean_summary.csv and verification_summary.csv of the three sets that is not cpo3's equals
@@ -63,12 +68,16 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import make_readme_figs as mrf  # noqa: E402
 
 HOME = Path.home()
 T = HOME / "scs33_tools"
 WORK = T / "profiles_340f" / "work"     # the final build, read only (assembled 2026-12-12T03:14:46Z)
 MKFIG = T / "profiles_340f" / "mkfig.py"                    # the build's wrapper (archive: build_tools/mkfig.py)
 MKFIG_SHA256 = "f6a598f10b87a14b1ea5c311e9e103e106d23447e8333559861d64a309a87432"
+# the wrapper every figure call runs (labels, colours, no highlight; it runs MKFIG, the same file): the folder's own
+WRAPPER = Path(__file__).resolve().parent / "mkfig_readme.py"
 RUN_ALL_SHA256 = "5bb3031a0de9b097e3a8034408489a853f87419c221490f5ec654b5f440604f5"   # the flags below are its
 # make_figures.py of harness a3343b36, beside mkfig.py (mkfig.py pins it too; archive: build_tools/harness_a3343b36/)
 MAKE_FIGURES = MKFIG.parent / "harness_a3343b36" / "make_figures.py"
@@ -79,9 +88,11 @@ C3 = T / "cpo3_340"
 CAMPAIGN = "scs340_cpo3"
 C3_RAW = C3 / "results" / CAMPAIGN
 C3_VER = C3 / "results_verified" / CAMPAIGN
+C3P = C3 / "patch_2026-12-13"            # the re-run's tooling directory (campaign scs340_cpo3_patch)
 CPO3_REF = "3d20e201e08717ef5784152f85bbc907723af59f"
 CPO3_THREADS = 1
-LAUNCHES = ["c3_qp", "c3_infeas", "c3_lp", "c3_mitt_6", "c3_mitt_4"]
+LAUNCHES = ["c3_qp", "c3_infeas", "c3_lp", "c3_mitt_6", "c3_mitt_4", "c3_d200_qp", "c3_d200_infeas", "c3_d200_lp",
+            "c3_d200_mitt"]
 
 FAMDS = {"qp": ["maros_meszaros", "qplib"], "lp": ["netlib", "kennington", "miplib_relax"],
          "lpbig": ["mittelmann0", "mittelmann1", "mittelmann2"], "infeas": ["netlib_infeasible"]}
@@ -89,17 +100,20 @@ TARGETS = {"qp": ["1e-4", "1e-5", "1e-6"], "lp": ["1e-4", "1e-5", "1e-6"], "lpbi
            "infeas": ["1e-4", "1e-6", "1e-8"]}
 NPROB = {"qp": 157, "lp": 354, "lpbig": 37, "infeas": 29}
 LIMIT = {"qp": 300.0, "lp": 300.0, "lpbig": 1800.0, "infeas": 300.0}
-# cpo3's tags per family: Clarabel's interior-point series (spec/coverage.txt of the run)
-SERIES = {"qp": ["cpo3_1e-4", "cpo3_1e-6"], "lp": ["cpo3_1e-4", "cpo3_1e-6"], "lpbig": ["cpo3_1e-4", "cpo3_1e-6"],
-          "infeas": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"]}
+# cpo3's series per family: at 1e-4 and 1e-6 and at its defaults with max_iters 200 (cpo3_1e-8); on Netlib infeasible
+# also the defaults run with tol_infeas_abs 1e-4 and 1e-6
+SERIES = {"qp": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"], "lp": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"],
+          "lpbig": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"],
+          "infeas": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8", "cpo3_inf4_1e-8", "cpo3_inf6_1e-8"]}
 ADDED_BY = "tools/build_cpo3.py"
 OOM_ERROR = ("out of memory: shard {shard} has no row (cpo3's 64 GiB cpo3_cpu container ran out of memory on this "
              "problem); counted as a failure, like the build's out-of-memory rows")
 
 # run_all.sh's run choices (lines 52-72), cpo3 no longer excluded (NOQ); CPO3_DRAW names the cpo3 run each figure shows.
-# Optimality figures (QP, LP, Mittelmann, SDP at every target): run_all.sh's OPT (lines 59-60), plus cpo3's 1e-6 run.
+# Optimality figures (QP, LP, Mittelmann, SDP at every target): run_all.sh's OPT (lines 59-60); cpo3's flags from
+# make_readme_figs.cpo3_flags
 OPT = ["--use-run", "clarabel=1e-8", "--use-run", "piqp_dflt=1e-8", "--use-run", "highs=1e-7", "--use-run", "sdpa=1e-7",
-       "--use-run", "cvxopt_dflt=1e-6", "--use-run", "cuopt_barrier=1e-4", "--use-run", "cpo3=1e-6"]
+       "--use-run", "cvxopt_dflt=1e-6", "--use-run", "cuopt_barrier=1e-4"]
 # Netlib infeasible (lines 63-65): cpo3 needs no flag, its run at each target is native there (CPO3_DRAW).
 INF_1e4 = ["--use-run", "clarabel=1e-8", "--use-run", "piqp_dflt=1e-8", "--use-run", "highs=1e-7"]
 INF_1e6 = ["--use-run", "clarabel=1e-8", "--use-run", "piqp_dflt_inf6=1e-8", "--use-run", "highs=1e-7"]
@@ -110,22 +124,29 @@ INFSDP = ["--use-run", "clarabel=1e-8", "--use-run", "sdpa=1e-7", "--use-run", "
 # line 69 without --exclude-solver cpo3
 NOQ = ["--exclude-solver", "qtqp_mkl", "--exclude-solver", "qtqp_cudss", "--exclude-solver", "qpo3"]
 SOLVED = ["--solved-panel"]                                 # line 72: every call
+# the results repository's figure rules: no SCS 3.3.2 and no cuOpt concurrent series (the tables keep both), neutral
+# styling, the build's labels; cpo3's certificate series labelled as PIQP's are, each passed as --series-label only for
+# a base that cpo3_flags gives --series-as for
+TABLE_ONLY = ["--exclude-solver", "scs332_cpu", "--exclude-solver", "scs332_cudss", "--exclude-solver", "cuopt"]
+TABLE_ONLY_BASES = {"scs332_cpu", "scs332_cudss", "cuopt"}
+STYLE = ["--neutral", "--build-labels"]
+LABELS = {"cpo3_inf4": "cpo3, inf tol 1e-4", "cpo3_inf6": "cpo3, inf tol 1e-6"}
 # fig_cpu/ (lines 116-117)
 CPU_ONLY = ["--exclude-solver", "scs333_cudss", "--exclude-solver", "scs332_cudss", "--exclude-solver", "cuopt",
             "--exclude-solver", "cuopt_pdlp", "--exclude-solver", "cuopt_barrier"]
-# The cpo3 series each figure input holds and each figure shows, {(family, target): source series}. cpo3 has no run at
-# its defaults. On the optimality figures it is shown from its 1e-6 run, the tightest it has (at least as tight as every
-# optimality target, as the run rule asks of interior-point solvers); on the Netlib infeasible figures from its run at
-# the target, whose certificate settings are the tighter of the target and cpo3's default, per knob.
-CPO3_DRAW = {**{(f, t): "cpo3_1e-6" for f in ("qp", "lp", "lpbig") for t in TARGETS[f]},
-             **{("infeas", t): f"cpo3_{t}" for t in TARGETS["infeas"]}}
+# The cpo3 series each figure input holds and each figure shows, {(family, target): source series}: cpo3 at its defaults
+# with max_iters 200, as Clarabel's; on Netlib infeasible its certificate variants at the tighter of target and default
+CPO3_DRAW = mrf.CPO3_DRAW
 
 # Copied from the build's build.py (sha256 e52b46b58aaa0748d278dbef4461fc5fe2df9c87401b4cf97600c6c6ebc476d5, lines
-# 261-270; importing it is unsafe: it has a home/work guard and a preflight). The bases each figure set excludes, the
-# families of the sets that draw only some, and when a row sizes its problem.
-SET_EXCLUDE = {"fig": frozenset(), "fig_cpu": frozenset({"scs333_cudss", "scs332_cudss", "cuopt", "cuopt_pdlp",
-                                                         "cuopt_barrier"}),
-               "fig_docs": frozenset({"scs332_cpu", "scs332_cudss", "cuopt"}), "fig_lp354": frozenset()}
+# 261-270; importing it is unsafe: it has a home/work guard and a preflight). The bases each figure set excludes (here
+# every set also leaves out SCS 3.3.2 and cuOpt's concurrent mode, TABLE_ONLY), the families of the sets that draw only
+# some, and when a row sizes its problem.
+SET_EXCLUDE = {"fig": frozenset({"scs332_cpu", "scs332_cudss", "cuopt"}),
+               "fig_cpu": frozenset({"scs332_cpu", "scs332_cudss", "cuopt", "scs333_cudss", "cuopt_pdlp",
+                                     "cuopt_barrier"}),
+               "fig_docs": frozenset({"scs332_cpu", "scs332_cudss", "cuopt"}),
+               "fig_lp354": frozenset({"scs332_cpu", "scs332_cudss", "cuopt"})}
 SET_FAMILIES = {"fig_lp354": ("lp",)}          # the other sets draw every family
 FIG_SETS = ("fig", "fig_cpu", "fig_lp354")     # the sets this stage draws (fig_docs stays the build's)
 
@@ -220,7 +241,7 @@ def launch_state(launch: str) -> tuple:
 
 
 def read_launches(partial: bool, rep: dict) -> dict:
-    """{family: [shard spec, ...]} of the ready launches; stops unless all five are ready or --partial."""
+    """{family: [shard spec, ...]} of the ready launches; stops unless all nine are ready or --partial."""
     ready, missing = {}, {}
     for launch in LAUNCHES:
         spec, why = launch_state(launch)
@@ -251,7 +272,8 @@ def read_launches(partial: bool, rep: dict) -> dict:
 def check_rows(fam: str, shard: dict, rs: list) -> None:
     bad = []
     tag = tag_of(shard["tol"])
-    if shard["solver_id"] != f"cpo3_{tag}" or shard["solver_id"] not in SERIES[fam]:
+    if (shard["solver_id"] not in (f"cpo3_{tag}", f"cpo3_inf4_{tag}", f"cpo3_inf6_{tag}")
+            or shard["solver_id"] not in SERIES[fam]):
         bad.append(f"solver id {shard['solver_id']} at tag {tag}")
     if float(shard["time_limit_secs"]) != LIMIT[fam]:
         bad.append(f"time limit {shard['time_limit_secs']}")
@@ -274,9 +296,11 @@ def check_rows(fam: str, shard: dict, rs: list) -> None:
 
 
 def stage_cpo3(by_fam: dict, out: Path, rep: dict) -> dict:
-    """{family: [run dirs of cpo3]} (shards, then _added), each checked."""
+    """{family: [run dirs of cpo3]} (shards, then _added), each checked; then the splice (splice_stage)."""
     dirs: dict = {f: [] for f in FAMDS}
     rep["sources"], rep["added_rows"] = [], []
+    sid_of: dict = {}                                          # run dir -> the shard's solver id
+    added_of: dict = {}                                        # family -> its added rows
     for fam, shards in by_fam.items():
         added = []
         for s in sorted(shards, key=lambda s: (LAUNCHES.index(s["launch"]), s["name"])):
@@ -294,7 +318,7 @@ def stage_cpo3(by_fam: dict, out: Path, rep: dict) -> dict:
                               "run_id": "build_cpo3_added", "status": "worker_error", "run_time_seconds": None,
                               "objective_value": None, "kkt": None, "error": OOM_ERROR.format(shard=s["name"]),
                               "metadata": {"added_by": ADDED_BY}})
-                rep["sources"].append({"launch": s["launch"], "shard": s["name"], "family": fam,
+                rep["sources"].append({"campaign": CAMPAIGN, "launch": s["launch"], "shard": s["name"], "family": fam,
                                        "solver_id": s["solver_id"], "rows": 0, "out_of_memory": prob,
                                        "run_dir": str(raw),
                                        "sha256": {f: sha256(raw / f) for f in
@@ -304,12 +328,14 @@ def stage_cpo3(by_fam: dict, out: Path, rep: dict) -> dict:
             check_rows(fam, s, rs)
             ver = C3_VER / s["name"]
             rep["sources"].append({
-                "launch": s["launch"], "shard": s["name"], "family": fam, "solver_id": s["solver_id"],
+                "campaign": CAMPAIGN, "launch": s["launch"], "shard": s["name"], "family": fam,
+                "solver_id": s["solver_id"],
                 "rows": len(rs), "run_dir": str(raw),
                 "sha256": {f: sha256(raw / f) for f in ("results.jsonl", "manifest.json", "host.txt", "events.jsonl")
                            if (raw / f).is_file()},
                 "verified_dir": str(ver), "verified_results_sha256": sha256(ver / "results.jsonl")})
             dirs[fam].append(raw)
+            sid_of[raw] = s["solver_id"]
         if added:
             d = out / "stage" / fam / "_added"
             d.mkdir(parents=True)
@@ -317,7 +343,58 @@ def stage_cpo3(by_fam: dict, out: Path, rep: dict) -> dict:
             dirs[fam].append(d)
             rep["added_rows"] += [{"family": fam, **{k: r[k] for k in ("dataset", "problem", "solver_id", "status",
                                                                      "error")}} for r in added]
+        added_of[fam] = added
+    splice_stage(dirs, sid_of, added_of, out, rep)
     return dirs
+
+
+def splice_stage(dirs: dict, sid_of: dict, added_of: dict, out: Path, rep: dict) -> None:
+    """The splice (make_readme_figs.splice, the approved code): for each spliced series, out/splice/<fam>__<series>/
+    gets orig_merged/ (derive.merge_runs of the series' shards and its added rows, _added/), _kept/<shard>/ (a shard
+    without its replaced rows), _spliced/<re-run shard>/ (the re-run row under the series id, with metadata.splice) and
+    merged/. In dirs, each shard with a _kept/ copy is replaced by it and every _spliced/ shard is appended. The re-run
+    shards are recorded in rep["sources"] (campaign scs340_cpo3_patch, with the shard each replaces) and the 27 rows in
+    rep["splice"] (no paths)."""
+    from solver_benchmarks.analysis import derive          # main() checked that it is the build's harness
+    rep["splice"] = []
+    for (fam, series), sp in sorted(mrf.SP.items()):
+        if not dirs.get(fam):
+            continue
+        d = out / "splice" / f"{fam}__{series}"
+        those = [x for x in dirs[fam] if sid_of.get(x) == series]
+        mine = [r for r in added_of.get(fam, []) if r["solver_id"] == series]
+        if mine:
+            (d / "_added").mkdir(parents=True)
+            (d / "_added" / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in mine))
+            those.append(d / "_added")
+        res = derive.merge_runs(those, d / "orig_merged")
+        ok(res["duplicate_keys"] == 0 and not res["mixed_forms"] and not res.get("skipped_lines")
+           and res["rows"] == NPROB[fam],
+           f"B2 splice/{fam}__{series}: the series' own rows merged, one per problem of the family's {NPROB[fam]}",
+           f"{res['rows']} rows from {res['sources']} sources")
+        mrf.report.setdefault("stage", {})[f"{fam}__{series}"] = {}
+        mrf.splice(derive, d, those, sp, series, fam)
+        kept = {p.name: p for p in (d / "_kept").iterdir() if p.is_dir()} if (d / "_kept").is_dir() else {}
+        dirs[fam] = [kept.get(x.name, x) if x in those else x for x in dirs[fam]]
+        dirs[fam] += sorted(p for p in (d / "_spliced").iterdir() if p.is_dir())
+        for k, rec in sorted(sp.items(), key=lambda kv: kv[1]["shard"]):
+            raw = C3P / "results" / mrf.CPO3_SPLICE["campaign"] / rec["shard"]
+            ver = C3P / "results_verified" / "v1e-7" / mrf.CPO3_SPLICE["campaign"] / rec["shard"]
+            rep["sources"].append({
+                "campaign": mrf.CPO3_SPLICE["campaign"], "launch": rec["launch"], "shard": rec["shard"],
+                "family": fam, "solver_id": rec["sid"], "rows": 1, "run_dir": str(raw),
+                "sha256": {f: sha256(raw / f) for f in ("results.jsonl", "manifest.json", "host.txt", "events.jsonl")
+                           if (raw / f).is_file()},
+                "verified_dir": str(ver), "verified_results_sha256": sha256(ver / "results.jsonl"),
+                "replaces": rec["replaces"]["shard"]})
+            rep["splice"].append({"family": fam, "dataset": k[0], "problem": k[1], "series": series,
+                                  "rerun_shard": rec["shard"], "original_shard": rec["replaces"]["shard"],
+                                  "rerun_status": rec["row"]["status"], "original_status": rec["replaces"]["status"],
+                                  "rerun_raw_sha256": rec["row"]["metadata"]["splice"]["raw_sha256"],
+                                  "original_raw_sha256": rec["replaces"]["raw_sha256"]})
+        print(f"step B2: splice/{fam}__{series}: {len(sp)} re-run rows put in place", flush=True)
+    ok(len(rep["splice"]) == mrf.CPO3_SPLICE["rows"],
+       f"B2 splice: the {mrf.CPO3_SPLICE['rows']} re-run rows put in place", f"{len(rep['splice'])} rows")
 
 
 # --- step B: merge -------------------------------------------------------------------------------------------------
@@ -343,7 +420,17 @@ def merge(derive, dirs: dict, out: Path, rep: dict, partial: bool) -> None:
         ok(all(r["solver_id"].startswith("cpo3_") for r in c3) and not bad and len(c3) == sum(map(len, per.values())),
            f"B merged/{fam}: cpo3 series {sorted(per)} each one row per problem of the family's {NPROB[fam]}",
            f"series without exactly the family's problems: {bad}")
-        rep["merged"][fam] = {"rows": len(new), "build_rows": len(old), "cpo3_rows": len(c3),
+        n_spliced = 0
+        for (sfam, series), sp in sorted(mrf.SP.items()):
+            if sfam != fam or not dirs[fam]:
+                continue
+            here = {(r["dataset"], str(r["problem"])): x for x, r in zip(new[len(old):], c3) if r["solver_id"] == series}
+            there = {(json.loads(x)["dataset"], str(json.loads(x)["problem"])): x
+                     for x in lines(out / "splice" / f"{fam}__{series}" / "merged" / "results.jsonl")}
+            ok(here == there, f"B merged/{fam}: {series}'s lines equal those of splice/{fam}__{series}/merged "
+               f"({len(sp)} re-run rows in place)", f"{len(here)} lines, {len(there)} in the splice")
+            n_spliced += sum(1 for r in c3 if r["solver_id"] == series and "splice" in (r.get("metadata") or {}))
+        rep["merged"][fam] = {"rows": len(new), "build_rows": len(old), "cpo3_rows": len(c3), "spliced": n_spliced,
                               "cpo3_series": {s: len(p) for s, p in sorted(per.items())},
                               "build_merged_sha256": sha256(base / "results.jsonl"),
                               "sha256": sha256(out / "merged" / fam / "results.jsonl")}
@@ -351,6 +438,11 @@ def merge(derive, dirs: dict, out: Path, rep: dict, partial: bool) -> None:
 
 
 # --- step C: verify ------------------------------------------------------------------------------------------------
+
+# the re-run's own per-shard verified copies at 10 x target (C3P/results_verified/<dir>/scs340_cpo3_patch/); none at
+# 1e-5 (no copy at 1e-4)
+RERUN_VER = {"1e-4": "v1e-3", "1e-6": "v1e-5", "1e-8": "v1e-7"}
+
 
 def is_added(r: dict) -> bool:
     return (r.get("metadata") or {}).get("added_by") == ADDED_BY
@@ -397,7 +489,26 @@ def verify(derive, by_fam: dict, out: Path, rep: dict) -> None:
             if n_own:
                 ok(not mismatch and compared == n_own,
                    f"C verified/{name}: every cpo3_{t} row has the status the per-shard verification gave it (same "
-                   f"tolerance)", f"{compared} of {n_own} rows" + ("; " + "; ".join(mismatch[:3]) if mismatch else ""))
+                   f"tolerance; of the max_iters 200 series this covers cpo3_1e-8 at infeas 1e-8 only)",
+                   f"{compared} of {n_own} rows" + ("; " + "; ".join(mismatch[:3]) if mismatch else ""))
+            vdir = RERUN_VER.get(t)
+            sp_fam = {(series, k): rec for (sfam, series), sp in mrf.SP.items() if sfam == fam for k, rec in sp.items()}
+            if vdir and sp_fam:
+                got = {(r["solver_id"], (r["dataset"], str(r["problem"]))): r["status"] for r in c3
+                       if "splice" in (r.get("metadata") or {})}
+                bad_sp, n_sp = [], 0
+                for (series, k), rec in sorted(sp_fam.items()):
+                    pv = [r for r in rows(C3P / "results_verified" / vdir / mrf.CPO3_SPLICE["campaign"] / rec["shard"]
+                                          / "results.jsonl") if (r["dataset"], str(r["problem"])) == k]
+                    if len(pv) != 1 or got.get((series, k)) != pv[0]["status"]:
+                        bad_sp.append(f"{series} {k[1]}: {got.get((series, k))} here, "
+                                      f"{pv[0]['status'] if len(pv) == 1 else f'{len(pv)} rows'} in {vdir}")
+                    else:
+                        n_sp += 1
+                ok(not bad_sp and set(got) == set(sp_fam),
+                   f"C-splice {name}: the spliced rows' statuses equal the re-run's own verified copy at 10 x {t}",
+                   f"{n_sp} compared" + ("; " + "; ".join(bad_sp[:3]) if bad_sp else "")
+                   + (f"; spliced rows here {len(got)}, want {len(sp_fam)}" if set(got) != set(sp_fam) else ""))
             if added.get(fam) or got_added:
                 ok(got_added == added.get(fam, set()) and not bad_added,
                    f"C verified/{name}: the added out-of-memory rows, and only they, are there, each still worker_error",
@@ -439,9 +550,9 @@ def problem_sizes(rs: list, exclude: frozenset) -> dict:
 def figure_inputs(by_fam: dict, out: Path, rep: dict) -> None:
     """out/figin/<fam>_<T>/ for the families cpo3 ran on: the bytes of the build's figin/<fam>_<T>/results.jsonl,
     then, verbatim, every line of out/verified/<fam>_<T> of the series CPO3_DRAW names (one per problem); the build's
-    manifest.json; figin.json with the build's fields plus series.cpo3 and built_on. Everything is checked before
-    anything is written: nothing is written unless every input passes. (Only a --partial test build can lack a
-    family's launches; that family's figures then read the build's figure input.)"""
+    manifest.json; figin.json with the build's fields plus series.<base> (cpo3, cpo3_inf4 or cpo3_inf6) and built_on.
+    Everything is checked before anything is written: nothing is written unless every input passes. (Only a --partial
+    test build can lack a family's launches; that family's figures then read the build's figure input.)"""
     todo = []
     for (fam, t), src in sorted(CPO3_DRAW.items()):
         if not by_fam.get(fam):
@@ -467,7 +578,7 @@ def figure_inputs(by_fam: dict, out: Path, rep: dict) -> None:
            f"{len(c3)} rows, {len(probs)} problems, {len(universe - probs)} of the build's input's problems missing")
         new = wbytes + b"\n".join(c3) + b"\n"
         new_rows = w_rows + c3_rows
-        series = sorted({r["solver_id"] for r in new_rows if r["solver_id"].rsplit("_", 1)[0] == "cpo3"})
+        series = sorted({r["solver_id"] for r in new_rows if re.fullmatch(r"cpo3(_inf\d)?_1e-\d+", r["solver_id"])})
         ok(series == [src], f"D0 figin/{k}: exactly one cpo3 series in the input, {src}", f"found {series}")
         for s in FIG_SETS:
             if fam not in SET_FAMILIES.get(s, FAMDS):
@@ -484,35 +595,51 @@ def figure_inputs(by_fam: dict, out: Path, rep: dict) -> None:
                + (f" (+{len(moved) - 5})" if len(moved) > 5 else "") if moved else f"{len(s_w)} problems compared")
         tag = src.rsplit("_", 1)[1]
         rec = dict(wrec)
-        rec["series"] = dict(wrec["series"], cpo3={"source": src, "rows": len(c3), "run": tag,
-                                                    "use_run": None if tag == t else f"cpo3={tag}"})
+        b = mrf.base_of(src)
+        entry = {"source": src, "rows": len(c3), "run": tag, "use_run": None if tag == t else f"{b}={tag}"}
+        sp = mrf.SP.get((fam, src), {})
+        if sp:
+            entry["spliced"] = {"rows": len(sp), "campaign": mrf.CPO3_SPLICE["campaign"],
+                                "cpo3_commit": mrf.CPO3_SPLICE["ref"], "cpo3_pr": mrf.CPO3_SPLICE["pr"],
+                                "problems": sorted(f"{d}/{p}" for d, p in sp),
+                                "replacing": f"rows of {src} at cpo3 {mrf.CPO3_SERIES[src]['ref'][:8]}"}
+        rec["series"] = dict(wrec["series"], **{b: entry})
         rec.update(rows=len(new_rows), results_sha256=hashlib.sha256(new).hexdigest(), source=str(vp),
                    source_sha256=sha256(vp),
                    built_on={"figin": str(wd), "results_sha256": wrec["results_sha256"]})
-        todo.append((k, wd, new, rec))
+        todo.append((k, wd, new, rec, mrf.base_of(src)))
     rep["figure_inputs"] = {}
-    for k, wd, new, rec in todo:
+    for k, wd, new, rec, b in todo:
         d = out / "figin" / k
         d.mkdir(parents=True)
         (d / "results.jsonl").write_bytes(new)
         shutil.copy2(wd / "manifest.json", d / "manifest.json")
         (d / "figin.json").write_text(json.dumps(rec, indent=1, sort_keys=True))
         rep["figure_inputs"][k] = rec
-        print(f"step D0: figin/{k}: the build's {rec['rows'] - rec['series']['cpo3']['rows']} rows + "
-              f"{rec['series']['cpo3']['rows']} of {rec['series']['cpo3']['source']}", flush=True)
+        s = rec["series"][b]
+        print(f"step D0: figin/{k}: the build's {rec['rows'] - s['rows']} rows + {s['rows']} of {s['source']}", flush=True)
 
 
 # --- step D: figures -----------------------------------------------------------------------------------------------
 
 def fig(out: Path, name: str, args: list, env: dict) -> list:
-    cmd = [sys.executable, "-B", "-P", str(MKFIG), *args]
+    cmd = [sys.executable, "-B", "-P", str(WRAPPER), *args]
     with open(out / "logs" / f"{name}.log", "w") as log:
         r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
     if r.returncode:
         tail = (out / "logs" / f"{name}.log").read_text().splitlines()[-25:]
-        die(f"mkfig {name} failed:\n" + "\n".join(tail))
+        die(f"mkfig_readme {name} failed:\n" + "\n".join(tail))
     print(f"  figures {name} -> {args[0]}", flush=True)
     return cmd[3:]
+
+
+def c3_args(fams: list, t: str) -> list:
+    """The style flags, cpo3's flags (make_readme_figs.cpo3_flags) and a --series-label for each base it maps with
+    --series-as that LABELS names."""
+    flags = mrf.cpo3_flags(fams, t)
+    bases = [flags[i + 1].split("=", 1)[0] for i, a in enumerate(flags) if a == "--series-as"]
+    labels = [x for b in bases if b in LABELS for x in ("--series-label", f"{b}={LABELS[b]}")]
+    return [*STYLE, *flags, *labels]
 
 
 def figures(out: Path, rep: dict) -> None:
@@ -534,31 +661,35 @@ def figures(out: Path, rep: dict) -> None:
         calls.append(fig(out, f"{fset}_1e-4", [str(d / "1e-4"), f"qp={V['qp_1e-4']}/qp_1e-4",
                                                 f"lp={V['lp_1e-4']}/lp_1e-4", f"lpbig={V['lpbig_1e-4']}/lpbig_1e-4",
                                                 f"sdp={WF}/sdp_1e-4", "--tol-tag", "1e-4",
-                                                *OPT, *NOQ, *SOLVED, "--no-size-lookup", "--grid",
-                                                str(d / "1e-4" / "landing_grid.png"), *extra], env))
+                                                *OPT, *NOQ, *TABLE_ONLY, *SOLVED, "--no-size-lookup", "--grid",
+                                                str(d / "1e-4" / "landing_grid.png"), *extra,
+                                                *c3_args(["qp", "lp", "lpbig", "sdp"], "1e-4")], env))
         calls.append(fig(out, f"{fset}_1e-5", [str(d / "1e-5"), f"qp={V['qp_1e-5']}/qp_1e-5",
                                                 f"lp={V['lp_1e-5']}/lp_1e-5", f"lpbig={V['lpbig_1e-5']}/lpbig_1e-5",
-                                                "--tol-tag", "1e-5", *OPT, *NOQ, *SOLVED,
+                                                "--tol-tag", "1e-5", *OPT, *NOQ, *TABLE_ONLY, *SOLVED,
                                                 "--no-size-lookup", "--grid", str(d / "1e-5" / "landing_grid_1e-5.png"),
-                                                *extra], env))
+                                                *extra, *c3_args(["qp", "lp", "lpbig"], "1e-5")], env))
         calls.append(fig(out, f"{fset}_1e-6", [str(d / "1e-6"), f"qp={V['qp_1e-6']}/qp_1e-6",
                                                 f"lp={V['lp_1e-6']}/lp_1e-6", f"sdp={WF}/sdp_1e-6", "--tol-tag", "1e-6",
-                                                *OPT, *NOQ, *SOLVED, "--no-size-lookup", *extra], env))
+                                                *OPT, *NOQ, *TABLE_ONLY, *SOLVED, "--no-size-lookup", *extra,
+                                                *c3_args(["qp", "lp", "sdp"], "1e-6")], env))
         for t in ("1e-4", "1e-6", "1e-8"):
             calls.append(fig(out, f"{fset}_infeas_{t}", [str(d / f"infeas_{t}"),
                                                           f"infeas={V[f'infeas_{t}']}/infeas_{t}", "--tol-tag", t,
-                                                          *INF[t], *NOQ, *SOLVED, "--no-size-lookup", *extra], env))
+                                                          *INF[t], *NOQ, *TABLE_ONLY, *SOLVED, "--no-size-lookup",
+                                                          *extra, *c3_args(["infeas"], t)], env))
         calls.append(fig(out, f"{fset}_infsdp_1e-4", [str(d / "infsdp_1e-4"), f"infsdp={WF}/infsdp_1e-4", "--tol-tag",
-                                                       "1e-4", *INFSDP, *NOQ, *SOLVED, "--no-size-lookup", *extra],
-                         env))
+                                                       "1e-4", *INFSDP, *NOQ, *TABLE_ONLY, *SOLVED, "--no-size-lookup",
+                                                       *extra, *c3_args(["infsdp"], "1e-4")], env))
 
     (out / "logs").mkdir(exist_ok=True)
     figset("fig", [])
     figset("fig_cpu", CPU_ONLY)
     for t in ("1e-4", "1e-5", "1e-6"):
         calls.append(fig(out, f"fig_lp354_{t}", [str(out / "fig_lp354" / t), f"lp={V[f'lp_{t}']}/lp_{t}", "--lp-all",
-                                                  "--tol-tag", t, *OPT, *NOQ, *SOLVED, "--no-size-lookup"], env))
-    rep["figure_calls"] = [["build_tools/mkfig.py" if a == str(MKFIG) else
+                                                  "--tol-tag", t, *OPT, *NOQ, *TABLE_ONLY, *SOLVED, "--no-size-lookup",
+                                                  *c3_args(["lp"], t)], env))
+    rep["figure_calls"] = [["tools/mkfig_readme.py" if a == str(WRAPPER) else
                             a.replace(str(out) + "/", "<stage>/").replace(str(WORK) + "/", "<build>/") for a in c]
                            for c in calls]
 
@@ -598,15 +729,17 @@ def compare_figin(out: Path, rep: dict) -> None:
 
 
 def compare_draw(out: Path) -> None:
-    """Every cpo3 row of every geomean_summary.csv of the three sets is cpo3_<tol> and has the source_run of the run
-    CPO3_DRAW names for its family and tolerance (the run the figure shows); none on a family cpo3 did not run on."""
+    """Every cpo3 row of every geomean_summary.csv of the three sets has the id `<base>_<target>` of the series
+    CPO3_DRAW names (base = its id without the tag) and that series' tag as source_run; none on a family cpo3 did not
+    run on."""
     for fset in FIG_SETS:
         for p in sorted((out / fset).glob("*/geomean_summary.csv")):
             got = [r for r in read_csv(p) if is_cpo3(r)]
             bad = [f"{r.get('family')} {r.get('tol')} {r.get('subset')} {r.get('solver_id')}: source_run "
                    f"{r.get('source_run')}" for r in got
-                   if (r.get("family"), r.get("tol")) not in CPO3_DRAW or r.get("solver_id") != f"cpo3_{r.get('tol')}"
-                   or r.get("source_run") != CPO3_DRAW[(r["family"], r["tol"])].rsplit("_", 1)[1]]
+                   if (r.get("family"), r.get("tol")) not in CPO3_DRAW
+                   or r["solver_id"] != f"{mrf.base_of(CPO3_DRAW[(r['family'], r['tol'])])}_{r['tol']}"
+                   or r["source_run"] != mrf.tag_of(CPO3_DRAW[(r["family"], r["tol"])])]
             ok(not bad, f"E {fset}/{p.parent.name}/geomean_summary.csv: every cpo3 row shows the run CPO3_DRAW names",
                f"{len(got)} cpo3 rows" + ("; " + "; ".join(bad[:3]) if bad else ""))
 
@@ -622,11 +755,14 @@ def compare_figures(by_fam: dict, out: Path, rep: dict) -> None:
             names = sorted(p.name for p in d.iterdir())
             ok(sorted(p.name for p in mine.iterdir()) == names, f"E {fset}/{d.name}: the build's file names")
             for csvname in ("geomean_summary.csv", "verification_summary.csv"):
-                a, b = read_csv(mine / csvname), read_csv(d / csvname)
+                a = read_csv(mine / csvname)
+                # the build's rows but those of the series these figures leave out (SCS 3.3.2, cuOpt concurrent)
+                b = [r for r in read_csv(d / csvname) if mrf.base_of(r["solver_id"]) not in TABLE_ONLY_BASES]
                 rest = [r for r in a if not is_cpo3(r)]
                 key = lambda r: json.dumps(r, sort_keys=True)  # noqa: E731
                 ok(sorted(map(key, rest)) == sorted(map(key, b)),
-                   f"E {fset}/{d.name}/{csvname}: every row that is not cpo3's equals the build's",
+                   f"E {fset}/{d.name}/{csvname}: every row that is not cpo3's equals the build's (without SCS 3.3.2 "
+                   f"and cuOpt's concurrent mode)",
                    f"{len(b)} rows; in the same order: {rest == b}")
                 fams = {r["family"] for r in a if is_cpo3(r)}
                 want = {r["family"] for r in b} & have
@@ -661,12 +797,19 @@ def main() -> int:
            "harness": {"path": str(HARNESS), "head": head, "mkfig_sha256": MKFIG_SHA256,
                        "run_all_sha256": RUN_ALL_SHA256, "make_figures_sha256": MAKE_FIGURES_SHA256,
                        "python": sys.version.split()[0]},
-           "run_choices": "run_all.sh's (lines 52-72, sha256 " + RUN_ALL_SHA256[:8] + "); cpo3 from "
-                          + "; ".join(f"{f} {t}: {s}" for (f, t), s in sorted(CPO3_DRAW.items()))
-                          + "; no cpo3 on sdp or SDPLIB infeasible (no PSD cone)",
+           "run_choices": "run_all.sh's (lines 52-72), cpo3 from its max_iters 200 run, SCS 3.3.2 and cuOpt's "
+                          "concurrent mode excluded, --neutral",
            "families": {f: {"datasets": FAMDS[f], "targets": TARGETS[f], "problems": NPROB[f], "limit": LIMIT[f],
                             "cpo3_series": SERIES[f]} for f in FAMDS}}
     by_fam = read_launches(a.partial, rep)
+    if mrf.CPO3_ROOT != C3 or mrf.CPO3_SPLICE["root"] != C3P:
+        die(f"make_readme_figs reads cpo3 from {mrf.CPO3_ROOT} and the re-run from {mrf.CPO3_SPLICE['root']}, "
+            f"not {C3} and {C3P}")
+    mrf.ADDED_BY = ADDED_BY                     # the spliced rows' metadata.splice.by
+    mrf.load_splice()
+    rep["cpo3_splice"] = {"root": str(C3P), "campaign": "scs340_cpo3_patch", "launches": ["c3_p_small", "c3_p_mitt"],
+                          "ref": mrf.CPO3_SPLICE["ref"], "pr": "cpo3-org/cpo3#32",
+                          "compare": str(C3P / "compare_p_full.json"), "rows": 27}
     out.mkdir(parents=True, exist_ok=True)
     dirs = stage_cpo3(by_fam, out, rep)
     merge(derive, dirs, out, rep, rep["partial"])
@@ -678,6 +821,7 @@ def main() -> int:
                      "merged_rows": {f: v["rows"] for f, v in rep["merged"].items()},
                      "added_rows": len(rep["added_rows"]),
                      "figure_input_rows": {k: v["rows"] for k, v in rep["figure_inputs"].items()}}
+    checks.extend((s, "splice: " + n, d) for s, n, d in mrf.checks)
     rep["checks"] = [f"{s}  {n}" + (f": {d}" if d else "") for s, n, d in checks]
     (out / "assembly_cpo3.json").write_text(json.dumps(rep, indent=1) + "\n")
     n_fail = sum(s == "FAIL" for s, _, _ in checks)

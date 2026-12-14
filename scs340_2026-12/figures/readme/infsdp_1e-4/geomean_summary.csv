@@ -1,0 +1,11 @@
+family,tol,subset,solver_id,run_time_seconds,mode,shift,max_value,success_count,failure_count,max_value_by_dataset,label,source_run,verify_rule,verify_tol
+infsdp,1e-4,all,scs333_cpu_1e-4,0.013317206148157013,penalized,10.0,2700.0,4,0,,"SCS (CPU, MKL Pardiso)",1e-4,recorded (fixed 0.001),0.001
+infsdp,1e-4,all,sdpa_1e-4,0.018572713706312527,penalized,10.0,2700.0,4,0,,SDPA,1e-7,recorded (fixed 0.001),0.001
+infsdp,1e-4,all,scs333_cudss_1e-4,0.03047413079526784,penalized,10.0,2700.0,4,0,,"SCS (GPU, cuDSS)",1e-4,recorded (fixed 0.001),0.001
+infsdp,1e-4,all,clarabel_1e-4,0.12883142254504598,penalized,10.0,2700.0,4,0,,Clarabel,1e-8,recorded (fixed 0.001),0.001
+infsdp,1e-4,all,cvxopt_dflt_1e-4,0.1660340140654739,penalized,10.0,2700.0,4,0,,CVXOPT,1e-6,recorded (fixed 0.001),0.001
+infsdp,1e-4,largest,scs333_cpu_1e-4,0.013317206148157013,penalized,10.0,2700.0,4,0,,"SCS (CPU, MKL Pardiso)",1e-4,recorded (fixed 0.001),0.001
+infsdp,1e-4,largest,sdpa_1e-4,0.018572713706312527,penalized,10.0,2700.0,4,0,,SDPA,1e-7,recorded (fixed 0.001),0.001
+infsdp,1e-4,largest,scs333_cudss_1e-4,0.03047413079526784,penalized,10.0,2700.0,4,0,,"SCS (GPU, cuDSS)",1e-4,recorded (fixed 0.001),0.001
+infsdp,1e-4,largest,clarabel_1e-4,0.12883142254504598,penalized,10.0,2700.0,4,0,,Clarabel,1e-8,recorded (fixed 0.001),0.001
+infsdp,1e-4,largest,cvxopt_dflt_1e-4,0.1660340140654739,penalized,10.0,2700.0,4,0,,CVXOPT,1e-6,recorded (fixed 0.001),0.001

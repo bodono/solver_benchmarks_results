@@ -2,8 +2,8 @@
 """Check this folder against itself, the release archive and (optionally) the build it came from.
 
 Usage: python3 -I -B tools/check_folder.py [--archive DIR] [--tarball FILE] [--build DIR] [--cpo3-build DIR]
-                                           [--docs DIR] [--docs-site DIR] [--harness-repo DIR] [--home PATH]
-                                           [--partial] > CHECKS.txt
+                                           [--docs DIR] [--docs-site DIR] [--readme-build DIR]
+                                           [--harness-repo DIR] [--home PATH] [--partial] > CHECKS.txt
 
   --archive       the unpacked archive's top directory (scs340_campaign_2026-12); without it the checks that need
                   the archive are reported as skipped
@@ -18,6 +18,8 @@ Usage: python3 -I -B tools/check_folder.py [--archive DIR] [--tarball FILE] [--b
                   in its benchmarks/index.rst as is, one list-table per file (so the documentation uses nothing with
                   cpo3 in it), and the page's sha256 must be the one MANIFEST.md gives for the archive's copy
                   (archive:docs_tables/page/benchmarks_index.rst)
+  --readme-build  the run of make_readme_figs.py on the build machine (its out/ and work/): figures/readme is
+                  compared with its out/, the archive's build_readme/CHECKS.txt with its work/CHECKS.txt
   --harness-repo  a clone of bodono/solver_benchmarks, for the `git:<commit>:<path>` lines of MANIFEST.md
   --home          the build machine's home directory, for the path substitutions of records/REDACTED.tsv; by
                   default it is read from the originals (the one home directory they name)
@@ -58,12 +60,19 @@ import rst_tables  # noqa: E402
 FAMILIES = {"qp": "qp", "lp": "lp", "mittelmann": "lpbig", "sdp": "sdp", "infeas": "infeas", "infsdp": "infsdp"}
 TARGETS = {"qp": ["1e-4", "1e-5", "1e-6"], "lp": ["1e-4", "1e-5", "1e-6"], "lpbig": ["1e-4", "1e-5"],
            "sdp": ["1e-4", "1e-6"], "infeas": ["1e-4", "1e-6", "1e-8"], "infsdp": ["1e-4"]}
-FIG_SETS = {"all": "fig", "cpu": "fig_cpu", "docs": "fig_docs", "lp354": "fig_lp354"}
+FIG_SETS = {"all": "fig", "cpu": "fig_cpu", "docs": "fig_docs", "lp354": "fig_lp354", "readme": "out"}
 FIG_FROM_CPO3 = {"all", "cpu", "lp354"}          # from the cpo3 stage; docs (the documentation's) is the build's
+FIG_FROM_README = {"readme"}                     # make_readme_figs.py's out/ (archive: build_readme/out/)
 C3_FAMILIES = {"qp", "lp", "lpbig", "infeas"}
-C3_SERIES = {"qp": ["cpo3_1e-4", "cpo3_1e-6"], "lp": ["cpo3_1e-4", "cpo3_1e-6"], "lpbig": ["cpo3_1e-4", "cpo3_1e-6"],
-             "infeas": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"]}
-C3_LAUNCHES = ["c3_qp", "c3_infeas", "c3_lp", "c3_mitt_6", "c3_mitt_4"]
+# build_cpo3.py's SERIES
+C3_SERIES = {"qp": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"], "lp": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"],
+             "lpbig": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8"],
+             "infeas": ["cpo3_1e-4", "cpo3_1e-6", "cpo3_1e-8", "cpo3_inf4_1e-8", "cpo3_inf6_1e-8"]}
+C3_LAUNCHES = ["c3_qp", "c3_infeas", "c3_lp", "c3_mitt_6", "c3_mitt_4", "c3_d200_qp", "c3_d200_infeas", "c3_d200_lp",
+               "c3_d200_mitt"]
+C3P_LAUNCHES = ["c3_p_small", "c3_p_mitt"]       # the re-run on cpo3-org/cpo3#32 (campaign scs340_cpo3_patch)
+CPO3P_REF = "2f8d9da95adfaef67989ffc11d96f3e9907f508a"
+TABLE_ONLY = {"scs332_cpu", "scs332_cudss", "cuopt"}   # SCS 3.3.2 and cuOpt's concurrent mode: in the tables, no figure
 CPO3_REF = "3d20e201e08717ef5784152f85bbc907723af59f"
 C3_ROOT = "<home>/scs33_tools/cpo3_340"          # the campaign's cpo3 tooling directory, as the folder's copy names it
 C3_ADDED_BY = "tools/build_cpo3.py"              # metadata.added_by of the out-of-memory failure rows
@@ -71,10 +80,10 @@ C3_ADDED_BY = "tools/build_cpo3.py"              # metadata.added_by of the out-
 # build_cpo3.py's OOM_ERROR (lines 96-97), the same constant.
 OOM_ERROR = ("out of memory: shard {shard} has no row (cpo3's 64 GiB cpo3_cpu container ran out of memory on this "
              "problem); counted as a failure, like the build's out-of-memory rows")
-# The cpo3 series each figure shows, {(family, target): series}: build_cpo3.py's CPO3_DRAW. On the QP, LP and
-# Mittelmann figures cpo3's 1e-6 run at every target, on the Netlib infeasible figures its run at the target.
-CPO3_DRAW = {**{(f, t): "cpo3_1e-6" for f in ("qp", "lp", "lpbig") for t in TARGETS[f]},
-             **{("infeas", t): f"cpo3_{t}" for t in TARGETS["infeas"]}}
+# The cpo3 series each figure shows, {(family, target): series}: build_cpo3.py's CPO3_DRAW, the defaults run; on infeas
+# the certificate variants.
+CPO3_DRAW = {**{(f, t): "cpo3_1e-8" for f in ("qp", "lp", "lpbig") for t in TARGETS[f]},
+             ("infeas", "1e-4"): "cpo3_inf4_1e-8", ("infeas", "1e-6"): "cpo3_inf6_1e-8", ("infeas", "1e-8"): "cpo3_1e-8"}
 NPROB = {"qp": 157, "lp": 354, "lpbig": 37, "sdp": 94, "infeas": 29, "infsdp": 4}
 BOX = {"qp", "lp", "lpbig", "infeas"}
 SKIP_SUMS = {"SHA256SUMS", "CHECKS.txt"}
@@ -98,10 +107,13 @@ BL_TOOL_PINS = {
                    "make_spec.py": "9faa5ede31f59c9e3b6c9a80ea3bed09dbd2b8429c56e11fa68f353cbeb95036"},
 }
 # The campaign's last container end without the archive to read it from (the latest `=== container end` of the
-# archive's raw_shards/*/*/host.txt: a baseline shard's, 2026-12-12T02:57:25Z; cpo3's last is 2026-12-11).
-LAST_END_DATE = "2026-12-12"
+# archive's raw_shards/*/*/host.txt: the cpo3 re-run's last container end, 2026-12-13T19:31Z).
+LAST_END_DATE = "2026-12-13"
 # MANIFEST.md's sha256-block line of the documentation's benchmarks page (the archive's copy of the page as tabled)
 DOCS_PAGE_REF = "archive:docs_tables/page/benchmarks_index.rst"
+# the two final pages of the SCS documentation (cvxgrp/scs 8752f95c): docs/src/benchmarks/index.rst and docs/src/index.rst
+DOCS_PAGE_SHA256 = "b9c1ed34aef295e86bee6d78c93ce4ad3d449c53ac0aad31e9debb49c3d85991"
+DOCS_FRONT_SHA256 = "4c27cf3da2b62292b1277ec70062b78f117205233b5d446ff96f618f54755bde"
 
 results = []
 
@@ -310,15 +322,18 @@ def same_tree(name, mine, theirs):
     check_bytes(name, [(Path(mine) / r, Path(theirs) / r) for r in fa])
 
 
-def check_figures_tables(A, build, c3build):
-    for src, c3src, label, c3label in ((A / "build" if A else None, A / "build_cpo3" if A else None,
-                                        "the archive's build/", "the archive's build_cpo3/"),
-                                       (build, c3build, "the build directory's ", "the cpo3 stage's ")):
+def check_figures_tables(A, build, c3build, readme):
+    for src, c3src, rsrc, label, c3label, rlabel in (
+            (A / "build" if A else None, A / "build_cpo3" if A else None, A / "build_readme" if A else None,
+             "the archive's build/", "the archive's build_cpo3/", "the archive's build_readme/"),
+            (build, c3build, Path(readme) if readme else None, "the build directory's ", "the cpo3 stage's ",
+             "--readme-build's ")):
         if src is None and c3src is None:
             report(None, f"figures and tables/build against {label} and {c3label}", "not given")
             continue
         for mine, theirs in FIG_SETS.items():
-            base, lab = (c3src, c3label) if mine in FIG_FROM_CPO3 else (src, label)
+            base, lab = ((rsrc, rlabel) if mine in FIG_FROM_README else
+                         (c3src, c3label) if mine in FIG_FROM_CPO3 else (src, label))
             if base is None:
                 report(None, f"figures/{mine} against {lab}", "not given")
                 continue
@@ -366,12 +381,22 @@ def check_docs_tables(A, docs, site):
             report(None, f"tables/docs against fill.py's output in {label}", "not given")
             continue
         tables, err = page_tables(out / "benchmarks_index.rst")
-        bad = [err] if err else [n for n in rst_tables.DATA_FILES if tables.get(n) != rst.get(n)]
-        report(not bad, f"tables/docs: the {len(rst_tables.DATA_FILES)} data tables (all but solvers.rst, edited on "
-               f"the page by hand) equal those of fill.py's benchmarks_index.rst in {label}",
-               f"{len(rst_tables.DATA_FILES)} tables" + (f"; differ: {bad[:3]}" if bad else ""))
+        bad = [err] if err else [n for n in rst_tables.DATA_FILES if n not in tables or n not in rst
+                                 or rst_tables.numbers(rst[n]) != rst_tables.numbers(tables[n])]
+        nnum = sum(len(rst_tables.numbers(rst[n])) for n in rst_tables.DATA_FILES if n in rst)
+        report(not bad, f"tables/docs: every number of the {len(rst_tables.DATA_FILES)} data tables equals fill.py's "
+               f"in {label} (the page's captions, labels and prose were edited by hand)",
+               f"{len(rst_tables.DATA_FILES)} tables, {nnum} numbers" + (f"; differ: {bad[:3]}" if bad else ""))
         check_bytes(f"tables/docs/fill_log.json byte-equal to fill.py's in {label}",
                     [(d / "fill_log.json", out / "fill_log.json")])
+    name = "the archive's docs_tables/page/ holds the two final pages (benchmarks_index.rst, index.rst) by sha256"
+    if A is None:
+        report(None, name, "no archive")
+    else:
+        want = {"benchmarks_index.rst": DOCS_PAGE_SHA256, "index.rst": DOCS_FRONT_SHA256}
+        got = {n: sha256(A / "docs_tables" / "page" / n) if (A / "docs_tables" / "page" / n).is_file() else None
+               for n in want}
+        report(got == want, name, ", ".join(f"{n} {(got[n] or 'missing')[:8]}" for n in want))
 
 
 def infer_home(texts):
@@ -401,7 +426,15 @@ def check_redacted(A, home):
         return
     a3 = json.loads((A / "build_cpo3/assembly_cpo3.json").read_text(encoding="utf-8"))
     stage, root = a3["out_dir"], a3["cpo3_root"]
+    sp = (a3.get("cpo3_splice") or {}).get("root")
+    if sp != root + "/patch_2026-12-13":
+        report(False, "each file of records/REDACTED.tsv equals its archive original with the path substitutions",
+               f"assembly_cpo3.json cpo3_splice.root is {sp}, not {root}/patch_2026-12-13")
+        return
+    # build_folder.py's c3_rules + RULES, in the same order
     rules = [(stage + "/", "build_cpo3/"), (stage + '"', 'build_cpo3"'),
+             (sp + "/results_verified/v1e-7/", "verified_shards/"),
+             (sp + "/results/", "raw_shards/"),
              (root + "/results_verified/", "verified_shards/"),
              (root + "/results/", "raw_shards/"),
              (H + "scs33_tools/profiles_340f/work/", "build/"),
@@ -577,6 +610,14 @@ def check_cudss(A):
     report(same, "evidence/cudss_hosts/cudss_hosts.txt equals cudss_hosts.py run on the archive's scs_roots/")
 
 
+TOL_TAG = re.compile(r"_(\d(?:\.\d+)?e-\d+)$")
+
+
+def base_of(sid):
+    """a series id without its tolerance tag (cpo3_inf4_1e-8 -> cpo3_inf4)"""
+    return TOL_TAG.sub("", sid)
+
+
 def csv_rows(p):
     import csv
     with open(p, newline="", encoding="utf-8") as f:
@@ -602,9 +643,9 @@ def check_cpo3(asm3, partial, A):
     left = {k: v for k, v in asm3["launches"].items() if v != "included"}
     complete = not asm3["partial"] and not left and sorted(asm3["launches"]) == sorted(C3_LAUNCHES)
     if complete:
-        report(True, "cpo3: all five launches in the stage (tables/cpo3/assembly_cpo3.json)", ", ".join(C3_LAUNCHES))
+        report(True, "cpo3: all nine launches in the stage (tables/cpo3/assembly_cpo3.json)", ", ".join(C3_LAUNCHES))
     else:
-        report(None if partial else False, "cpo3: all five launches in the stage (tables/cpo3/assembly_cpo3.json)",
+        report(None if partial else False, "cpo3: all nine launches in the stage (tables/cpo3/assembly_cpo3.json)",
                "PARTIAL test build, left out: " + "; ".join(f"{k} ({v})" for k, v in left.items()))
     included = {s["family"] for s in asm3["sources"]}
     bad, n = [], 0
@@ -630,7 +671,11 @@ def check_cpo3(asm3, partial, A):
                                      f"{str(r.get('error'))[:50]!r}")
             md = r.get("metadata") or {}
             rt = md.get("runtime")
-            if rt is not None and ((rt.get("solver_package_vcs") or {}).get("cpo3") or {}).get("commit_id") != CPO3_REF:
+            commit = ((rt.get("solver_package_vcs") or {}).get("cpo3") or {}).get("commit_id") if rt is not None else None
+            if "splice" in md:                         # a re-run row: its own commit, the one metadata.splice names
+                if not (commit == CPO3P_REF == (md.get("splice") or {}).get("cpo3_commit")):
+                    bad.append(f"{name}/{r['problem']} {sid}: re-run row's cpo3 commit {commit}")
+            elif rt is not None and commit != CPO3_REF:
                 bad.append(f"{name}/{r['problem']} {sid}: cpo3 commit")
             thr = (r.get("info") or {}).get("threads")
             if (thr is None and r["status"] not in ("worker_error", "time_limit")) or (thr is not None and thr != 1):
@@ -642,17 +687,24 @@ def check_cpo3(asm3, partial, A):
         want = C3_SERIES[fam] if complete else sorted(per)
         if sorted(per) != want or any(len(v) != NPROB[fam] for v in per.values()):
             bad.append(f"{name}: cpo3 series {({k: len(v) for k, v in per.items()})}")
-    report(not bad, "cpo3 rows of merged/: one row per problem in each cpo3 series (cpo3_1e-4 and cpo3_1e-6; Netlib "
-           "infeasible also cpo3_1e-8), none on sdp or infsdp, cpo3 commit 3d20e201 on every row that recorded its "
-           "runtime, cpo3 threads 1 on every row it returned", f"{n} rows" + (f"; bad: {bad[:3]}" if bad else ""))
-    report(sorted(added) == want_added and [(f, p, s) for f, _, p, s in want_added] == oom and not added_bad,
+    report(not bad, "cpo3 rows of merged/: one row per problem in each cpo3 series (cpo3_1e-4, cpo3_1e-6 and "
+           "cpo3_1e-8; Netlib infeasible also cpo3_inf4_1e-8 and cpo3_inf6_1e-8), none on sdp or infsdp, cpo3 commit "
+           "3d20e201 on every row that recorded its runtime but the 27 re-run rows (2f8d9da9), cpo3 threads 1 on every "
+           "row it returned", f"{n} rows" + (f"; bad: {bad[:3]}" if bad else ""))
+    src = [s["shard"] for s in asm3["sources"] if s.get("out_of_memory")]
+    mtext = (FOLDER / "MANIFEST.md").read_text(encoding="utf-8")
+    once = all(mtext.count(x) == 1 for x in src)
+    morder = sorted(src, key=mtext.find)
+    report(sorted(added) == want_added and [(f, p, s) for f, _, p, s in want_added] == oom and not added_bad
+           and once and morder == src,
            "cpo3's added failure rows (worker_error, with build_cpo3.py's out-of-memory text naming their shard, in "
            "merged/ and in tables/cpo3/assembly_cpo3.json) are exactly the one-problem shards with no row "
-           "(assembly_cpo3.json added_rows and sources)",
+           "(assembly_cpo3.json added_rows and sources); MANIFEST.md names each once, in the order of sources",
            f"{len(added)} rows" + (f": {', '.join(f'{p} {s}' for _, _, p, s in sorted(added))}" if added else "")
            + ("" if sorted(added) == want_added else f"; assembly lists {want_added}")
            + ("" if [(f, p, s) for f, _, p, s in want_added] == oom else f"; out-of-memory sources {oom}")
-           + (f"; bad: {added_bad[:2]}" if added_bad else ""))
+           + (f"; bad: {added_bad[:2]}" if added_bad else "")
+           + ("" if once and morder == src else f"; MANIFEST order {[(x, mtext.count(x)) for x in morder]}"))
     hits = []
     for sub in ("figures/docs", "tables/docs"):
         for rel in files_under(FOLDER / sub):
@@ -692,7 +744,7 @@ def check_cpo3(asm3, partial, A):
                     n += 1
                     key = (r["family"], r["tol"])
                     seen[mine].add(key)
-                    if (key not in CPO3_DRAW or r["solver_id"] != f"cpo3_{r['tol']}"
+                    if (key not in CPO3_DRAW or r["solver_id"] != CPO3_DRAW[key].rsplit("_", 1)[0] + "_" + r["tol"]
                             or r.get("source_run") != CPO3_DRAW[key].rsplit("_", 1)[1]):
                         bad.append(f"{mine}/{p.parent.name} {r['family']} {r['subset']} {r['solver_id']}: source_run "
                                    f"{r.get('source_run')}")
@@ -701,24 +753,28 @@ def check_cpo3(asm3, partial, A):
         if seen[mine] != want_keys:
             bad.append(f"{mine}: cpo3 drawn on {sorted(seen[mine])}, want {sorted(want_keys)}")
     report(not bad, "figures/all, cpu and lp354: every cpo3 row of geomean_summary.csv shows the run build_cpo3.py "
-           "draws (cpo3_1e-6 on qp, lp and lpbig at every target, cpo3's run at the target on infeas; source_run), on "
-           "every plot of the families cpo3 ran and on no other", f"{n} cpo3 rows" + (f"; bad: {bad[:3]}" if bad else ""))
+           "draws (cpo3_1e-8, cpo3 at its defaults, on qp, lp and lpbig at every target; on infeas cpo3_inf4_1e-8 at "
+           "1e-4, cpo3_inf6_1e-8 at 1e-6 and cpo3_1e-8 at 1e-8; id `<base>_<target>`, source_run 1e-8), on every plot "
+           "of the families cpo3 ran and on no other", f"{n} cpo3 rows" + (f"; bad: {bad[:3]}" if bad else ""))
     bad = []
     for y in sorted((FOLDER / "configs" / "scs340_cpo3").glob("*.yaml")):
         txt = y.read_text(encoding="utf-8")
-        tag = re.search(r"(?m)^- id: cpo3_(1e-\d)$", txt)
+        tag = re.search(r"(?m)^- id: cpo3(?:_inf([46]))?_(1e-\d)$", txt)
         if not tag:
             bad.append(y.name)
             continue
-        tg = float(tag.group(1))
+        tg = float(tag.group(2))
         got = dict(re.findall(r"(?m)^    (tol_\w+|max_iters|threads|time_limit): (\S+)$", txt))
-        want = {"tol_feas": tg, "tol_gap_abs": tg, "tol_gap_rel": tg, "tol_infeas_abs": tg, "tol_infeas_rel": 1e-8,
+        want = {"tol_feas": tg, "tol_gap_abs": tg, "tol_gap_rel": tg,
+                "tol_infeas_abs": {"4": 1e-4, "6": 1e-6}.get(tag.group(1), tg), "tol_infeas_rel": 1e-8,
                 "max_iters": 200.0, "threads": 1.0}
         if any(float(got.get(k, "nan")) != v for k, v in want.items()) or float(got.get("time_limit", 0)) not in (300.0, 1800.0):
             bad.append(f"{y.name} {got}")
-    report(not bad and len(list((FOLDER / "configs" / "scs340_cpo3").glob("*.yaml"))) == 45,
-           "configs/scs340_cpo3: 45 shard configs, cpo3 at the tag (tol_feas, tol_gap_abs, tol_gap_rel, "
-           "tol_infeas_abs), tol_infeas_rel 1e-8, max_iters 200, threads 1", f"bad: {bad[:2]}" if bad else "")
+    report(not bad and len(list((FOLDER / "configs" / "scs340_cpo3").glob("*.yaml"))) == 68,
+           "configs/scs340_cpo3: 68 shard configs, cpo3 at the tag (tol_feas, tol_gap_abs, tol_gap_rel, "
+           "tol_infeas_abs; the two certificate variants with tol_infeas_abs 1e-4 and 1e-6), tol_infeas_rel 1e-8, "
+           "max_iters 200, threads 1", f"bad: {bad[:2]}" if bad else "")
+    check_cpo3_patch_configs()
     mt = (FOLDER / "MANIFEST.md").read_text(encoding="utf-8")
     m = re.search(r"With cpo3's rows \(one per\s+problem and run\): qp ([\d,]+), lp ([\d,]+), Mittelmann ([\d,]+), "
                   r"infeas ([\d,]+)", mt)
@@ -738,6 +794,125 @@ def check_cpo3(asm3, partial, A):
            "(small, big, combined; 2 places)", f"README {m.groups() if m else None}, rows.tsv {want}")
 
 
+def check_cpo3_patch_configs():
+    """configs/scs340_cpo3_patch: the re-run's 2 launch specs and 27 shard YAMLs, each with the settings of the shard it
+    mirrors (configs/scs340_cpo3/) and the one problem its spec entry names."""
+    d = FOLDER / "configs" / "scs340_cpo3_patch"
+    specs = sorted(d.glob("spec_*.json"))
+    ys = sorted(d.glob("*.yaml"))
+    setting = re.compile(r"(?m)^    (tol_\w+|max_iters|threads|time_limit): (\S+)$")
+    bad, n = [], 0
+    for sp in specs:
+        for e in json.loads(sp.read_text(encoding="utf-8")):
+            n += 1
+            y = d / f"{e['name']}.yaml"
+            m = (e.get("mirrors") or {}).get("shard")
+            src = FOLDER / "configs" / "scs340_cpo3" / f"{m}.yaml"
+            if not y.is_file() or not src.is_file():
+                bad.append(f"{e['name']}: yaml {y.is_file()}, mirrored {m} {src.is_file()}")
+                continue
+            txt = y.read_text(encoding="utf-8")
+            ids = re.findall(r"(?m)^- id: (\S+)$", txt)
+            probs = [p.strip("'\"") for p in re.findall(r"(?m)^    - (\S+)$", txt)]   # QPLIB names are quoted
+            if (len(ids) != 1 or not re.fullmatch(r"cpo3bp(_inf[46])?_1e-8", ids[0]) or ids[0] != e["solver_id"]
+                    or dict(setting.findall(txt)) != dict(setting.findall(src.read_text(encoding="utf-8")))
+                    or probs != [str(e["problem"])]):
+                bad.append(f"{e['name']}: ids {ids}, problems {probs}")
+    report(len(specs) == 2 and len(ys) == 27 and n == 27 and not bad,
+           "configs/scs340_cpo3_patch: the re-run's 2 launch specs and 27 shard configs (cpo3bp_1e-8, cpo3bp_inf4_1e-8, "
+           "cpo3bp_inf6_1e-8), each with the settings of the scs340_cpo3 shard it mirrors and one problem, its spec "
+           "entry's", f"{len(specs)} specs, {len(ys)} YAMLs, {n} spec entries" + (f"; bad: {bad[:2]}" if bad else ""))
+
+
+def check_readme_splice(A, asm3, readme):
+    """figures/readme (make_readme_figs.py's out/) and the splice: the run's checks, its numbers against the docs set
+    and the cpo3 stage's figures, the spliced rows of merged/, the results repository's figure rules."""
+    name = ("the archive's build_readme/CHECKS.txt equals --readme-build's work/CHECKS.txt and ends "
+            "'# 365 passed, 0 failed'")
+    if A is None or readme is None:
+        report(None, name, "no archive" if A is None else "no --readme-build")
+    else:
+        a, b = A / "build_readme" / "CHECKS.txt", readme / "work" / "CHECKS.txt"
+        last = a.read_text(encoding="utf-8").rstrip("\n").split("\n")[-1] if a.is_file() else None
+        report(a.is_file() and b.is_file() and sha256(a) == sha256(b) and last == "# 365 passed, 0 failed", name,
+               f"last line {last!r}")
+    name = ("figures/readme: every row of its 14 CSVs (geomean_summary.csv, verification_summary.csv) that is not "
+            "cpo3's equals the archive's build/fig_docs/")
+    if A is None:
+        report(None, name, "no archive")
+    else:
+        bad, n = [], 0
+        for d in sorted(p for p in (FOLDER / "figures" / "readme").iterdir() if p.is_dir()):
+            for f in ("geomean_summary.csv", "verification_summary.csv"):
+                n += 1
+                a = [r for r in csv_rows(d / f) if not json.loads(r)["solver_id"].startswith("cpo3")]
+                t = A / "build" / "fig_docs" / d.name / f
+                if not t.is_file() or sorted(a) != sorted(csv_rows(t)):
+                    bad.append(f"{d.name}/{f}")
+        report(n == 14 and not bad, name, f"{n} files" + (f"; differ: {bad[:3]}" if bad else ""))
+    fields = ("solver_id", "source_run", "success_count", "failure_count", "run_time_seconds")
+    bad, n = [], 0
+    for p in sorted((FOLDER / "figures" / "readme").glob("*/geomean_summary.csv")):
+        with open(p, newline="", encoding="utf-8") as f:
+            mine = [r for r in csv.DictReader(f) if r["solver_id"].startswith("cpo3")]
+        for r in mine:
+            n += 1
+            other = FOLDER / "figures" / ("lp354" if r["family"] == "lp" else "all") / p.parent.name / p.name
+            with open(other, newline="", encoding="utf-8") as f:
+                hit = [x for x in csv.DictReader(f) if (x["family"], x["tol"], x["subset"]) ==
+                       (r["family"], r["tol"], r["subset"]) and x["solver_id"].startswith("cpo3")]
+            if len(hit) != 1 or any(hit[0][k] != r[k] for k in fields):
+                bad.append(f"{p.parent.name} {r['family']} {r['subset']} {r['solver_id']}")
+    report(n == 22 and not bad, "figures/readme: each of its 22 cpo3 rows of geomean_summary.csv equals the same "
+           "(family, tol, subset) row of figures/all (qp, lpbig, infeas) or figures/lp354 (lp) in solver id, "
+           "source_run, verified solves, failures and mean time", f"{n} rows" + (f"; differ: {bad[:3]}" if bad else ""))
+    want = sorted((s["family"], s["dataset"], str(s["problem"]), s["series"]) for s in asm3.get("splice") or [])
+    got, ids = [], set()
+    for name_, fam in FAMILIES.items():
+        p = FOLDER / "merged" / name_ / "results.jsonl"
+        if not p.is_file():
+            continue
+        for r in rows(p):
+            ids.add(r["solver_id"])
+            if "splice" in (r.get("metadata") or {}):
+                got.append((fam, r["dataset"], str(r["problem"]), r["solver_id"]))
+    per = collections.Counter(f for f, _, _, _ in got)
+    bp = sorted(i for i in ids if i.startswith("cpo3bp"))
+    report(sorted(got) == want and len(want) == 27 and not bp, "merged/: the rows with metadata.splice are exactly "
+           "tables/cpo3/assembly_cpo3.json `splice` (27 re-run rows), and no row has a cpo3bp id",
+           f"{len(got)} rows ({', '.join(f'{f} {c}' for f, c in sorted(per.items()))})"
+           + ("" if sorted(got) == want else f"; assembly lists {len(want)}") + (f"; cpo3bp ids {bp}" if bp else ""))
+    name = ("figures/all, cpu, lp354 and readme: no SCS 3.3.2 or concurrent cuOpt row in their 48 CSVs, and every "
+            "recorded figure call (tables/cpo3/assembly_cpo3.json, the archive's build_readme/report.json) has --neutral")
+    if A is None:
+        report(None, name, "no archive")
+    else:
+        bad, n = [], 0
+        for mine in ("all", "cpu", "lp354", "readme"):
+            for p in sorted((FOLDER / "figures" / mine).glob("*/*_summary.csv")):
+                n += 1
+                if any(base_of(json.loads(r)["solver_id"]) in TABLE_ONLY for r in csv_rows(p)):
+                    bad.append(f"{mine}/{p.parent.name}/{p.name}")
+        rj = A / "build_readme" / "report.json"
+        calls = list(asm3.get("figure_calls") or []) + (
+            list(json.loads(rj.read_text(encoding="utf-8")).get("figure_calls") or []) if rj.is_file() else [])
+        plain = [c[0] for c in calls if "--neutral" not in c]
+        report(n == 48 and not bad and bool(calls) and not plain and rj.is_file(), name,
+               f"{n} CSVs, {len(calls)} calls" + (f"; excluded series in {bad[:3]}" if bad else "")
+               + (f"; calls without --neutral: {plain[:3]}" if plain else ""))
+    name = "the archive's build/fig_docs and figures/docs hold no cpo3 id (their CSVs' solver ids)"
+    if A is None:
+        report(None, name, "no archive")
+    else:
+        hits, n = [], 0
+        for d in (A / "build" / "fig_docs", FOLDER / "figures" / "docs"):
+            for p in sorted(d.glob("*/*.csv")):
+                n += 1
+                if any(json.loads(r)["solver_id"].startswith("cpo3") for r in csv_rows(p)):
+                    hits.append(str(p.relative_to(d.parent)))
+        report(n > 0 and not hits, name, f"{n} CSVs" + (f"; cpo3 in {hits[:3]}" if hits else ""))
+
+
 def check_cpo3_archive(A, asm3):
     """cpo3's parts against the archive: the stage built on this build, its sources, records and evidence."""
     bad = [f for f, m in asm3["merged"].items()
@@ -751,29 +926,30 @@ def check_cpo3_archive(A, asm3):
            f"{len(asm3['merged'])} merged, {len(asm3['verified'])} verified copies" + (f"; bad: {bad}" if bad else ""))
     bad, n = [], 0
     for s in asm3["sources"]:
+        camp = s.get("campaign", "scs340_cpo3")
         if "host.txt" not in s.get("sha256", {}):
             bad.append(f"{s['shard']}: no host.txt recorded")
         for f, h in s.get("sha256", {}).items():
             n += 1
-            p = A / "raw_shards" / "scs340_cpo3" / s["shard"] / f
+            p = A / "raw_shards" / camp / s["shard"] / f
             if not p.is_file() or sha256(p) != h:
                 bad.append(f"{s['shard']}/{f}")
         if not s["rows"]:                                  # out of memory: no row, so no per-shard verified copy
-            if (A / "verified_shards" / "scs340_cpo3" / s["shard"]).exists():
+            if (A / "verified_shards" / camp / s["shard"]).exists():
                 bad.append(f"verified {s['shard']} (a shard with no row)")
             continue
-        v = A / "verified_shards" / "scs340_cpo3" / s["shard"] / "results.jsonl"
+        v = A / "verified_shards" / camp / s["shard"] / "results.jsonl"
         if not v.is_file() or sha256(v) != s["verified_results_sha256"]:
             bad.append(f"verified {s['shard']}")
     report(not bad, "every cpo3 source of assembly_cpo3.json is in the archive (raw_shards/ and verified_shards/ "
-           "scs340_cpo3) with its recorded sha256", f"{len(asm3['sources'])} shards, {n} raw files"
+           "scs340_cpo3 and scs340_cpo3_patch) with its recorded sha256", f"{len(asm3['sources'])} shards, {n} raw files"
            + (f"; bad: {bad[:3]}" if bad else ""))
     rec = (FOLDER / "records/cpo3_shards.tsv").read_text(encoding="utf-8")
     report(rec == cpo3_records.shards_tsv(A) and (A / "records/cpo3_shards.tsv").read_text(encoding="utf-8") == rec,
            "records/cpo3_shards.tsv equals cpo3_records.py run on the archive (and the archive's copy)")
-    cols = [ln.split("\t") for ln in rec.splitlines() if ln and not ln.startswith("#") and not ln.startswith("launch\t")]
+    cols = [ln.split("\t") for ln in rec.splitlines() if ln and not ln.startswith("#") and not ln.startswith("campaign\t")]
     head = cpo3_records.HEAD
-    odd = [c[1] for c in cols if c[head.index("hosts")] != "25/1" or c[head.index("threads")] != "4"
+    odd = [c[head.index("shard")] for c in cols if c[head.index("hosts")] != "25/1" or c[head.index("threads")] != "4"
            or int(c[head.index("containers")]) < 1]
     exits = collections.Counter(e for c in cols for e in c[head.index("exits")].split(","))
     report(not odd, "every cpo3 shard has container blocks, each on host type 25/1 with 4 threads "
@@ -781,8 +957,9 @@ def check_cpo3_archive(A, asm3):
            f"{sum(int(c[head.index('containers')]) for c in cols)} blocks in {len(cols)} "
            f"shards; exit statuses (per shard, distinct) {dict(sorted(exits.items()))}"
            + (f"; other: {odd[:3]}" if odd else ""))
-    no_exit0 = [c[1] for c in cols if c[head.index("rows")] != "0" and "0" not in c[head.index("exits")].split(",")]
-    empty = sorted(c[1] for c in cols if c[head.index("rows")] == "0")
+    no_exit0 = [c[head.index("shard")] for c in cols
+                if c[head.index("rows")] != "0" and "0" not in c[head.index("exits")].split(",")]
+    empty = sorted(c[head.index("shard")] for c in cols if c[head.index("rows")] == "0")
     want_empty = sorted(s["shard"] for s in asm3["sources"] if s.get("out_of_memory"))
     report(not no_exit0 and empty == want_empty, "every cpo3 shard with rows has a container that ended with exit 0; "
            "the shards with no row are the out-of-memory ones of assembly_cpo3.json",
@@ -793,7 +970,9 @@ def check_cpo3_archive(A, asm3):
     same = ((ev / "cpo3_threads/rows.tsv").read_text(encoding="utf-8") == cpo3_records.threads_tsv(A)
             and sha256(ev / "cpo3_threads/thr_compare.json") == sha256(A / "evidence/cpo3_threads/thr_compare.json")
             and sha256(ev / "cpo3_smoke/verify_summary_c3_smoke.json")
-            == sha256(A / "verified_shards/scs340_cpo3_smoke/verify_summary_c3_smoke.json"))
+            == sha256(A / "verified_shards/scs340_cpo3_smoke/verify_summary_c3_smoke.json")
+            and sha256(ev / "cpo3_smoke/verify_summary_c3_d200_smoke.json")
+            == sha256(A / "verified_shards/scs340_cpo3_smoke/verify_summary_c3_d200_smoke.json"))
     report(same, "evidence/cpo3_threads/ and evidence/cpo3_smoke/ equal to the archive's (rows.tsv written again from "
            "its verified_shards/scs340_cpo3_thr/)")
     bad, n = [], 0
@@ -802,10 +981,12 @@ def check_cpo3_archive(A, asm3):
             for f in ("geomean_summary.csv", "verification_summary.csv"):
                 n += 1
                 a = [r for r in csv_rows(FOLDER / "figures" / mine / d.name / f) if '"solver_id": "cpo3_' not in r]
-                if sorted(a) != sorted(csv_rows(d / f)):
+                b = [r for r in csv_rows(d / f) if base_of(json.loads(r)["solver_id"]) not in TABLE_ONLY]
+                if sorted(a) != sorted(b):
                     bad.append(f"{mine}/{d.name}/{f}")
     report(not bad, "figures/all, cpu and lp354: every row of geomean_summary.csv and verification_summary.csv that is "
-           "not cpo3's equals the archive's build/ (adding cpo3 changed no other number)",
+           "not cpo3's equals the archive's build/ without SCS 3.3.2 and concurrent cuOpt (adding cpo3 changed no "
+           "other number)",
            f"{n} files" + (f"; differ: {bad[:3]}" if bad else ""))
     included = {s["family"] for s in asm3["sources"]}
     want = sorted(f"{f}_{t}" for f, t in CPO3_DRAW if f in included)
@@ -829,8 +1010,9 @@ def check_cpo3_archive(A, asm3):
             bad.append(f"{name}: after the build's rows {len(rest)} rows of "
                        f"{sorted({r.get('solver_id') for r in rest})} for {len(probs)} problems, want {series} x {nprob}")
     report(not bad, "the archive's build_cpo3/figin/: each figure input is the build's (build/figin/), byte for byte, "
-           "followed by one row per problem of the cpo3 series the figure shows (cpo3_1e-6 on qp, lp and lpbig, "
-           "cpo3_<target> on infeas)", f"{len(want)} figure inputs" + (f"; bad: {bad[:3]}" if bad else ""))
+           "followed by one row per problem of the cpo3 series the figure shows (cpo3_1e-8 on qp, lp and lpbig; on "
+           "infeas cpo3_inf4_1e-8 at 1e-4, cpo3_inf6_1e-8 at 1e-6, cpo3_1e-8 at 1e-8)",
+           f"{len(want)} figure inputs" + (f"; bad: {bad[:3]}" if bad else ""))
 
 
 def check_docs_site(site):
@@ -869,6 +1051,7 @@ def main():
     ap.add_argument("--home")
     ap.add_argument("--cpo3-build")
     ap.add_argument("--docs-site")
+    ap.add_argument("--readme-build")
     ap.add_argument("--partial", action="store_true")
     args = ap.parse_args()
     A = Path(args.archive) if args.archive else None
@@ -884,9 +1067,10 @@ def main():
     check_readme()
     asm3 = json.loads((FOLDER / "tables/cpo3/assembly_cpo3.json").read_text(encoding="utf-8"))
     check_cpo3(asm3, args.partial, A)
+    check_readme_splice(A, asm3, Path(args.readme_build) if args.readme_build else None)
     check_merged(A, asm, asm3)
     check_launch_specs(A, asm)
-    check_figures_tables(A, build, Path(args.cpo3_build) if args.cpo3_build else None)
+    check_figures_tables(A, build, Path(args.cpo3_build) if args.cpo3_build else None, args.readme_build)
     site = Path(args.docs_site) if args.docs_site else None
     check_docs_tables(A, docs, site)
     check_docs_site(site)

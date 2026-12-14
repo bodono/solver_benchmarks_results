@@ -17,7 +17,11 @@ between its two markers; nothing outside them changes).
   tolerance at 1e-6 and at 1e-8, each drawn at one target) are one row (BASE_ALIAS); its runs cell names them.
   figures/all and figures/lp354 are the cpo3 stage's (tools/build_cpo3.py): the build's figure calls with cpo3
   added, so the QP, LP, Mittelmann and infeasibility tables have a cpo3 row; figures/docs, the SCS documentation's
-  set, has none.
+  set, has none. Those figures leave out SCS 3.3.2 and cuOpt's default concurrent mode (TABLE_ONLY); their rows come
+  from the build's own tables/build/summary.csv (same set, family, target, subset and series id), and nothing else
+  does: a series' verified solves and mean time do not depend on the other series of a plot, and the cpo3 stage
+  checks that every other row of these figures equals the build's. cpo3's certificate series cpo3_inf4 and cpo3_inf6
+  are shown in cpo3's row of the infeasibility table, as PIQP's are in PIQP's (BASE_ALIAS).
 - The per-tolerance table comes from tables/build/SUMMARY.md ("3.4.0 against 3.3.2 per tolerance").
 - The block cpo3_run comes from records/cpo3_shards.tsv (tools/cpo3_records.py run_block).
 """
@@ -31,7 +35,10 @@ import cpo3_records  # noqa: E402
 
 RUN_TAG = re.compile(r" \((1e-\d+)\)$")
 # series shown as another's row (infeasibility table): PIQP's default runs with a set infeasibility tolerance
-BASE_ALIAS = {"piqp_dflt_inf6": "piqp_dflt", "piqp_dflt_inf8": "piqp_dflt"}
+BASE_ALIAS = {"piqp_dflt_inf6": "piqp_dflt", "piqp_dflt_inf8": "piqp_dflt", "cpo3_inf4": "cpo3", "cpo3_inf6": "cpo3"}
+# series in the tables but not in the figures (results-repository figure rules): read from tables/build/summary.csv
+TABLE_ONLY = ("scs332_cpu", "scs332_cudss", "cuopt")
+FIGSET = {"all": "fig", "cpu": "fig_cpu", "lp354": "fig_lp354"}
 
 
 def fmt_time(x):
@@ -56,6 +63,19 @@ def read_plot(folder, fset, plot, family, alias=None):
             if (base, r["subset"]) in rows:
                 raise SystemExit(f"{fset}/{plot}: two {family} series for {base} ({r['subset']})")
             rows[(base, r["subset"])] = r
+    tol = plot.rsplit("_", 1)[-1]
+    with open(Path(folder) / "tables" / "build" / "summary.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if (r["figset"] != FIGSET.get(fset) or r["family"] != family or r["tol"] != tol
+                    or r["base"] not in TABLE_ONLY):
+                continue
+            if (r["base"], r["subset"]) in rows:
+                raise SystemExit(f"{fset}/{plot}: {r['solver_id']} is in the figure and in TABLE_ONLY")
+            rows[(r["base"], r["subset"])] = {"solver_id": r["solver_id"], "label": r["label"],
+                                              "source_run": r["source_run"], "tol": r["tol"], "subset": r["subset"],
+                                              "success_count": r["solved"],
+                                              "failure_count": str(int(r["n"]) - int(r["solved"])),
+                                              "run_time_seconds": r["sgm"]}
     return rows
 
 

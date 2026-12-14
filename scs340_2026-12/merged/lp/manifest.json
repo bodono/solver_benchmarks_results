@@ -697,6 +697,22 @@
           "verbose": false
         },
         "timeout_seconds": null
+      },
+      {
+        "id": "cpo3_1e-8",
+        "solver": "cpo3",
+        "settings": {
+          "max_iters": 200,
+          "threads": 1,
+          "time_limit": 300.0,
+          "tol_feas": 1e-08,
+          "tol_gap_abs": 1e-08,
+          "tol_gap_rel": 1e-08,
+          "tol_infeas_abs": 1e-08,
+          "tol_infeas_rel": 1e-08,
+          "verbose": false
+        },
+        "timeout_seconds": null
       }
     ]
   },
@@ -811,6 +827,74 @@
       {
         "run_dir": "raw_shards/scs340_cpo3/lp_netlib_cpo3_1e-6",
         "rows": 93
+      },
+      {
+        "run_dir": "raw_shards/scs340_cpo3/lp_kennington_cpo3_1e-8",
+        "rows": 16
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_kept/lp_miplib_relax_cpo3_1e-8_big6",
+        "rows": 3
+      },
+      {
+        "run_dir": "raw_shards/scs340_cpo3/lp_miplib_relax_cpo3_1e-8_miss4",
+        "rows": 4
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_kept/lp_miplib_relax_cpo3_1e-8_p0",
+        "rows": 78
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_kept/lp_miplib_relax_cpo3_1e-8_p1",
+        "rows": 77
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_kept/lp_miplib_relax_cpo3_1e-8_p2",
+        "rows": 76
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_kept/lp_netlib_cpo3_1e-8",
+        "rows": 90
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_miplib_relax_cpo3bp_1e-8_irish-electricity",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_miplib_relax_cpo3bp_1e-8_leo2",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_miplib_relax_cpo3bp_1e-8_neos-2075418-temuka",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_miplib_relax_cpo3bp_1e-8_neos-3754224-navua",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_miplib_relax_cpo3bp_1e-8_neos-5104907-jarama",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_miplib_relax_cpo3bp_1e-8_neos-5114902-kasavu",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_miplib_relax_cpo3bp_1e-8_supportcase19",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_netlib_cpo3bp_1e-8_greenbea",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_netlib_cpo3bp_1e-8_pilot-ja",
+        "rows": 1
+      },
+      {
+        "run_dir": "build_cpo3/splice/lp__cpo3_1e-8/_spliced/lp_netlib_cpo3bp_1e-8_pilot-we",
+        "rows": 1
       }
     ],
     "source_manifests": [
@@ -39284,6 +39368,2240 @@
           }
         },
         "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_kennington_cpo3_1e-8",
+        "created_at_utc": "2026-12-12T22:01:06.074441+00:00",
+        "config": {
+          "name": "lp_kennington_cpo3_1e-8",
+          "datasets": [
+            {
+              "id": "kennington",
+              "name": "kennington",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "cre-a",
+                "cre-b",
+                "cre-c",
+                "cre-d",
+                "ken-07",
+                "ken-11",
+                "ken-13",
+                "ken-18",
+                "osa-07",
+                "osa-14",
+                "osa-30",
+                "osa-60",
+                "pds-02",
+                "pds-06",
+                "pds-10",
+                "pds-20"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "ddd3e7e9e572",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3099.5080000000007,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706987520,
+            "available_bytes": 425423609856,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3_1e-8_big6",
+        "created_at_utc": "2026-12-12T22:02:08.729067+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3_1e-8_big6",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "neos-2075418-temuka",
+                "neos-3402454-bohle",
+                "neos-5114902-kasavu",
+                "square41",
+                "square47",
+                "supportcase19"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "64a23fbf0269",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.998,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 353621712896,
+            "available_bytes": 353338703872,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3_1e-8_miss4",
+        "created_at_utc": "2026-12-12T22:02:09.318446+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3_1e-8_miss4",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "mad",
+                "neos-2987310-joes",
+                "piperout-27",
+                "rococoC10-001000"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "c626533c190d",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.9959999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 848040407040,
+            "available_bytes": 847755173888,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3_1e-8_p0",
+        "created_at_utc": "2026-12-12T22:00:37.783943+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3_1e-8_p0",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "50v-10",
+                "app1-1",
+                "app1-2",
+                "assign1-5-8",
+                "b1c1s1",
+                "blp-ic98",
+                "brazil3",
+                "cbs-cta",
+                "chromaticindex1024-7",
+                "co-100",
+                "comp21-2idx",
+                "csched007",
+                "dano3_3",
+                "decomp2",
+                "eilA101-2",
+                "enlight_hard",
+                "ex10",
+                "fast0507",
+                "fiball",
+                "gen-ip054",
+                "glass4",
+                "gmu-35-50",
+                "k1mushroom",
+                "lotsize",
+                "map16715-04",
+                "markshare_4_0",
+                "mcsched",
+                "momentum1",
+                "n2seq36q",
+                "neos-1171448",
+                "neos-1445765",
+                "neos-2657525-crna",
+                "neos-3046615-murg",
+                "neos-3083819-nubu",
+                "neos-3381206-awhea",
+                "neos-3656078-kumeu",
+                "neos-3754224-navua",
+                "neos-3988577-wolgan",
+                "neos-4722843-widden",
+                "neos-4738912-atrato",
+                "neos-4763324-toguru",
+                "neos-4954672-berkel",
+                "neos-5075914-elvire",
+                "neos-5093327-huahum",
+                "neos-5107597-kakapo",
+                "neos-787933",
+                "neos-911970",
+                "ns1644855",
+                "ns1952667",
+                "nw04",
+                "opm2-z10-s4",
+                "peg-solitaire-a3",
+                "pg",
+                "pg5_34",
+                "proteindesign121hz512p9",
+                "proteindesign122trx11p8",
+                "qap10",
+                "radiationm18-12-05",
+                "rail02",
+                "reblock115",
+                "rmatr100-p10",
+                "rmatr200-p5",
+                "rocI-4-11",
+                "rocII-5-11",
+                "roi2alpha3n4",
+                "roi5alpha10n8",
+                "seymour",
+                "sing44",
+                "snp-02-004-104",
+                "sorrell3",
+                "supportcase10",
+                "supportcase22",
+                "supportcase6",
+                "swath3",
+                "thor50dday",
+                "timtab1",
+                "traininstance6",
+                "triptim1",
+                "unitcal_7"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "6ba6f205b3ab",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3093.4409999999993,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706991616,
+            "available_bytes": 425421750272,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3_1e-8_p1",
+        "created_at_utc": "2026-12-12T22:01:00.358884+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3_1e-8_p1",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "CMS750_4",
+                "academictimetablesmall",
+                "air05",
+                "bab2",
+                "bab6",
+                "beasleyC3",
+                "bnatt400",
+                "buildingenergy",
+                "cost266-UUE",
+                "cryptanalysiskb128n5obj14",
+                "csched008",
+                "drayage-25-23",
+                "eil33-2",
+                "ex9",
+                "exp-1-500-5-5",
+                "fastxgemm-n2r6s0t2",
+                "fhnw-binpack4-4",
+                "gfd-schedulen180f7d50m30k18",
+                "glass-sc",
+                "graphdraw-domain",
+                "h80x6320d",
+                "highschool1-aigio",
+                "ic97_potential",
+                "icir97_tension",
+                "irp",
+                "istanbul-no-cutoff",
+                "lectsched-5-obj",
+                "leo1",
+                "leo2",
+                "map10",
+                "mas76",
+                "mc11",
+                "mushroom-best",
+                "mzzv11",
+                "n3div36",
+                "n5-3",
+                "neos-2746589-doon",
+                "neos-2978193-inde",
+                "neos-3024952-loue",
+                "neos-3216931-puriri",
+                "neos-3402294-bobin",
+                "neos-3555904-turama",
+                "neos-3627168-kasai",
+                "neos-3754480-nidda",
+                "neos-4300652-rahue",
+                "neos-4413714-turia",
+                "neos-4647030-tutaki",
+                "neos-5195221-niemur",
+                "neos-631710",
+                "neos-827175",
+                "neos-957323",
+                "neos8",
+                "neos859080",
+                "nexp-150-20-8-5",
+                "ns1760995",
+                "ns1830653",
+                "piperout-08",
+                "pk1",
+                "radiationm40-10-02",
+                "rail01",
+                "rd-rplusc-21",
+                "rococoB10-011000",
+                "rococoC11-011100",
+                "roll3000",
+                "s100",
+                "satellites2-40",
+                "sct2",
+                "sing326",
+                "sp97ar",
+                "sp98ar",
+                "splice1k1",
+                "supportcase12",
+                "supportcase18",
+                "supportcase40",
+                "supportcase42",
+                "toll-like",
+                "uccase12",
+                "wachplan"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "cd4929f2151c",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3094.985999999999,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706995712,
+            "available_bytes": 425423618048,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3_1e-8_p2",
+        "created_at_utc": "2026-12-12T22:01:04.963681+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3_1e-8_p2",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "30n20b8",
+                "atlanta-ip",
+                "binkar10_1",
+                "blp-ar98",
+                "bnatt500",
+                "bppc4-08",
+                "chromaticindex512-7",
+                "cmflsp50-24-8-8",
+                "cod105",
+                "comp07-2idx",
+                "cryptanalysiskb128n5obj16",
+                "cvs16r128-89",
+                "dano3_5",
+                "drayage-100-23",
+                "dws008-01",
+                "fhnw-binpack4-48",
+                "gen-ip002",
+                "germanrr",
+                "gmu-35-40",
+                "graph20-20-1rand",
+                "hypothyroid-k1",
+                "irish-electricity",
+                "markshare2",
+                "mas74",
+                "mik-250-20-75-4",
+                "milo-v12-6-r2-40-1",
+                "mzzv42z",
+                "n9-3",
+                "neos-1122047",
+                "neos-1171737",
+                "neos-1354092",
+                "neos-1456979",
+                "neos-1582420",
+                "neos-3004026-krka",
+                "neos-4338804-snowy",
+                "neos-4387871-tavua",
+                "neos-4532248-waihi",
+                "neos-5049753-cuanza",
+                "neos-5052403-cygnet",
+                "neos-5104907-jarama",
+                "neos-5188808-nattai",
+                "neos-662469",
+                "neos-848589",
+                "neos-860300",
+                "neos-873061",
+                "neos-933966",
+                "neos-950242",
+                "neos-960392",
+                "neos17",
+                "neos5",
+                "net12",
+                "netdiversion",
+                "ns1116954",
+                "ns1208400",
+                "nu25-pr12",
+                "nursesched-medium-hint03",
+                "nursesched-sprint02",
+                "p200x1188c",
+                "physiciansched3-3",
+                "physiciansched6-2",
+                "rail507",
+                "ran14x18-disj-8",
+                "s250r10",
+                "satellites2-60-fs",
+                "savsched1",
+                "seymour1",
+                "sp150x300d",
+                "supportcase26",
+                "supportcase33",
+                "supportcase7",
+                "swath1",
+                "tbfp-network",
+                "tr12-30",
+                "traininstance2",
+                "trento1",
+                "uccase9",
+                "uct-subprob",
+                "var-smallemery-m6j6"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "09d354184795",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3109.3059999999987,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707016192,
+            "available_bytes": 425421688832,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_netlib_cpo3_1e-8",
+        "created_at_utc": "2026-12-12T22:01:06.016302+00:00",
+        "config": {
+          "name": "lp_netlib_cpo3_1e-8",
+          "datasets": [
+            {
+              "id": "netlib",
+              "name": "netlib",
+              "dataset_options": {
+                "subset": "feasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "25fv47",
+                "80bau3b",
+                "adlittle",
+                "afiro",
+                "agg",
+                "agg2",
+                "agg3",
+                "bandm",
+                "beaconfd",
+                "blend",
+                "bnl1",
+                "bnl2",
+                "boeing1",
+                "boeing2",
+                "bore3d",
+                "brandy",
+                "capri",
+                "cycle",
+                "czprob",
+                "d2q06c",
+                "d6cube",
+                "degen2",
+                "degen3",
+                "dfl001",
+                "e226",
+                "etamacro",
+                "fffff800",
+                "finnis",
+                "fit1d",
+                "fit1p",
+                "fit2d",
+                "fit2p",
+                "forplan",
+                "ganges",
+                "gfrd-pnc",
+                "greenbea",
+                "greenbeb",
+                "grow15",
+                "grow22",
+                "grow7",
+                "israel",
+                "kb2",
+                "lotfi",
+                "maros",
+                "maros-r7",
+                "modszk1",
+                "nesm",
+                "perold",
+                "pilot",
+                "pilot.ja",
+                "pilot.we",
+                "pilot4",
+                "pilot87",
+                "pilotnov",
+                "recipe",
+                "sc105",
+                "sc205",
+                "sc50a",
+                "sc50b",
+                "scagr25",
+                "scagr7",
+                "scfxm1",
+                "scfxm2",
+                "scfxm3",
+                "scorpion",
+                "scrs8",
+                "scsd1",
+                "scsd6",
+                "scsd8",
+                "sctap1",
+                "sctap2",
+                "sctap3",
+                "seba",
+                "share1b",
+                "share2b",
+                "shell",
+                "ship04l",
+                "ship04s",
+                "ship08l",
+                "ship08s",
+                "ship12l",
+                "ship12s",
+                "sierra",
+                "stair",
+                "standata",
+                "standgub",
+                "standmps",
+                "stocfor1",
+                "stocfor2",
+                "tuff",
+                "vtp.base",
+                "wood1p",
+                "woodw"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "517eb260ee99",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3091.457000000001,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707012096,
+            "available_bytes": 425423581184,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {}
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3bp_1e-8_irish-electricity",
+        "created_at_utc": "2026-12-13T18:24:28.404143+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3bp_1e-8_irish-electricity",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "irish-electricity"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "41b05b41685c",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.998,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 353621716992,
+            "available_bytes": 353341689856,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_miplib_relax_cpo3bp_1e-8_irish-electricity",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "e84ed765ff5db7b1be68d3c23ca18faba1a2951e78d47c24c5bcdabd6f68ec72",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_miplib_relax_cpo3_1e-8_p2",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "ae22499f19c1704d14e8926538dd189987754c1c6c5de2a7156928d925850fb9"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of miplib_relax/irish-electricity (shard lp_miplib_relax_cpo3_1e-8_p2)"
+        }
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3bp_1e-8_leo2",
+        "created_at_utc": "2026-12-13T18:24:05.244305+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3bp_1e-8_leo2",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "leo2"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "73f66cc25316",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3049.9959999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 180491988992,
+            "available_bytes": 180206891008,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_miplib_relax_cpo3bp_1e-8_leo2",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "6538154437cb53101ff988eea479db6f477e1ae466c0ed8f3c4f60b52425bb8a",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_miplib_relax_cpo3_1e-8_p1",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "solver_error",
+            "raw_sha256": "ead36cce70795e7de4fe5c6e23e9a75cf39fd60ba0cbcb7ec326e00c939b7a72"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of miplib_relax/leo2 (shard lp_miplib_relax_cpo3_1e-8_p1)"
+        }
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3bp_1e-8_neos-2075418-temuka",
+        "created_at_utc": "2026-12-13T18:23:24.853868+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3bp_1e-8_neos-2075418-temuka",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "neos-2075418-temuka"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "b356a73aeb1e",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3094.515,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707008000,
+            "available_bytes": 425423953920,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_miplib_relax_cpo3bp_1e-8_neos-2075418-temuka",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "114039a110ff2f6c2644b59b1eb29d070c6b6729f2d3ae0cb1e8afe1f7039149",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_miplib_relax_cpo3_1e-8_big6",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "b05181ad6ccd77908a46106c70682196feb75e447f9b12ce7eceb841d3b93ac1"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of miplib_relax/neos-2075418-temuka (shard lp_miplib_relax_cpo3_1e-8_big6)"
+        }
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3bp_1e-8_neos-3754224-navua",
+        "created_at_utc": "2026-12-13T18:24:05.577468+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3bp_1e-8_neos-3754224-navua",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "neos-3754224-navua"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "a6a774f9d9e4",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3113.64,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706991616,
+            "available_bytes": 425422929920,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_miplib_relax_cpo3bp_1e-8_neos-3754224-navua",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "397069bf7b9714d15f3a2241757cafdd9932970b78e1a20ac616373c84bd03ba",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_miplib_relax_cpo3_1e-8_p0",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "b732dcc7dbe858c7e76aa7f86d0b453f4ff71b54f0c2fff16293af65ea98c03a"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of miplib_relax/neos-3754224-navua (shard lp_miplib_relax_cpo3_1e-8_p0)"
+        }
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3bp_1e-8_neos-5104907-jarama",
+        "created_at_utc": "2026-12-13T18:24:06.024618+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3bp_1e-8_neos-5104907-jarama",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "neos-5104907-jarama"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "66b138300986",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3099.995000000001,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706971136,
+            "available_bytes": 425423720448,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_miplib_relax_cpo3bp_1e-8_neos-5104907-jarama",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "c446c9f238c6cfffa33e16a221a94dc9c740ed7ed7164348599f157bc5e5b18c",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_miplib_relax_cpo3_1e-8_p2",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "91d4d17d6d9fcd0697eaff5616270391904c41b517f256466165f56694c18274"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of miplib_relax/neos-5104907-jarama (shard lp_miplib_relax_cpo3_1e-8_p2)"
+        }
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3bp_1e-8_neos-5114902-kasavu",
+        "created_at_utc": "2026-12-13T18:23:25.478080+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3bp_1e-8_neos-5114902-kasavu",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "neos-5114902-kasavu"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "e939fe4417a3",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3097.044000000001,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425707012096,
+            "available_bytes": 425423880192,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_miplib_relax_cpo3bp_1e-8_neos-5114902-kasavu",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "85147a89852aef170035105cadcd84b1fe8104ecfb816189d88459921b2c40f9",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_miplib_relax_cpo3_1e-8_big6",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "98080610e9ad43efb7ce578b574d1fb76aa9957052ecd1a1abb23eb86862e8a8"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of miplib_relax/neos-5114902-kasavu (shard lp_miplib_relax_cpo3_1e-8_big6)"
+        }
+      },
+      {
+        "run_id": "lp_miplib_relax_cpo3bp_1e-8_supportcase19",
+        "created_at_utc": "2026-12-13T18:23:26.078674+00:00",
+        "config": {
+          "name": "lp_miplib_relax_cpo3bp_1e-8_supportcase19",
+          "datasets": [
+            {
+              "id": "miplib_relax",
+              "name": "miplib",
+              "dataset_options": {
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "supportcase19"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "4f19f4b585c1",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3100.5659999999993,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706991616,
+            "available_bytes": 425423851520,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_miplib_relax_cpo3bp_1e-8_supportcase19",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "1d9f492f579aa140ed0d1b2d009fd335ac4e8087e9e46fac43913cf1f0c2a2dc",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_miplib_relax_cpo3_1e-8_big6",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "time_limit",
+            "raw_sha256": "028c422ccb2dc3d81b2af9e169db96deb731d5b6a6a979b5fe84cf444cc35862"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of miplib_relax/supportcase19 (shard lp_miplib_relax_cpo3_1e-8_big6)"
+        }
+      },
+      {
+        "run_id": "lp_netlib_cpo3bp_1e-8_greenbea",
+        "created_at_utc": "2026-12-13T18:24:29.583035+00:00",
+        "config": {
+          "name": "lp_netlib_cpo3bp_1e-8_greenbea",
+          "datasets": [
+            {
+              "id": "netlib",
+              "name": "netlib",
+              "dataset_options": {
+                "subset": "feasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "greenbea"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "82f48faeea62",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 2449.9959999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 353621704704,
+            "available_bytes": 353336586240,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_netlib_cpo3bp_1e-8_greenbea",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "5ec921bf503ca036187cdaf956ddcdfd41c645d10ce79af4ca6678d4d4986c0a",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_netlib_cpo3_1e-8",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "d8b356546ea57728fc55d82a432e360aa33de36469d792fe5b636deb5b0de85a"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of netlib/greenbea (shard lp_netlib_cpo3_1e-8)"
+        }
+      },
+      {
+        "run_id": "lp_netlib_cpo3bp_1e-8_pilot-ja",
+        "created_at_utc": "2026-12-13T18:24:28.652121+00:00",
+        "config": {
+          "name": "lp_netlib_cpo3bp_1e-8_pilot-ja",
+          "datasets": [
+            {
+              "id": "netlib",
+              "name": "netlib",
+              "dataset_options": {
+                "subset": "feasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "pilot.ja"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "3091289cd985",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3049.9959999999996,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 180491988992,
+            "available_bytes": 180209922048,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_netlib_cpo3bp_1e-8_pilot-ja",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "61605b2d6346a64c72d1fcaed2d64df9c9b46591de0ebadef47c62faa01742e9",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_netlib_cpo3_1e-8",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "e4a97ef0c32a93ca92b2e9ff6c0e5a4cdc962a9b4ab2906cba917990fe935776"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of netlib/pilot.ja (shard lp_netlib_cpo3_1e-8)"
+        }
+      },
+      {
+        "run_id": "lp_netlib_cpo3bp_1e-8_pilot-we",
+        "created_at_utc": "2026-12-13T18:24:30.518912+00:00",
+        "config": {
+          "name": "lp_netlib_cpo3bp_1e-8_pilot-we",
+          "datasets": [
+            {
+              "id": "netlib",
+              "name": "netlib",
+              "dataset_options": {
+                "subset": "feasible",
+                "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+              },
+              "include": [
+                "pilot.we"
+              ],
+              "exclude": []
+            }
+          ],
+          "output_dir": "/root/repo/results",
+          "include": [],
+          "exclude": [],
+          "parallelism": 1,
+          "resume": true,
+          "max_worker_error_retries": 2,
+          "worker_memory_limit_mb": null,
+          "timeout_seconds": 360.0,
+          "fail_on_unsupported": false,
+          "auto_prepare_data": false,
+          "warmup": true,
+          "config_hash": "44c7c2d858be",
+          "solvers": [
+            {
+              "id": "cpo3_1e-8",
+              "solver": "cpo3",
+              "settings": {
+                "max_iters": 200,
+                "threads": 1,
+                "time_limit": 300.0,
+                "tol_feas": 1e-08,
+                "tol_gap_abs": 1e-08,
+                "tol_gap_rel": 1e-08,
+                "tol_infeas_abs": 1e-08,
+                "tol_infeas_rel": 1e-08,
+                "verbose": false
+              },
+              "timeout_seconds": null
+            }
+          ]
+        },
+        "system": {
+          "python_executable": "python",
+          "python_version": "3.12.10",
+          "python_implementation": "CPython",
+          "python_compiler": "GCC 12.2.0",
+          "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+          "system": "Linux",
+          "release": "4.19.0-gvisor",
+          "version": "#1 SMP Sun Jan 10 15:06:54 PST 2016",
+          "machine": "x86_64",
+          "processor": "",
+          "cpu": {
+            "logical_count": 20,
+            "usable_count": 20,
+            "physical_count": 20,
+            "max_frequency_mhz": null,
+            "current_frequency_mhz": 3182.6580000000013,
+            "model": "unknown"
+          },
+          "memory": {
+            "total_bytes": 425706995712,
+            "available_bytes": 425421770752,
+            "swap_total_bytes": 0
+          },
+          "library_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "pandas": "3.1.2",
+            "pyarrow": "26.0.1",
+            "clarabel": "0.11.1",
+            "cplex": null,
+            "cpo3": "0.0.1",
+            "cuopt": null,
+            "cuopt-cu12": null,
+            "cvxopt": "1.3.3",
+            "ecos": "2.0.14",
+            "gurobipy": null,
+            "highspy": "1.16.1",
+            "mosek": null,
+            "ortools": "9.15.6755",
+            "osqp": "1.1.3",
+            "piqp": "0.8.1",
+            "proxsuite": "0.8.4",
+            "qtqp": null,
+            "scs": "3.3.2",
+            "sdpa-python": "0.2.3"
+          }
+        },
+        "legacy_resume_signatures": {},
+        "splice": {
+          "by": "tools/build_cpo3.py",
+          "campaign": "scs340_cpo3_patch",
+          "launch": "c3_p_small",
+          "shard": "lp_netlib_cpo3bp_1e-8_pilot-we",
+          "solver_id": "cpo3bp_1e-8",
+          "cpo3_commit": "2f8d9da95adfaef67989ffc11d96f3e9907f508a",
+          "cpo3_pr": "cpo3-org/cpo3#32",
+          "raw_sha256": "d77e84c52085e16ed3589a624d44224630960547148c80636b32f08661d2678e",
+          "replaces": {
+            "campaign": "scs340_cpo3",
+            "launch": "c3_d200_lp",
+            "shard": "lp_netlib_cpo3_1e-8",
+            "solver_id": "cpo3_1e-8",
+            "cpo3_commit": "3d20e201e08717ef5784152f85bbc907723af59f",
+            "status": "max_iter_reached",
+            "raw_sha256": "23ece168f150edafb08d3f799bd20fe25c441a34faa56eb4dcc3d61cdaba0d38"
+          },
+          "note": "solver id cpo3bp_1e-8 renamed cpo3_1e-8: this shard's row replaces cpo3_1e-8's row of netlib/pilot.we (shard lp_netlib_cpo3_1e-8)"
+        }
       }
     ],
     "selections": [
@@ -51031,6 +53349,663 @@
         ],
         "solvers": [
           "cpo3_1e-6"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "kennington",
+            "name": "kennington",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "cre-a",
+              "cre-b",
+              "cre-c",
+              "cre-d",
+              "ken-07",
+              "ken-11",
+              "ken-13",
+              "ken-18",
+              "osa-07",
+              "osa-14",
+              "osa-30",
+              "osa-60",
+              "pds-02",
+              "pds-06",
+              "pds-10",
+              "pds-20"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "neos-2075418-temuka",
+              "neos-3402454-bohle",
+              "neos-5114902-kasavu",
+              "square41",
+              "square47",
+              "supportcase19"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "mad",
+              "neos-2987310-joes",
+              "piperout-27",
+              "rococoC10-001000"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "50v-10",
+              "app1-1",
+              "app1-2",
+              "assign1-5-8",
+              "b1c1s1",
+              "blp-ic98",
+              "brazil3",
+              "cbs-cta",
+              "chromaticindex1024-7",
+              "co-100",
+              "comp21-2idx",
+              "csched007",
+              "dano3_3",
+              "decomp2",
+              "eilA101-2",
+              "enlight_hard",
+              "ex10",
+              "fast0507",
+              "fiball",
+              "gen-ip054",
+              "glass4",
+              "gmu-35-50",
+              "k1mushroom",
+              "lotsize",
+              "map16715-04",
+              "markshare_4_0",
+              "mcsched",
+              "momentum1",
+              "n2seq36q",
+              "neos-1171448",
+              "neos-1445765",
+              "neos-2657525-crna",
+              "neos-3046615-murg",
+              "neos-3083819-nubu",
+              "neos-3381206-awhea",
+              "neos-3656078-kumeu",
+              "neos-3754224-navua",
+              "neos-3988577-wolgan",
+              "neos-4722843-widden",
+              "neos-4738912-atrato",
+              "neos-4763324-toguru",
+              "neos-4954672-berkel",
+              "neos-5075914-elvire",
+              "neos-5093327-huahum",
+              "neos-5107597-kakapo",
+              "neos-787933",
+              "neos-911970",
+              "ns1644855",
+              "ns1952667",
+              "nw04",
+              "opm2-z10-s4",
+              "peg-solitaire-a3",
+              "pg",
+              "pg5_34",
+              "proteindesign121hz512p9",
+              "proteindesign122trx11p8",
+              "qap10",
+              "radiationm18-12-05",
+              "rail02",
+              "reblock115",
+              "rmatr100-p10",
+              "rmatr200-p5",
+              "rocI-4-11",
+              "rocII-5-11",
+              "roi2alpha3n4",
+              "roi5alpha10n8",
+              "seymour",
+              "sing44",
+              "snp-02-004-104",
+              "sorrell3",
+              "supportcase10",
+              "supportcase22",
+              "supportcase6",
+              "swath3",
+              "thor50dday",
+              "timtab1",
+              "traininstance6",
+              "triptim1",
+              "unitcal_7"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "CMS750_4",
+              "academictimetablesmall",
+              "air05",
+              "bab2",
+              "bab6",
+              "beasleyC3",
+              "bnatt400",
+              "buildingenergy",
+              "cost266-UUE",
+              "cryptanalysiskb128n5obj14",
+              "csched008",
+              "drayage-25-23",
+              "eil33-2",
+              "ex9",
+              "exp-1-500-5-5",
+              "fastxgemm-n2r6s0t2",
+              "fhnw-binpack4-4",
+              "gfd-schedulen180f7d50m30k18",
+              "glass-sc",
+              "graphdraw-domain",
+              "h80x6320d",
+              "highschool1-aigio",
+              "ic97_potential",
+              "icir97_tension",
+              "irp",
+              "istanbul-no-cutoff",
+              "lectsched-5-obj",
+              "leo1",
+              "leo2",
+              "map10",
+              "mas76",
+              "mc11",
+              "mushroom-best",
+              "mzzv11",
+              "n3div36",
+              "n5-3",
+              "neos-2746589-doon",
+              "neos-2978193-inde",
+              "neos-3024952-loue",
+              "neos-3216931-puriri",
+              "neos-3402294-bobin",
+              "neos-3555904-turama",
+              "neos-3627168-kasai",
+              "neos-3754480-nidda",
+              "neos-4300652-rahue",
+              "neos-4413714-turia",
+              "neos-4647030-tutaki",
+              "neos-5195221-niemur",
+              "neos-631710",
+              "neos-827175",
+              "neos-957323",
+              "neos8",
+              "neos859080",
+              "nexp-150-20-8-5",
+              "ns1760995",
+              "ns1830653",
+              "piperout-08",
+              "pk1",
+              "radiationm40-10-02",
+              "rail01",
+              "rd-rplusc-21",
+              "rococoB10-011000",
+              "rococoC11-011100",
+              "roll3000",
+              "s100",
+              "satellites2-40",
+              "sct2",
+              "sing326",
+              "sp97ar",
+              "sp98ar",
+              "splice1k1",
+              "supportcase12",
+              "supportcase18",
+              "supportcase40",
+              "supportcase42",
+              "toll-like",
+              "uccase12",
+              "wachplan"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "30n20b8",
+              "atlanta-ip",
+              "binkar10_1",
+              "blp-ar98",
+              "bnatt500",
+              "bppc4-08",
+              "chromaticindex512-7",
+              "cmflsp50-24-8-8",
+              "cod105",
+              "comp07-2idx",
+              "cryptanalysiskb128n5obj16",
+              "cvs16r128-89",
+              "dano3_5",
+              "drayage-100-23",
+              "dws008-01",
+              "fhnw-binpack4-48",
+              "gen-ip002",
+              "germanrr",
+              "gmu-35-40",
+              "graph20-20-1rand",
+              "hypothyroid-k1",
+              "irish-electricity",
+              "markshare2",
+              "mas74",
+              "mik-250-20-75-4",
+              "milo-v12-6-r2-40-1",
+              "mzzv42z",
+              "n9-3",
+              "neos-1122047",
+              "neos-1171737",
+              "neos-1354092",
+              "neos-1456979",
+              "neos-1582420",
+              "neos-3004026-krka",
+              "neos-4338804-snowy",
+              "neos-4387871-tavua",
+              "neos-4532248-waihi",
+              "neos-5049753-cuanza",
+              "neos-5052403-cygnet",
+              "neos-5104907-jarama",
+              "neos-5188808-nattai",
+              "neos-662469",
+              "neos-848589",
+              "neos-860300",
+              "neos-873061",
+              "neos-933966",
+              "neos-950242",
+              "neos-960392",
+              "neos17",
+              "neos5",
+              "net12",
+              "netdiversion",
+              "ns1116954",
+              "ns1208400",
+              "nu25-pr12",
+              "nursesched-medium-hint03",
+              "nursesched-sprint02",
+              "p200x1188c",
+              "physiciansched3-3",
+              "physiciansched6-2",
+              "rail507",
+              "ran14x18-disj-8",
+              "s250r10",
+              "satellites2-60-fs",
+              "savsched1",
+              "seymour1",
+              "sp150x300d",
+              "supportcase26",
+              "supportcase33",
+              "supportcase7",
+              "swath1",
+              "tbfp-network",
+              "tr12-30",
+              "traininstance2",
+              "trento1",
+              "uccase9",
+              "uct-subprob",
+              "var-smallemery-m6j6"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "netlib",
+            "name": "netlib",
+            "dataset_options": {
+              "subset": "feasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "25fv47",
+              "80bau3b",
+              "adlittle",
+              "afiro",
+              "agg",
+              "agg2",
+              "agg3",
+              "bandm",
+              "beaconfd",
+              "blend",
+              "bnl1",
+              "bnl2",
+              "boeing1",
+              "boeing2",
+              "bore3d",
+              "brandy",
+              "capri",
+              "cycle",
+              "czprob",
+              "d2q06c",
+              "d6cube",
+              "degen2",
+              "degen3",
+              "dfl001",
+              "e226",
+              "etamacro",
+              "fffff800",
+              "finnis",
+              "fit1d",
+              "fit1p",
+              "fit2d",
+              "fit2p",
+              "forplan",
+              "ganges",
+              "gfrd-pnc",
+              "greenbea",
+              "greenbeb",
+              "grow15",
+              "grow22",
+              "grow7",
+              "israel",
+              "kb2",
+              "lotfi",
+              "maros",
+              "maros-r7",
+              "modszk1",
+              "nesm",
+              "perold",
+              "pilot",
+              "pilot.ja",
+              "pilot.we",
+              "pilot4",
+              "pilot87",
+              "pilotnov",
+              "recipe",
+              "sc105",
+              "sc205",
+              "sc50a",
+              "sc50b",
+              "scagr25",
+              "scagr7",
+              "scfxm1",
+              "scfxm2",
+              "scfxm3",
+              "scorpion",
+              "scrs8",
+              "scsd1",
+              "scsd6",
+              "scsd8",
+              "sctap1",
+              "sctap2",
+              "sctap3",
+              "seba",
+              "share1b",
+              "share2b",
+              "shell",
+              "ship04l",
+              "ship04s",
+              "ship08l",
+              "ship08s",
+              "ship12l",
+              "ship12s",
+              "sierra",
+              "stair",
+              "standata",
+              "standgub",
+              "standmps",
+              "stocfor1",
+              "stocfor2",
+              "tuff",
+              "vtp.base",
+              "wood1p",
+              "woodw"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "irish-electricity"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "leo2"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "neos-2075418-temuka"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "neos-3754224-navua"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "neos-5104907-jarama"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "neos-5114902-kasavu"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "miplib_relax",
+            "name": "miplib",
+            "dataset_options": {
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "supportcase19"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "netlib",
+            "name": "netlib",
+            "dataset_options": {
+              "subset": "feasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "greenbea"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "netlib",
+            "name": "netlib",
+            "dataset_options": {
+              "subset": "feasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "pilot.ja"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
+        ]
+      },
+      {
+        "datasets": [
+          {
+            "id": "netlib",
+            "name": "netlib",
+            "dataset_options": {
+              "subset": "feasible",
+              "data_root": "/__modal/volumes/vo-N5cWDYAx6BFr2HMqIJj6L6/problem_classes"
+            },
+            "include": [
+              "pilot.we"
+            ],
+            "exclude": []
+          }
+        ],
+        "solvers": [
+          "cpo3_1e-8"
         ]
       }
     ],

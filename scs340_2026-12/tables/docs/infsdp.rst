@@ -1,4 +1,4 @@
-.. list-table:: Infeasibility detection, SDPLIB infeasible SDPs (4 problems): verified certificates at a target of 1e-4 (checked at 1e-3), and shifted geometric mean time (s)
+.. list-table:: SDPLIB infeasible SDPs (4 problems): verified certificates at a target of 1e-4 (checked at 1e-3) and shifted geometric mean time (s)
    :header-rows: 1
    :widths: 40 20 20
 

@@ -1,0 +1,125 @@
+{
+ "cpo3": "3d20e201e08717ef5784152f85bbc907723af59f",
+ "launch": "c3_d200_smoke",
+ "no_rows": [],
+ "rule": "10 x tag, promote",
+ "series": {
+  "kennington cpo3_1e-8": {
+   "rows": 1,
+   "solved": 1,
+   "status": {
+    "optimal": 1
+   }
+  },
+  "maros_meszaros cpo3_1e-8": {
+   "rows": 3,
+   "solved": 3,
+   "status": {
+    "optimal": 3
+   }
+  },
+  "miplib_relax cpo3_1e-8": {
+   "rows": 2,
+   "solved": 2,
+   "status": {
+    "optimal": 2
+   }
+  },
+  "mittelmann0 cpo3_1e-8": {
+   "rows": 1,
+   "solved": 1,
+   "status": {
+    "optimal": 1
+   }
+  },
+  "netlib cpo3_1e-8": {
+   "rows": 2,
+   "solved": 2,
+   "status": {
+    "optimal": 2
+   }
+  },
+  "netlib_infeasible cpo3_1e-8": {
+   "rows": 1,
+   "solved": 1,
+   "status": {
+    "primal_infeasible": 1
+   }
+  },
+  "netlib_infeasible cpo3_inf4_1e-8": {
+   "rows": 1,
+   "solved": 1,
+   "status": {
+    "primal_infeasible": 1
+   }
+  },
+  "netlib_infeasible cpo3_inf6_1e-8": {
+   "rows": 1,
+   "solved": 1,
+   "status": {
+    "primal_infeasible": 1
+   }
+  },
+  "qplib cpo3_1e-8": {
+   "rows": 1,
+   "solved": 1,
+   "status": {
+    "optimal": 1
+   }
+  }
+ },
+ "shards": {
+  "smoke_cpo3_1e-8": {
+   "demoted": 0,
+   "kept": 10,
+   "missing_residuals": 0,
+   "over_time_limit": 0,
+   "promoted": 0,
+   "solver_id": "cpo3_1e-8",
+   "source_sha256": "931299f0c7486aba31eb370a6d3aedcd8214f9a2362d159491ef188aa26d8f25",
+   "tag": 1e-08,
+   "tol": 1e-07,
+   "unverified_certificates": 0,
+   "unverified_cones": 0
+  },
+  "smoke_cpo3_1e-8_big": {
+   "demoted": 0,
+   "kept": 1,
+   "missing_residuals": 0,
+   "over_time_limit": 0,
+   "promoted": 0,
+   "solver_id": "cpo3_1e-8",
+   "source_sha256": "755e2385a2a5521e799af49693c6a221617b946b9eb8ff0186cb4ece4269bccd",
+   "tag": 1e-08,
+   "tol": 1e-07,
+   "unverified_certificates": 0,
+   "unverified_cones": 0
+  },
+  "smoke_cpo3_inf4_1e-8": {
+   "demoted": 0,
+   "kept": 1,
+   "missing_residuals": 0,
+   "over_time_limit": 0,
+   "promoted": 0,
+   "solver_id": "cpo3_inf4_1e-8",
+   "source_sha256": "c1411f4162b5177127cd16adf6b92c4d02a8bc36bc426299ad181587dd82f966",
+   "tag": 1e-08,
+   "tol": 1e-07,
+   "unverified_certificates": 0,
+   "unverified_cones": 0
+  },
+  "smoke_cpo3_inf6_1e-8": {
+   "demoted": 0,
+   "kept": 1,
+   "missing_residuals": 0,
+   "over_time_limit": 0,
+   "promoted": 0,
+   "solver_id": "cpo3_inf6_1e-8",
+   "source_sha256": "bc639d2e7de7b98ddbf5eea5875b693280ea58770237c6c439dba724bce6f5af",
+   "tag": 1e-08,
+   "tol": 1e-07,
+   "unverified_certificates": 0,
+   "unverified_cones": 0
+  }
+ }
+}
