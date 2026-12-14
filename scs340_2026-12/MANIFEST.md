@@ -51,9 +51,12 @@ for the data is described below in words.
   (campaign `scs340_cpo3`, harness below). Its `max_iters` 200 series are `cpo3_1e-8` on QP, LP and Mittelmann
   and `cpo3_inf4_1e-8` and `cpo3_inf6_1e-8` on Netlib infeasible. In them, the rows that failed verification at
   that commit at 10 x the series tolerance, other than the four the harness killed (27 rows; a fifth problem ran
-  out of memory and returned no row), are from a re-run at `2f8d9da95adfaef67989ffc11d96f3e9907f508a`, the head of
-  cpo3-org/cpo3#32, which returns the best iterate at the iteration and time limits. The re-run used the same
-  settings and harness (campaign `scs340_cpo3_patch`, launches `c3_p_small` and `c3_p_mitt`). Every row that
+  out of memory and returned no row), are from a re-run at `2f8d9da95adfaef67989ffc11d96f3e9907f508a`, then the
+  head of cpo3-org/cpo3#32, which returns the best iterate at the iteration and time limits. The re-run used the
+  same settings and harness (campaign `scs340_cpo3_patch`, launches `c3_p_small` and `c3_p_mitt`). On 2026-12-14
+  cpo3-org/cpo3#31, which raised the default `max_iters` from 100 to 200, and #32 were merged, #32 as
+  `0df5cb0b813e7ab95951f0a5396455d4eb49ce8e` after a rebase onto #31, so `2f8d9da9` is no longer on a cpo3
+  branch; `0df5cb0b`'s only code change from it is the default `max_iters`, the value the re-run set. Every row that
   recorded its runtime names its commit (`metadata.runtime.solver_package_vcs.cpo3.commit_id`). Every row cpo3
   returned records its `threads` setting, 1 (`info.threads`). A re-run row's `metadata.splice` names its shard
   and the row it replaced, which stays in `archive:raw_shards/scs340_cpo3/` and
@@ -122,7 +125,7 @@ over every raw shard of each campaign in the archive (`archive:raw_shards/<campa
 | `scs340f_v333` | SCS 9e403685, CPU and cuDSS, every family; the page uses its 42 sdp and SDPLIB-infeasible shards | 161 + 6 `_d60` (167) |
 | `scs340g_afb60b25_v333` | SCS afb60b25, CPU and cuDSS, qp, lp, Mittelmann and Netlib infeasible | 119 + 6 `_d60` (125) |
 | `scs340_cpo3` | cpo3 (`3d20e201`), qp, lp, Mittelmann and Netlib infeasible: launches `c3_qp`, `c3_infeas`, `c3_lp`, `c3_mitt_6`, `c3_mitt_4`, and at its defaults with `max_iters` 200 `c3_d200_qp`, `c3_d200_infeas`, `c3_d200_lp`, `c3_d200_mitt` | 65 + 3 with no row (68) |
-| `scs340_cpo3_patch` | cpo3 (`2f8d9da9`, cpo3-org/cpo3#32), the 27 rows of the `max_iters` 200 series re-run, one per shard: launches `c3_p_small`, `c3_p_mitt` | 27 |
+| `scs340_cpo3_patch` | cpo3 (`2f8d9da9`, then the head of cpo3-org/cpo3#32), the 27 rows of the `max_iters` 200 series re-run, one per shard: launches `c3_p_small`, `c3_p_mitt` | 27 |
 | `scs340_cpo3_smoke`, `scs340_cpo3_thr` | cpo3's two smoke tests, on 2026-12-11 before the first launches (3 shards) and on 2026-12-12 before the `c3_d200_*` launches (4 shards), and its thread measurement on 2026-12-11 (archive only; no row in `merged/`) | 7, 4 |
 | `scs340f_bl` | every other solver: launches `bl_mitt`, `bl_mitt_x`, `bl_lp`, `bl_sdp`, `bl_qp`, `bl_infeas`, `bl_dflt_highs`, `bl_cuopt`, the later launches `bl_def_mitt`, `bl_def_ipm`, `bl_def_qplib`, `bl_osqp_mitt`, `bl_cuopt_barrier_qp`, `bl_cuopt_pdlp_lp`, `bl_cuopt_pdlp_mitt`, and the replacing launches `bl_cert`, `bl_dflt_cvxopt`, `bl_cuopt_fr`, `bl_qplib_offdiag`, `bl_qplib_offdiag_cuopt` (below) | 483 used + 79 replacing + 3 with no row (565) |
 

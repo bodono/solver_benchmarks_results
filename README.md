@@ -28,10 +28,13 @@ structure, affects 39 of its SDPs. `scs340_2026-12` ran every one of its solvers
 
 Every solver in these plots runs a single method: cuOpt with its method forced (barrier on the QPs, PDLP on the LPs).
 The interior-point and simplex solvers are shown from their runs at their default tolerances. cpo3 is shown from its
-main branch at `3d20e201` at its defaults with `max_iters` 200 (Clarabel's default iteration limit), with 27 of the
-runs that stopped there at the iteration or time limit or with an error replaced by their re-run on
-[cpo3-org/cpo3#32](https://github.com/cpo3-org/cpo3/pull/32) (at `2f8d9da9`), which returns the best iterate at the
-iteration and time limits. The LP plots count all 354 LPs. No solver is
+main branch at `3d20e201` at its defaults with `max_iters` 200 (Clarabel's default iteration limit, and cpo3's since
+[cpo3-org/cpo3#31](https://github.com/cpo3-org/cpo3/pull/31)), with 27 of the runs that stopped there at the
+iteration or time limit or with an error replaced by their re-run at `2f8d9da9`, then the head of
+[cpo3-org/cpo3#32](https://github.com/cpo3-org/cpo3/pull/32), which returns the best iterate at the iteration and
+time limits. #32 was merged as `0df5cb0b` after a rebase onto #31; its only code change from `2f8d9da9` is the
+default `max_iters`, so with the re-run's settings both run the same code.
+The LP plots count all 354 LPs. No solver is
 highlighted: each solver has one colour, the same in every plot. A solve is a solution (or, on the infeasible
 problems, a certificate) verified against the problem data at ten times the plot's tolerance, within 1.01 times the
 time limit; each row of a plot shows a performance profile, the verified solves and the shifted geometric mean time,
