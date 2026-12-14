@@ -452,7 +452,7 @@ sha256 of its original, which is in the archive at the path given there; `tools/
 the substitutions to the original and compares.
 
 The full archive is the release asset `scs340_benchmarks_2026-12.tar.gz` of release `scs340-2026-12`
-(199,224,037 bytes, sha256 `c36358357de481b5251e3ea0da73ed36d1cb900a8bfb75a7fdbdf7a085b80c34`). It unpacks to `scs340_campaign_2026-12/`:
+(199,223,873 bytes, sha256 `8b990847a952909150215a53b746cf50fc1e3e09027914643afa848305260e4f`). It unpacks to `scs340_campaign_2026-12/`:
 
 - `build/`: the final build as built (`merged/`, the 14 verified copies `verified/<family>_<target>/` and
   `verify_tallies.json`, `stage/` with the baseline shards it read, `figin/` (the figure inputs), `fig*/`, `logs/`, `SUMMARY.md`, `summary.csv`,
@@ -579,5 +579,5 @@ cb84d73c617963ac5385e0290c7a9d919ef41be568ad64bc818936109564892c  archive:eviden
 d7cc34db378ab440953ffad76b0ec884f79bf2dcd97ef06219c2d47d2769d20a  evidence/clarabel_tol_infeas_2026-12-10/out.jsonl
 67649bab7ede91aa59d0cb8865bef7f4e27d8a10544f2054c523dc0bf2bf79d8  evidence/cudss_hosts/cudss_hosts.txt
 b9c1ed34aef295e86bee6d78c93ce4ad3d449c53ac0aad31e9debb49c3d85991  archive:docs_tables/page/benchmarks_index.rst
-c36358357de481b5251e3ea0da73ed36d1cb900a8bfb75a7fdbdf7a085b80c34  release:scs340_benchmarks_2026-12.tar.gz
+8b990847a952909150215a53b746cf50fc1e3e09027914643afa848305260e4f  release:scs340_benchmarks_2026-12.tar.gz
 ```
