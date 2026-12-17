@@ -52,11 +52,12 @@ for the data is described below in words.
   and `cpo3_inf4_1e-8` and `cpo3_inf6_1e-8` on Netlib infeasible. In them, the rows that failed verification at
   that commit at 10 x the series tolerance, other than the four the harness killed (27 rows; a fifth problem ran
   out of memory and returned no row), are from a re-run at `2f8d9da95adfaef67989ffc11d96f3e9907f508a`, then the
-  head of cpo3-org/cpo3#32, which returns the best iterate at the iteration and time limits. The re-run used the
-  same settings and harness (campaign `scs340_cpo3_patch`, launches `c3_p_small` and `c3_p_mitt`). On 2026-12-14
-  cpo3-org/cpo3#31, which raised the default `max_iters` from 100 to 200, and #32 were merged, #32 as
-  `0df5cb0b813e7ab95951f0a5396455d4eb49ce8e` after a rebase onto #31, so `2f8d9da9` is no longer on a cpo3
-  branch; `0df5cb0b`'s only code change from it is the default `max_iters`, the value the re-run set. Every row that
+  head of cpo3-org/cpo3#32, which returns the best iterate at the iteration and time limits and after a numerical
+  breakdown. The re-run used the same settings and harness (campaign `scs340_cpo3_patch`, launches `c3_p_small` and
+  `c3_p_mitt`). On 2026-12-14 cpo3-org/cpo3#31, which raised the default `max_iters` from 100 to 200, and #32 were
+  merged, #32 as `0df5cb0b813e7ab95951f0a5396455d4eb49ce8e` after a rebase onto #31, so `2f8d9da9` is no longer on
+  a cpo3 branch and is kept as the tag `scs340-benchmarks-2026-12` in cpo3-org/cpo3; `0df5cb0b`'s only code change
+  from it is the default `max_iters`, the value the re-run set. Every row that
   recorded its runtime names its commit (`metadata.runtime.solver_package_vcs.cpo3.commit_id`). Every row cpo3
   returned records its `threads` setting, 1 (`info.threads`). A re-run row's `metadata.splice` names its shard
   and the row it replaced, which stays in `archive:raw_shards/scs340_cpo3/` and
@@ -455,7 +456,7 @@ sha256 of its original, which is in the archive at the path given there; `tools/
 the substitutions to the original and compares.
 
 The full archive is the release asset `scs340_benchmarks_2026-12.tar.gz` of release `scs340-2026-12`
-(199,223,873 bytes, sha256 `8b990847a952909150215a53b746cf50fc1e3e09027914643afa848305260e4f`). It unpacks to `scs340_campaign_2026-12/`:
+(199,223,742 bytes, sha256 `51f98dc47adc337421aeda2b8db276268606177a9b9829cfbdf6c1d9cafa6e62`). It unpacks to `scs340_campaign_2026-12/`:
 
 - `build/`: the final build as built (`merged/`, the 14 verified copies `verified/<family>_<target>/` and
   `verify_tallies.json`, `stage/` with the baseline shards it read, `figin/` (the figure inputs), `fig*/`, `logs/`, `SUMMARY.md`, `summary.csv`,
@@ -582,5 +583,5 @@ cb84d73c617963ac5385e0290c7a9d919ef41be568ad64bc818936109564892c  archive:eviden
 d7cc34db378ab440953ffad76b0ec884f79bf2dcd97ef06219c2d47d2769d20a  evidence/clarabel_tol_infeas_2026-12-10/out.jsonl
 67649bab7ede91aa59d0cb8865bef7f4e27d8a10544f2054c523dc0bf2bf79d8  evidence/cudss_hosts/cudss_hosts.txt
 b9c1ed34aef295e86bee6d78c93ce4ad3d449c53ac0aad31e9debb49c3d85991  archive:docs_tables/page/benchmarks_index.rst
-8b990847a952909150215a53b746cf50fc1e3e09027914643afa848305260e4f  release:scs340_benchmarks_2026-12.tar.gz
+51f98dc47adc337421aeda2b8db276268606177a9b9829cfbdf6c1d9cafa6e62  release:scs340_benchmarks_2026-12.tar.gz
 ```
