@@ -1,0 +1,245 @@
+set,target,subset,problems,solver,published_solved,corrected_solved,published_seconds,corrected_seconds
+qp,1e-4,all,157,cuOpt barrier (GPU),154,157,1.283,0.5392
+qp,1e-4,all,157,cuOpt concurrent (GPU),154,156,1.28,0.776
+qp,1e-4,all,157,cpo3,156,156,1.391,1.4
+qp,1e-4,all,157,Clarabel,152,152,2.955,2.953
+qp,1e-4,all,157,"SCS (CPU, MKL Pardiso)",152,152,3.475,3.475
+qp,1e-4,all,157,"SCS (GPU, cuDSS)",152,152,3.59,3.59
+qp,1e-4,all,157,PIQP,152,151,2.751,2.852
+qp,1e-4,all,157,OSQP,140,140,9.698,9.698
+qp,1e-4,all,157,ProxQP,116,122,30.04,24.54
+qp,1e-4,all,157,HiGHS,105,103,50.63,51.98
+qp,1e-4,largest,40,cuOpt barrier (GPU),38,40,3.642,1.835
+qp,1e-4,largest,40,cuOpt concurrent (GPU),38,39,3.637,2.934
+qp,1e-4,largest,40,cpo3,39,39,6.469,6.521
+qp,1e-4,largest,40,"SCS (GPU, cuDSS)",39,39,7.44,7.44
+qp,1e-4,largest,40,"SCS (CPU, MKL Pardiso)",39,39,8.325,8.325
+qp,1e-4,largest,40,Clarabel,37,37,11.5,11.49
+qp,1e-4,largest,40,PIQP,36,35,12.98,13.75
+qp,1e-4,largest,40,OSQP,31,31,31.91,31.91
+qp,1e-4,largest,40,ProxQP,17,16,181.8,202
+qp,1e-4,largest,40,HiGHS,12,14,363.4,295
+qp,1e-5,all,157,cuOpt concurrent (GPU),154,156,1.275,0.7825
+qp,1e-5,all,157,cuOpt barrier (GPU),154,156,1.283,0.7863
+qp,1e-5,all,157,cpo3,154,154,1.931,1.941
+qp,1e-5,all,157,Clarabel,152,152,2.955,2.953
+qp,1e-5,all,157,PIQP,152,151,2.751,2.852
+qp,1e-5,all,157,"SCS (GPU, cuDSS)",151,151,4.467,4.467
+qp,1e-5,all,157,"SCS (CPU, MKL Pardiso)",151,151,4.722,4.722
+qp,1e-5,all,157,OSQP,137,137,12.73,12.73
+qp,1e-5,all,157,ProxQP,112,114,34.87,32.63
+qp,1e-5,all,157,HiGHS,96,94,60.7,62.39
+qp,1e-5,largest,40,cuOpt concurrent (GPU),38,39,3.669,2.946
+qp,1e-5,largest,40,cuOpt barrier (GPU),38,39,3.642,2.962
+qp,1e-5,largest,40,cpo3,38,38,7.719,7.78
+qp,1e-5,largest,40,"SCS (GPU, cuDSS)",38,38,9.585,9.585
+qp,1e-5,largest,40,"SCS (CPU, MKL Pardiso)",38,38,12,12
+qp,1e-5,largest,40,Clarabel,37,37,11.5,11.49
+qp,1e-5,largest,40,PIQP,36,35,12.98,13.75
+qp,1e-5,largest,40,OSQP,31,31,37.03,37.03
+qp,1e-5,largest,40,ProxQP,17,16,185.1,202
+qp,1e-5,largest,40,HiGHS,9,11,411.9,334.7
+qp,1e-6,all,157,cuOpt barrier (GPU),153,156,1.612,0.7863
+qp,1e-6,all,157,cuOpt concurrent (GPU),152,156,1.893,0.7899
+qp,1e-6,all,157,cpo3,152,152,2.134,2.134
+qp,1e-6,all,157,PIQP,152,151,2.751,2.852
+qp,1e-6,all,157,Clarabel,151,150,3.288,3.456
+qp,1e-6,all,157,"SCS (CPU, MKL Pardiso)",148,148,6.091,6.091
+qp,1e-6,all,157,"SCS (GPU, cuDSS)",148,148,6.146,6.146
+qp,1e-6,all,157,OSQP,126,126,23.78,23.78
+qp,1e-6,all,157,ProxQP,113,116,33.11,30.49
+qp,1e-6,all,157,HiGHS,87,85,78.99,81.13
+qp,1e-6,largest,40,cuOpt barrier (GPU),38,39,3.642,2.962
+qp,1e-6,largest,40,cuOpt concurrent (GPU),37,39,5.083,2.987
+qp,1e-6,largest,40,cpo3,36,36,8.933,8.933
+qp,1e-6,largest,40,PIQP,36,35,12.98,13.75
+qp,1e-6,largest,40,"SCS (GPU, cuDSS)",35,35,14.15,14.15
+qp,1e-6,largest,40,Clarabel,36,35,13.76,14.96
+qp,1e-6,largest,40,"SCS (CPU, MKL Pardiso)",35,35,16.41,16.41
+qp,1e-6,largest,40,OSQP,31,31,41.88,41.88
+qp,1e-6,largest,40,ProxQP,15,15,224.1,231.1
+qp,1e-6,largest,40,HiGHS,8,9,459.3,383.7
+lp,1e-4,all,354,cpo3,348,349,3.309,3.15
+lp,1e-4,all,354,"SCS (GPU, cuDSS)",344,344,5.335,5.335
+lp,1e-4,all,354,HiGHS,341,341,5.285,5.335
+lp,1e-4,all,354,"SCS (CPU, MKL Pardiso)",341,341,6.317,6.317
+lp,1e-4,all,354,Clarabel,335,336,8.743,8.537
+lp,1e-4,all,354,PIQP,322,328,8.547,7.641
+lp,1e-4,all,354,cuOpt concurrent (GPU),298,315,11.46,7.388
+lp,1e-4,all,354,PDLP (OR-Tools),285,313,25.73,14.02
+lp,1e-4,all,354,cuOpt PDLP (GPU),212,273,55.5,20.85
+lp,1e-4,all,354,OSQP,263,263,41.93,41.93
+lp,1e-4,largest,89,"SCS (GPU, cuDSS)",85,85,18.53,18.53
+lp,1e-4,largest,89,cpo3,84,84,16.04,16.07
+lp,1e-4,largest,89,"SCS (CPU, MKL Pardiso)",82,82,26.29,26.29
+lp,1e-4,largest,89,HiGHS,76,76,32.42,32.87
+lp,1e-4,largest,89,Clarabel,73,74,62.41,59.32
+lp,1e-4,largest,89,PIQP,61,67,56.2,43.79
+lp,1e-4,largest,89,cuOpt concurrent (GPU),52,63,63.84,33.25
+lp,1e-4,largest,89,PDLP (OR-Tools),45,62,156.6,69.55
+lp,1e-4,largest,89,cuOpt PDLP (GPU),47,58,89.37,47.98
+lp,1e-4,largest,89,OSQP,44,44,223.5,223.5
+lp,1e-5,all,354,cpo3,348,349,3.309,3.15
+lp,1e-5,all,354,HiGHS,341,341,5.285,5.335
+lp,1e-5,all,354,"SCS (GPU, cuDSS)",341,341,7.293,7.293
+lp,1e-5,all,354,"SCS (CPU, MKL Pardiso)",337,337,8.471,8.471
+lp,1e-5,all,354,Clarabel,334,334,8.98,8.983
+lp,1e-5,all,354,PIQP,319,325,9.12,8.281
+lp,1e-5,all,354,cuOpt concurrent (GPU),291,315,13.31,7.405
+lp,1e-5,all,354,PDLP (OR-Tools),267,309,36.2,16.29
+lp,1e-5,all,354,cuOpt PDLP (GPU),224,276,47,20.28
+lp,1e-5,all,354,OSQP,222,222,73.15,73.15
+lp,1e-5,largest,89,cpo3,84,84,16.04,16.07
+lp,1e-5,largest,89,"SCS (GPU, cuDSS)",82,82,25.01,25.01
+lp,1e-5,largest,89,"SCS (CPU, MKL Pardiso)",79,79,37.75,37.75
+lp,1e-5,largest,89,HiGHS,76,76,32.42,32.87
+lp,1e-5,largest,89,Clarabel,73,73,62.41,62.47
+lp,1e-5,largest,89,PIQP,60,67,58.16,43.79
+lp,1e-5,largest,89,cuOpt concurrent (GPU),48,64,77.33,30.81
+lp,1e-5,largest,89,cuOpt PDLP (GPU),52,59,68.49,46.11
+lp,1e-5,largest,89,PDLP (OR-Tools),39,59,213.1,83.64
+lp,1e-5,largest,89,OSQP,33,33,346.4,346.4
+lp,1e-6,all,354,cpo3,347,348,3.439,3.277
+lp,1e-6,all,354,HiGHS,341,341,5.285,5.335
+lp,1e-6,all,354,"SCS (GPU, cuDSS)",333,333,9.814,9.814
+lp,1e-6,all,354,"SCS (CPU, MKL Pardiso)",331,331,10.78,10.78
+lp,1e-6,all,354,Clarabel,329,330,10.08,9.859
+lp,1e-6,all,354,PIQP,315,321,9.921,9.147
+lp,1e-6,all,354,cuOpt concurrent (GPU),282,317,16.08,6.964
+lp,1e-6,all,354,PDLP (OR-Tools),266,308,38.79,17.69
+lp,1e-6,all,354,cuOpt PDLP (GPU),239,282,38.62,18.65
+lp,1e-6,all,354,OSQP,178,178,128.8,128.8
+lp,1e-6,largest,89,cpo3,83,83,17.06,17.08
+lp,1e-6,largest,89,"SCS (GPU, cuDSS)",77,77,36.85,36.85
+lp,1e-6,largest,89,HiGHS,76,76,32.42,32.87
+lp,1e-6,largest,89,"SCS (CPU, MKL Pardiso)",75,75,46.82,46.82
+lp,1e-6,largest,89,Clarabel,72,72,64.6,64.6
+lp,1e-6,largest,89,PIQP,58,66,62.71,45.65
+lp,1e-6,largest,89,cuOpt concurrent (GPU),42,63,107.6,32.85
+lp,1e-6,largest,89,PDLP (OR-Tools),40,60,224.5,89.52
+lp,1e-6,largest,89,cuOpt PDLP (GPU),51,56,75.34,56.42
+lp,1e-6,largest,89,OSQP,20,20,469.9,469.9
+lpbig,1e-4,all,37,cuOpt concurrent (GPU),25,28,110,61.87
+lpbig,1e-4,all,37,cpo3,28,28,270.3,270.4
+lpbig,1e-4,all,37,"SCS (GPU, cuDSS)",27,27,177.9,177.9
+lpbig,1e-4,all,37,"SCS (CPU, MKL Pardiso)",27,27,228.4,228.4
+lpbig,1e-4,all,37,cuOpt PDLP (GPU),24,26,122.5,82.97
+lpbig,1e-4,all,37,Clarabel,21,23,742.8,578.1
+lpbig,1e-4,all,37,PDLP (OR-Tools),18,21,739.4,464.6
+lpbig,1e-4,all,37,OSQP,17,17,1146,1146
+lpbig,1e-4,all,37,HiGHS,15,15,1697,1697
+lpbig,1e-4,all,37,PIQP,12,13,1384,1259
+lpbig,1e-4,largest,10,cuOpt concurrent (GPU),5,6,418.3,216.6
+lpbig,1e-4,largest,10,cuOpt PDLP (GPU),6,6,241.1,229.3
+lpbig,1e-4,largest,10,PDLP (OR-Tools),2,4,3847,1545
+lpbig,1e-4,largest,10,cpo3,4,4,1731,1731
+lpbig,1e-4,largest,10,"SCS (GPU, cuDSS)",3,3,1599,1599
+lpbig,1e-4,largest,10,"SCS (CPU, MKL Pardiso)",3,3,2312,2312
+lpbig,1e-4,largest,10,Clarabel,2,2,3454,3454
+lpbig,1e-4,largest,10,HiGHS,1,1,3509,3534
+lpbig,1e-4,largest,10,PIQP,1,1,3841,3830
+lpbig,1e-4,largest,10,OSQP,1,1,4490,4490
+lpbig,1e-5,all,37,cuOpt concurrent (GPU),16,27,411.7,79.99
+lpbig,1e-5,all,37,cpo3,28,27,270.3,278.8
+lpbig,1e-5,all,37,cuOpt PDLP (GPU),21,25,201.9,104.2
+lpbig,1e-5,all,37,"SCS (GPU, cuDSS)",25,25,253.4,253.4
+lpbig,1e-5,all,37,"SCS (CPU, MKL Pardiso)",25,25,335.8,335.8
+lpbig,1e-5,all,37,Clarabel,21,22,742.8,649.7
+lpbig,1e-5,all,37,PDLP (OR-Tools),14,16,1207,846.1
+lpbig,1e-5,all,37,HiGHS,15,15,1697,1697
+lpbig,1e-5,all,37,OSQP,14,14,1673,1673
+lpbig,1e-5,all,37,PIQP,12,13,1384,1259
+lpbig,1e-5,largest,10,cuOpt concurrent (GPU),3,5,1150,372.8
+lpbig,1e-5,largest,10,cuOpt PDLP (GPU),4,4,701.4,677.5
+lpbig,1e-5,largest,10,cpo3,4,4,1731,1731
+lpbig,1e-5,largest,10,"SCS (GPU, cuDSS)",3,3,1718,1718
+lpbig,1e-5,largest,10,"SCS (CPU, MKL Pardiso)",3,3,2529,2529
+lpbig,1e-5,largest,10,PDLP (OR-Tools),1,3,4686,2815
+lpbig,1e-5,largest,10,Clarabel,2,2,3454,3454
+lpbig,1e-5,largest,10,HiGHS,1,1,3509,3534
+lpbig,1e-5,largest,10,PIQP,1,1,3841,3830
+lpbig,1e-5,largest,10,OSQP,1,1,4839,4839
+sdp,1e-4,all,94,SDPA,61,87,93.21,10.36
+sdp,1e-4,all,94,"SCS (CPU, MKL Pardiso)",87,87,51.96,51.96
+sdp,1e-4,all,94,"SCS (GPU, cuDSS)",83,83,55.94,55.94
+sdp,1e-4,all,94,Clarabel,71,72,61.93,57.77
+sdp,1e-4,all,94,CVXOPT,67,67,101.8,101.8
+sdp,1e-4,largest,24,SDPA,15,23,144,9.508
+sdp,1e-4,largest,24,"SCS (CPU, MKL Pardiso)",22,22,318.7,318.7
+sdp,1e-4,largest,24,CVXOPT,19,19,116.9,116.9
+sdp,1e-4,largest,24,"SCS (GPU, cuDSS)",19,19,332.1,332.1
+sdp,1e-4,largest,24,Clarabel,12,12,288.1,288.1
+sdp,1e-6,all,94,SDPA,60,70,99.09,45.59
+sdp,1e-6,all,94,Clarabel,69,69,68.32,68.32
+sdp,1e-6,all,94,CVXOPT,67,67,101.8,101.8
+sdp,1e-6,all,94,"SCS (GPU, cuDSS)",65,65,179.9,179.9
+sdp,1e-6,all,94,"SCS (CPU, MKL Pardiso)",62,62,177.1,177.1
+sdp,1e-6,largest,24,SDPA,15,21,144,21.01
+sdp,1e-6,largest,24,CVXOPT,19,19,116.9,116.9
+sdp,1e-6,largest,24,Clarabel,11,11,319.5,319.5
+sdp,1e-6,largest,24,"SCS (GPU, cuDSS)",10,10,1455,1455
+sdp,1e-6,largest,24,"SCS (CPU, MKL Pardiso)",9,9,1425,1425
+infeas,1e-4,all,29,HiGHS,25,28,9.104,1.728
+infeas,1e-4,all,29,cpo3,27,27,3.66,3.66
+infeas,1e-4,all,29,Clarabel,27,27,3.917,3.909
+infeas,1e-4,all,29,"SCS (GPU, cuDSS)",27,27,5.255,5.258
+infeas,1e-4,all,29,"SCS (CPU, MKL Pardiso)",26,26,6.154,6.139
+infeas,1e-4,all,29,PDLP (OR-Tools),24,26,30.51,18.88
+infeas,1e-4,all,29,PIQP,27,24,3.772,11.88
+infeas,1e-4,all,29,OSQP,16,16,72.06,72.06
+infeas,1e-4,all,29,cuOpt concurrent (GPU),0,0,900,900
+infeas,1e-4,largest,8,cpo3,8,8,0.02254,0.02245
+infeas,1e-4,largest,8,HiGHS,7,8,9.202,0.1222
+infeas,1e-4,largest,8,"SCS (CPU, MKL Pardiso)",8,8,0.3769,0.3435
+infeas,1e-4,largest,8,"SCS (GPU, cuDSS)",8,8,0.4081,0.4132
+infeas,1e-4,largest,8,Clarabel,8,8,0.7104,0.6874
+infeas,1e-4,largest,8,PDLP (OR-Tools),6,7,93.72,47.31
+infeas,1e-4,largest,8,PIQP,7,6,8.135,21.46
+infeas,1e-4,largest,8,OSQP,3,3,207.4,207.4
+infeas,1e-4,largest,8,cuOpt concurrent (GPU),0,0,900,900
+infeas,1e-6,all,29,HiGHS,25,28,9.104,1.728
+infeas,1e-6,all,29,cpo3,27,27,3.659,3.659
+infeas,1e-6,all,29,Clarabel,27,27,3.917,3.909
+infeas,1e-6,all,29,"SCS (CPU, MKL Pardiso)",26,26,6.14,6.126
+infeas,1e-6,all,29,"SCS (GPU, cuDSS)",26,26,6.283,6.261
+infeas,1e-6,all,29,PDLP (OR-Tools),24,26,30.57,18.77
+infeas,1e-6,all,29,PIQP,24,23,12,15.57
+infeas,1e-6,all,29,OSQP,17,17,64.88,64.88
+infeas,1e-6,all,29,cuOpt concurrent (GPU),0,0,900,900
+infeas,1e-6,largest,8,cpo3,8,8,0.02103,0.021
+infeas,1e-6,largest,8,HiGHS,7,8,9.202,0.1222
+infeas,1e-6,largest,8,"SCS (CPU, MKL Pardiso)",8,8,0.342,0.3098
+infeas,1e-6,largest,8,"SCS (GPU, cuDSS)",8,8,0.465,0.4123
+infeas,1e-6,largest,8,Clarabel,8,8,0.7104,0.6874
+infeas,1e-6,largest,8,PDLP (OR-Tools),6,7,94.02,46.72
+infeas,1e-6,largest,8,PIQP,7,5,8.253,45.28
+infeas,1e-6,largest,8,OSQP,2,2,394,394
+infeas,1e-6,largest,8,cuOpt concurrent (GPU),0,0,900,900
+infeas,1e-8,all,29,HiGHS,24,28,12.96,1.722
+infeas,1e-8,all,29,cpo3,27,27,3.659,3.659
+infeas,1e-8,all,29,"SCS (GPU, cuDSS)",27,27,5.451,5.453
+infeas,1e-8,all,29,"SCS (CPU, MKL Pardiso)",26,26,6.135,6.161
+infeas,1e-8,all,29,PDLP (OR-Tools),24,26,30.83,18.18
+infeas,1e-8,all,29,Clarabel,23,23,15.92,15.91
+infeas,1e-8,all,29,PIQP,18,21,45.71,24.98
+infeas,1e-8,all,29,OSQP,15,15,88.81,88.81
+infeas,1e-8,all,29,cuOpt concurrent (GPU),0,0,900,900
+infeas,1e-8,largest,8,cpo3,8,8,0.02083,0.02074
+infeas,1e-8,largest,8,HiGHS,7,8,11.3,0.09789
+infeas,1e-8,largest,8,"SCS (CPU, MKL Pardiso)",8,8,0.333,0.3934
+infeas,1e-8,largest,8,"SCS (GPU, cuDSS)",8,8,0.4649,0.4701
+infeas,1e-8,largest,8,PDLP (OR-Tools),6,7,95.06,45.86
+infeas,1e-8,largest,8,Clarabel,6,6,23.05,22.98
+infeas,1e-8,largest,8,PIQP,3,3,161.6,161.9
+infeas,1e-8,largest,8,OSQP,2,2,389.8,389.8
+infeas,1e-8,largest,8,cuOpt concurrent (GPU),0,0,900,900
+infsdp,1e-4,all,4,SDPA,4,4,0.01857,0.01121
+infsdp,1e-4,all,4,"SCS (CPU, MKL Pardiso)",4,4,0.01332,0.01332
+infsdp,1e-4,all,4,"SCS (GPU, cuDSS)",4,4,0.03047,0.03047
+infsdp,1e-4,all,4,Clarabel,4,4,0.1288,0.1288
+infsdp,1e-4,all,4,CVXOPT,4,4,0.166,0.166
+infsdp,1e-4,largest,4,SDPA,4,4,0.01857,0.01121
+infsdp,1e-4,largest,4,"SCS (CPU, MKL Pardiso)",4,4,0.01332,0.01332
+infsdp,1e-4,largest,4,"SCS (GPU, cuDSS)",4,4,0.03047,0.03047
+infsdp,1e-4,largest,4,Clarabel,4,4,0.1288,0.1288
+infsdp,1e-4,largest,4,CVXOPT,4,4,0.166,0.166

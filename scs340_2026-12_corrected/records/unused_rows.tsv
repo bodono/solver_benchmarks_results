@@ -1,0 +1,16 @@
+campaign	shard	dataset	problem	solver_id	why
+bounds_2026-12	infeas_gb_scs332_cpu_1e-4	netlib_infeasible	greenbea	scs332_cpu_1e-4	SCS 3.3.2 is not in this folder
+bounds_2026-12	infeas_gb_scs332_cpu_1e-6	netlib_infeasible	greenbea	scs332_cpu_1e-6	SCS 3.3.2 is not in this folder
+bounds_2026-12	infeas_gb_scs332_cpu_1e-8	netlib_infeasible	greenbea	scs332_cpu_1e-8	SCS 3.3.2 is not in this folder
+bounds_2026-12	infeas_gb_scs332_cudss_1e-4	netlib_infeasible	greenbea	scs332_cudss_1e-4	SCS 3.3.2 is not in this folder
+bounds_2026-12	infeas_gb_scs332_cudss_1e-6	netlib_infeasible	greenbea	scs332_cudss_1e-6	SCS 3.3.2 is not in this folder
+bounds_2026-12	infeas_gb_scs332_cudss_1e-8	netlib_infeasible	greenbea	scs332_cudss_1e-8	SCS 3.3.2 is not in this folder
+bounds_2026-12	lp_x_cpo3_1e-8_neos-3754224-navua	miplib_relax	neos-3754224-navua	cpo3_1e-8	cpo3 3d20e201; the published row is from 2f8d9da9
+bounds_2026-12	lpbig_x_cpo3_1e-8_Primal2_1000	mittelmann1	Primal2_1000	cpo3_1e-8	cpo3 3d20e201; the published row is from 2f8d9da9
+bounds_2026-12	lpbig_x_cpo3_1e-8_s82	mittelmann2	s82	cpo3_1e-8	cpo3 3d20e201; the published row is from 2f8d9da9
+bounds_2026-12	qp_x_cpo3_1e-8_10034	qplib	10034	cpo3_1e-8	cpo3 3d20e201; the published row is from 2f8d9da9
+bounds_2026-12	qp_x_cpo3_1e-8_10038	qplib	10038	cpo3_1e-8	cpo3 3d20e201; the published row is from 2f8d9da9
+bounds_2026-12	qp_x_cpo3_1e-8_8547	qplib	8547	cpo3_1e-8	cpo3 3d20e201; the published row is from 2f8d9da9
+rel340_2026-12	lp_rel340_scs333_cpu_1e-4_square47	miplib_relax	square47	scs333_cpu_1e-4	ran the released SCS 3.4.0
+rel340_2026-12	lpbig_rel340_scs333_cudss_1e-4_L2CTA3D	mittelmann2	L2CTA3D	scs333_cudss_1e-4	ran the released SCS 3.4.0
+rel340_2026-12	sdp_rel340_scs333_cpu_1e-6_G40mc	mittelmann_sdp	G40mc	scs333_cpu_1e-6	ran the released SCS 3.4.0
