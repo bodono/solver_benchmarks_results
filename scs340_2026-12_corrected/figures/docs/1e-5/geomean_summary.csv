@@ -20,7 +20,7 @@ lp,1e-5,all,scs333_cudss_1e-5,7.292522138609485,penalized,10.0,900.0,341,13,,"SC
 lp,1e-5,all,scs333_cpu_1e-5,8.47131526504647,penalized,10.0,900.0,337,17,,"SCS (CPU, MKL Pardiso)",1e-5,recorded (fixed 0.0001),0.0001
 lp,1e-5,all,clarabel_1e-5,8.98316437770995,penalized,10.0,900.0,334,20,,Clarabel,1e-8,recorded (fixed 0.0001),0.0001
 lp,1e-5,all,piqp_dflt_1e-5,8.281450806449353,penalized,10.0,900.0,325,29,,PIQP,1e-8,recorded (fixed 0.0001),0.0001
-lp,1e-5,all,pdlp_1e-5,16.29264625756076,penalized,10.0,900.0,309,45,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
+lp,1e-5,all,pdlp_1e-5,23.434826284049855,penalized,10.0,900.0,305,49,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
 lp,1e-5,all,cuopt_pdlp_1e-5,20.27519080445479,penalized,10.0,900.0,276,78,,cuOpt PDLP (GPU),1e-5,recorded (fixed 0.0001),0.0001
 lp,1e-5,all,osqp_1e-5,73.15406873094202,penalized,10.0,900.0,222,132,,OSQP,1e-5,recorded (fixed 0.0001),0.0001
 lp,1e-5,largest,scs333_cudss_1e-5,25.01393278452852,penalized,10.0,900.0,82,7,,"SCS (GPU, cuDSS)",1e-5,recorded (fixed 0.0001),0.0001
@@ -29,20 +29,20 @@ lp,1e-5,largest,highs_1e-5,32.870792910748804,penalized,10.0,900.0,76,13,,HiGHS,
 lp,1e-5,largest,clarabel_1e-5,62.47349586169011,penalized,10.0,900.0,73,16,,Clarabel,1e-8,recorded (fixed 0.0001),0.0001
 lp,1e-5,largest,piqp_dflt_1e-5,43.78648193856172,penalized,10.0,900.0,67,22,,PIQP,1e-8,recorded (fixed 0.0001),0.0001
 lp,1e-5,largest,cuopt_pdlp_1e-5,46.10858766583884,penalized,10.0,900.0,59,30,,cuOpt PDLP (GPU),1e-5,recorded (fixed 0.0001),0.0001
-lp,1e-5,largest,pdlp_1e-5,83.64404900019161,penalized,10.0,900.0,59,30,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
+lp,1e-5,largest,pdlp_1e-5,82.14153844635625,penalized,10.0,900.0,58,31,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
 lp,1e-5,largest,osqp_1e-5,346.3988805806958,penalized,10.0,900.0,33,56,,OSQP,1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,all,cuopt_pdlp_1e-5,104.2245062692112,penalized,10.0,5400.0,25,12,,cuOpt PDLP (GPU),1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,all,scs333_cudss_1e-5,253.38150180983013,penalized,10.0,5400.0,25,12,,"SCS (GPU, cuDSS)",1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,all,scs333_cpu_1e-5,335.8424786127911,penalized,10.0,5400.0,25,12,,"SCS (CPU, MKL Pardiso)",1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,all,clarabel_1e-5,649.7495757208785,penalized,10.0,5400.0,22,15,,Clarabel,1e-8,recorded (fixed 0.0001),0.0001
-lpbig,1e-5,all,pdlp_1e-5,846.0923359783687,penalized,10.0,5400.0,16,21,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
+lpbig,1e-5,all,pdlp_1e-5,545.5051245593145,penalized,10.0,5400.0,19,18,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,all,highs_1e-5,1697.2437727231463,penalized,10.0,5400.0,15,22,,HiGHS,1e-7,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,all,osqp_1e-5,1672.5485742016435,penalized,10.0,5400.0,14,23,,OSQP,1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,all,piqp_dflt_1e-5,1258.7281478364791,penalized,10.0,5400.0,13,24,,PIQP,1e-8,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,largest,cuopt_pdlp_1e-5,677.5343144788908,penalized,10.0,5400.0,4,6,,cuOpt PDLP (GPU),1e-5,recorded (fixed 0.0001),0.0001
+lpbig,1e-5,largest,pdlp_1e-5,1733.892219684678,penalized,10.0,5400.0,4,6,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,largest,scs333_cudss_1e-5,1717.651161121843,penalized,10.0,5400.0,3,7,,"SCS (GPU, cuDSS)",1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,largest,scs333_cpu_1e-5,2529.0709362324787,penalized,10.0,5400.0,3,7,,"SCS (CPU, MKL Pardiso)",1e-5,recorded (fixed 0.0001),0.0001
-lpbig,1e-5,largest,pdlp_1e-5,2814.790097836586,penalized,10.0,5400.0,3,7,,PDLP (OR-Tools),1e-5,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,largest,clarabel_1e-5,3454.1907479937636,penalized,10.0,5400.0,2,8,,Clarabel,1e-8,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,largest,highs_1e-5,3533.792260566967,penalized,10.0,5400.0,1,9,,HiGHS,1e-7,recorded (fixed 0.0001),0.0001
 lpbig,1e-5,largest,piqp_dflt_1e-5,3830.1676608147623,penalized,10.0,5400.0,1,9,,PIQP,1e-8,recorded (fixed 0.0001),0.0001

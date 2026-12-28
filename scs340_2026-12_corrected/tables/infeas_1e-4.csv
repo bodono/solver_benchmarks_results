@@ -4,8 +4,8 @@ infeas,1e-4,all,cpo3_inf4_1e-4,3.6599796880127045,penalized,10.0,900.0,27,2,,cpo
 infeas,1e-4,all,clarabel_1e-4,3.90907123097856,penalized,10.0,900.0,27,2,,Clarabel,1e-8,recorded (fixed 0.001),0.001
 infeas,1e-4,all,scs333_cudss_1e-4,5.2575224347668374,penalized,10.0,900.0,27,2,,"SCS (GPU, cuDSS)",1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,all,scs333_cpu_1e-4,6.139164225942565,penalized,10.0,900.0,26,3,,"SCS (CPU, MKL Pardiso)",1e-4,recorded (fixed 0.001),0.001
-infeas,1e-4,all,pdlp_1e-4,18.879574460328676,penalized,10.0,900.0,26,3,,PDLP (OR-Tools),1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,all,piqp_dflt_1e-4,11.884555996001986,penalized,10.0,900.0,24,5,,PIQP,1e-8,recorded (fixed 0.001),0.001
+infeas,1e-4,all,pdlp_1e-4,62.30844411312572,penalized,10.0,900.0,19,10,,PDLP (OR-Tools),1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,all,osqp_1e-4,72.06056855687362,penalized,10.0,900.0,16,13,,OSQP,1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,all,cuopt_1e-4,899.9999999999991,penalized,10.0,900.0,0,29,,cuOpt concurrent (GPU),1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,largest,cpo3_inf4_1e-4,0.022451827133998847,penalized,10.0,900.0,8,0,,cpo3,1e-8,recorded (fixed 0.001),0.001
@@ -13,7 +13,7 @@ infeas,1e-4,largest,highs_1e-4,0.12220441184550346,penalized,10.0,900.0,8,0,,HiG
 infeas,1e-4,largest,scs333_cpu_1e-4,0.343489153432019,penalized,10.0,900.0,8,0,,"SCS (CPU, MKL Pardiso)",1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,largest,scs333_cudss_1e-4,0.4131542647371731,penalized,10.0,900.0,8,0,,"SCS (GPU, cuDSS)",1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,largest,clarabel_1e-4,0.687434870913318,penalized,10.0,900.0,8,0,,Clarabel,1e-8,recorded (fixed 0.001),0.001
-infeas,1e-4,largest,pdlp_1e-4,47.31397057696563,penalized,10.0,900.0,7,1,,PDLP (OR-Tools),1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,largest,piqp_dflt_1e-4,21.458618837176903,penalized,10.0,900.0,6,2,,PIQP,1e-8,recorded (fixed 0.001),0.001
+infeas,1e-4,largest,pdlp_1e-4,168.91002824867667,penalized,10.0,900.0,4,4,,PDLP (OR-Tools),1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,largest,osqp_1e-4,207.43178328799033,penalized,10.0,900.0,3,5,,OSQP,1e-4,recorded (fixed 0.001),0.001
 infeas,1e-4,largest,cuopt_1e-4,899.9999999999999,penalized,10.0,900.0,0,8,,cuOpt concurrent (GPU),1e-4,recorded (fixed 0.001),0.001

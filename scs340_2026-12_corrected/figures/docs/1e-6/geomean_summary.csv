@@ -20,7 +20,7 @@ lp,1e-6,all,scs333_cudss_1e-6,9.813900510809969,penalized,10.0,900.0,333,21,,"SC
 lp,1e-6,all,scs333_cpu_1e-6,10.777614786828305,penalized,10.0,900.0,331,23,,"SCS (CPU, MKL Pardiso)",1e-6,recorded (fixed 1e-05),1e-05
 lp,1e-6,all,clarabel_1e-6,9.858857605351592,penalized,10.0,900.0,330,24,,Clarabel,1e-8,recorded (fixed 1e-05),1e-05
 lp,1e-6,all,piqp_dflt_1e-6,9.147099507119357,penalized,10.0,900.0,321,33,,PIQP,1e-8,recorded (fixed 1e-05),1e-05
-lp,1e-6,all,pdlp_1e-6,17.691262575083222,penalized,10.0,900.0,308,46,,PDLP (OR-Tools),1e-6,recorded (fixed 1e-05),1e-05
+lp,1e-6,all,pdlp_1e-6,27.728262730869766,penalized,10.0,900.0,298,56,,PDLP (OR-Tools),1e-6,recorded (fixed 1e-05),1e-05
 lp,1e-6,all,cuopt_pdlp_1e-6,18.646612586216655,penalized,10.0,900.0,282,72,,cuOpt PDLP (GPU),1e-6,recorded (fixed 1e-05),1e-05
 lp,1e-6,all,osqp_1e-6,128.75109406636048,penalized,10.0,900.0,178,176,,OSQP,1e-6,recorded (fixed 1e-05),1e-05
 lp,1e-6,largest,scs333_cudss_1e-6,36.845461165552244,penalized,10.0,900.0,77,12,,"SCS (GPU, cuDSS)",1e-6,recorded (fixed 1e-05),1e-05
@@ -28,7 +28,7 @@ lp,1e-6,largest,highs_1e-6,32.870792910748804,penalized,10.0,900.0,76,13,,HiGHS,
 lp,1e-6,largest,scs333_cpu_1e-6,46.81966002217845,penalized,10.0,900.0,75,14,,"SCS (CPU, MKL Pardiso)",1e-6,recorded (fixed 1e-05),1e-05
 lp,1e-6,largest,clarabel_1e-6,64.60086342176767,penalized,10.0,900.0,72,17,,Clarabel,1e-8,recorded (fixed 1e-05),1e-05
 lp,1e-6,largest,piqp_dflt_1e-6,45.65466120430369,penalized,10.0,900.0,66,23,,PIQP,1e-8,recorded (fixed 1e-05),1e-05
-lp,1e-6,largest,pdlp_1e-6,89.5194952050162,penalized,10.0,900.0,60,29,,PDLP (OR-Tools),1e-6,recorded (fixed 1e-05),1e-05
+lp,1e-6,largest,pdlp_1e-6,85.67259113970906,penalized,10.0,900.0,59,30,,PDLP (OR-Tools),1e-6,recorded (fixed 1e-05),1e-05
 lp,1e-6,largest,cuopt_pdlp_1e-6,56.42342314932654,penalized,10.0,900.0,56,33,,cuOpt PDLP (GPU),1e-6,recorded (fixed 1e-05),1e-05
 lp,1e-6,largest,osqp_1e-6,469.9286148455748,penalized,10.0,900.0,20,69,,OSQP,1e-6,recorded (fixed 1e-05),1e-05
 sdp,1e-6,all,sdpa_1e-6,45.59043638143518,penalized,10.0,2700.0,70,24,,SDPA,1e-7,recorded (fixed 1e-05),1e-05

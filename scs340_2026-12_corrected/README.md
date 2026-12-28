@@ -2,7 +2,7 @@
 
 The results of [`../scs340_2026-12`](../scs340_2026-12/) after an audit of the harness: 8,361 of its rows run again with the fixes, and every row scored again. **Use these numbers, not the original folder's.** They are the ones on the [SCS benchmarks page](https://www.cvxgrp.org/scs/benchmarks/).
 
-A solve is a returned solution (or, on infeasible problems, a certificate) that passes the harness's own check against the problem data at ten times the target, within 1.01 times the time limit, whatever the solver reported. Times are shifted geometric means of wall-clock time (shift 10 s, each failure charged three times the limit). Hardware, solver versions, settings and limits are the original campaign's ([MANIFEST.md](../scs340_2026-12/MANIFEST.md)).
+A solve is a returned solution (or, on infeasible problems, a certificate) that passes the harness's own check against the problem data at ten times the target, within 1.01 times the time limit, whatever the solver reported. Times are shifted geometric means of wall-clock time (shift 10 s, each failure charged three times the limit). Hardware, solver versions, settings and limits are the original campaign's ([MANIFEST.md](../scs340_2026-12/MANIFEST.md)), except that PDLP ran on 4 threads instead of 1.
 
 ## What changed
 
@@ -17,7 +17,7 @@ Verified solves at 1e-4 (infeasible LPs: at 1e-8), original → corrected. [`tab
 | cuOpt concurrent (GPU) | 154 → 156 | 298 → 315 | 25 → 28 | – | 0 |
 | cuOpt PDLP (GPU) | – | 212 → 273 | 24 → 26 | – | – |
 | HiGHS | 105 → 103 | 341 | 15 | – | 24 → 28 |
-| PDLP (OR-Tools) | – | 285 → 313 | 18 → 21 | – | 24 → 26 |
+| PDLP (OR-Tools) | – | 285 → 310 | 18 → 23 | – | 24 → 19 |
 | PIQP | 152 → 151 | 322 → 328 | 12 → 13 | – | 18 → 21 |
 | ProxQP | 116 → 122 | – | – | – | – |
 | SDPA | – | – | – | 61 → 87 | – |
@@ -34,6 +34,15 @@ The fixes are in [bodono/solver_benchmarks#171](https://github.com/bodono/solver
 - **One duality gap for every QP and LP.** Clarabel and cpo3 were judged by the gap of their conic form. Of their runs shown here, every row this could change was run again. Their runs at 1e-4 and 1e-6 on the QPs, LPs and Mittelmann LPs, which are in `merged/` but not shown, keep the conic gap.
 - **Time limit.** Loading the problem counted against the limit. The rows of Clarabel, OSQP and SCS shown here that the harness had stopped on the Mittelmann set were run again with the full 1800 s, which cpo3 already had. Clarabel's run on `L1_sixm250obs` gave no result (its container was lost each time, probably out of memory), so its original row, a failure, stands.
 - **`greenbea`** (infeasible LPs) was posed with more than its first set of bounds. Every solver was run on it again.
+
+One setting changed too. **PDLP runs on 4 threads on every set**, like the other multithreaded solvers; the original campaign gave it 1, its default. The threads speed up large problems, but on these hosts (Modal containers) they cost about 0.3 ms per iteration, which slows down small ones. Verified solves with the bounds fixed:
+
+| PDLP (OR-Tools) | LPs, 1e-4 / 1e-5 / 1e-6 | Mittelmann LPs, 1e-4 / 1e-5 | infeasible LPs, 1e-4 / 1e-6 / 1e-8 |
+|---|---|---|---|
+| 1 thread | 313 / 309 / 308 | 21 / 16 | 26 / 26 / 26 |
+| 4 threads (used here) | 310 / 305 / 298 | 23 / 19 | 19 / 19 / 19 |
+
+[`records/pdlp_threads.csv`](records/pdlp_threads.csv) compares the two runs problem by problem, and [`records/pdlp_1_thread_rows.jsonl`](records/pdlp_1_thread_rows.jsonl) has the 1-thread rows.
 
 SCS 3.3.2 is left out here; its comparison with 3.4.0 is in the original folder.
 
@@ -82,7 +91,7 @@ Cells are *verified solves / problems · mean time*. "Largest quartile" is the q
 | Clarabel | 1e-8 | 336/354 · 8.54 s | 74/89 · 59.3 s | 334/354 · 8.98 s | 73/89 · 62.5 s | 330/354 · 9.86 s | 72/89 · 64.6 s |
 | PIQP | 1e-8 | 328/354 · 7.64 s | 67/89 · 43.8 s | 325/354 · 8.28 s | 67/89 · 43.8 s | 321/354 · 9.15 s | 66/89 · 45.7 s |
 | cuOpt concurrent (GPU) | 1e-4 / 1e-5 / 1e-6 | 315/354 · 7.39 s | 63/89 · 33.2 s | 315/354 · 7.41 s | 64/89 · 30.8 s | 317/354 · 6.96 s | 63/89 · 32.9 s |
-| PDLP (OR-Tools) | 1e-4 / 1e-5 / 1e-6 | 313/354 · 14.0 s | 62/89 · 69.5 s | 309/354 · 16.3 s | 59/89 · 83.6 s | 308/354 · 17.7 s | 60/89 · 89.5 s |
+| PDLP (OR-Tools) | 1e-4 / 1e-5 / 1e-6 | 310/354 · 19.2 s | 66/89 · 55.3 s | 305/354 · 23.4 s | 58/89 · 82.1 s | 298/354 · 27.7 s | 59/89 · 85.7 s |
 | cuOpt PDLP (GPU) | 1e-4 / 1e-5 / 1e-6 | 273/354 · 20.8 s | 58/89 · 48.0 s | 276/354 · 20.3 s | 59/89 · 46.1 s | 282/354 · 18.6 s | 56/89 · 56.4 s |
 | OSQP | 1e-4 / 1e-5 / 1e-6 | 263/354 · 41.9 s | 44/89 · 223 s | 222/354 · 73.2 s | 33/89 · 346 s | 178/354 · 129 s | 20/89 · 470 s |
 <!-- /table:lp -->
@@ -99,8 +108,8 @@ Cells are *verified solves / problems · mean time*. "Largest quartile" is the q
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 / 1e-5 | 27/37 · 178 s | 3/10 · 1599 s | 25/37 · 253 s | 3/10 · 1718 s |
 | SCS 3.4.0 (CPU, MKL Pardiso) | 1e-4 / 1e-5 | 27/37 · 228 s | 3/10 · 2312 s | 25/37 · 336 s | 3/10 · 2529 s |
 | cuOpt PDLP (GPU) | 1e-4 / 1e-5 | 26/37 · 83.0 s | 6/10 · 229 s | 25/37 · 104 s | 4/10 · 678 s |
+| PDLP (OR-Tools) | 1e-4 / 1e-5 | 23/37 · 357 s | 4/10 · 1076 s | 19/37 · 546 s | 4/10 · 1734 s |
 | Clarabel | 1e-8 | 23/37 · 578 s | 2/10 · 3454 s | 22/37 · 650 s | 2/10 · 3454 s |
-| PDLP (OR-Tools) | 1e-4 / 1e-5 | 21/37 · 465 s | 4/10 · 1545 s | 16/37 · 846 s | 3/10 · 2815 s |
 | OSQP | 1e-4 / 1e-5 | 17/37 · 1146 s | 1/10 · 4490 s | 14/37 · 1673 s | 1/10 · 4839 s |
 | HiGHS | 1e-7 | 15/37 · 1697 s | 1/10 · 3534 s | 15/37 · 1697 s | 1/10 · 3534 s |
 | PIQP | 1e-8 | 13/37 · 1259 s | 1/10 · 3830 s | 13/37 · 1259 s | 1/10 · 3830 s |
@@ -134,8 +143,8 @@ A solve is a verified certificate. cuOpt returns none, so it scores 0. For HiGHS
 | Clarabel | 1e-8 | 27/29 · 3.91 s | 27/29 · 3.91 s | 23/29 · 15.9 s |
 | SCS 3.4.0 (GPU, cuDSS) | 1e-4 / 1e-6 / 1e-8 | 27/29 · 5.26 s | 26/29 · 6.26 s | 27/29 · 5.45 s |
 | SCS 3.4.0 (CPU, MKL Pardiso) | 1e-4 / 1e-6 / 1e-8 | 26/29 · 6.14 s | 26/29 · 6.13 s | 26/29 · 6.16 s |
-| PDLP (OR-Tools) | 1e-4 / 1e-6 / 1e-8 | 26/29 · 18.9 s | 26/29 · 18.8 s | 26/29 · 18.2 s |
 | PIQP | 1e-8 | 24/29 · 11.9 s | 23/29 · 15.6 s | 21/29 · 25.0 s |
+| PDLP (OR-Tools) | 1e-4 / 1e-6 / 1e-8 | 19/29 · 62.3 s | 19/29 · 62.1 s | 19/29 · 60.1 s |
 | OSQP | 1e-4 / 1e-6 / 1e-8 | 16/29 · 72.1 s | 17/29 · 64.9 s | 15/29 · 88.8 s |
 | cuOpt concurrent (GPU) | 1e-4 / 1e-6 / 1e-8 | 0/29 · 900 s | 0/29 · 900 s | 0/29 · 900 s |
 <!-- /table:infeas -->
@@ -158,8 +167,8 @@ A solve is a verified certificate. cuOpt returns none, so it scores 0. For HiGHS
 
 - [`records/replaced_rows.tsv`](records/replaced_rows.tsv) lists every replaced row with its old and new status and time; [`records/shards.tsv`](records/shards.tsv) gives each re-run shard's harness commit, host, GPU and solver commit. A replaced row names its shard in `metadata.rerun`.
 - Every other row is the original campaign's, unchanged but for SDPA's time. A row's own `status` is what the solver reported; `per_problem/` has the verified one.
-- The re-run used the original solver versions, settings, host type (AMD EPYC Zen 3, 4 cores) and GPU (A100-SXM4-80GB, with driver 620.70.10; the original SCS runs had 620.70.06), and solver_benchmarks `a443c924`.
-- **Threads**, as in the original campaign: SCS, Clarabel, HiGHS, PIQP, SDPA and cuOpt had 4. PDLP ran on 1, its default, and so did cpo3.
+- The re-run used the original solver versions, settings (PDLP's threads aside), host type (AMD EPYC Zen 3, 4 cores) and GPU (A100-SXM4-80GB, with driver 620.70.10; the original SCS runs had 620.70.06), and solver_benchmarks `a443c924`.
+- **Threads:** SCS, Clarabel, HiGHS, PIQP, SDPA, PDLP and cuOpt had 4, and cpo3 ran on 1. All but PDLP are as in the original campaign.
 - **SCS builds.** Every SCS row is from the original campaign's builds of 3.4.0 (cores `afb60b25` and, on SDPs, `9e403685`). The release (core `14a55d06`) differs from `afb60b25` only in checking the time limit at every iteration, its version string, the default iteration limit and the log's format. `9e403685` is an earlier 3.4.0 build, before cvxgrp/scs#569 to cvxgrp/scs#573 and cvxgrp/scs#576.
 - **Released build.** Three SCS runs were repeated once with the release (scs-python `cc91304f`): the two that returned a good enough point just after the cutoff, and the one of those the harness had stopped that had a realistic chance. They are in [`records/released_build_rows.jsonl`](records/released_build_rows.jsonl) and not in the tables or figures. `L2CTA3D` (GPU, 1e-4) passes at 1800.7 s, which would give SCS with cuDSS 28 of the 37 Mittelmann LPs. `square47` (CPU, 1e-4) and `G40mc` (CPU, 1e-6) reach the time limit just short of the check: worst error 1.09e-3 against 1e-3, and 1.3e-5 against 1e-5.
 - [`records/unused_rows.tsv`](records/unused_rows.tsv) lists the re-run rows that are not used and why.
@@ -170,6 +179,7 @@ A solve is a verified certificate. cuOpt returns none, so it scores 0. For HiGHS
 
 ```bash
 python tools/build.py verify            # check every row; per_problem/
+python tools/build.py threads           # records/pdlp_threads.csv
 python tools/build.py figures readme 1e-4   # also docs and tables; 1e-5, 1e-6, infeas_1e-4, ... (build.py list)
 python tools/tables.py check            # the tables above are what the CSVs give
 ```

@@ -12,7 +12,8 @@ used from them is in merged/. The other steps need only this folder.
 
 Which rows are used:
 - The published rows are ../scs340_2026-12/merged/, without SCS 3.3.2.
-- A row of the campaigns bounds_2026-12 and rel340_2026-12 replaces the published row of its problem and solver id.
+- A row of the campaigns bounds_2026-12, rel340_2026-12 and pdlp4t_2026-12 replaces the published row of its problem and
+  solver id. pdlp4t_2026-12 is every PDLP row on 4 threads; it replaces the PDLP rows of bounds_2026-12, which ran on 1.
 - Not used, and listed in records/unused_rows.tsv: cpo3 rows from another commit than the published row's (bounds_2026-12
   ran 3d20e201 on six problems whose published row is from 2f8d9da9; rel340_2026-12 ran them again with 2f8d9da9); SCS
   rows of rel340_2026-12, which ran the released SCS 3.4.0, a later commit than every other SCS row (README.md reports
@@ -77,12 +78,12 @@ def merge(rerun: Path) -> None:
     published = {fam: {key(r): (cpo3_commit(r) if r["solver_id"].startswith("cpo3") else "") for r in rows_of(PUBLISHED / folder / "results.jsonl")}
                  for fam, folder in FAMILIES.items()}
     new: dict = collections.defaultdict(dict)
-    unused, shards = [], []
-    for campaign in ("bounds_2026-12", "rel340_2026-12"):
+    unused, shards, one_thread = [], [], []
+    settings: dict = collections.defaultdict(dict)
+    for campaign in ("bounds_2026-12", "rel340_2026-12", "pdlp4t_2026-12"):
         for directory in sorted(d for d in (rerun / campaign).iterdir() if d.is_dir()):
             shard, fam = directory.name, directory.name.split("_")[0]
             host = (directory / "host.txt").read_text() if (directory / "host.txt").exists() else ""
-            used = 0
             for r in rows_of(directory / "results.jsonl") if (directory / "results.jsonl").exists() else ():
                 k = key(r)
                 if k not in published[fam]:
@@ -94,22 +95,35 @@ def merge(rerun: Path) -> None:
                 if why:
                     unused.append((campaign, shard, *k, why))
                     continue
+                if campaign == "pdlp4t_2026-12":
+                    if (r.get("info") or {}).get("threads") != 4 and r["status"] != "skipped_unsupported":
+                        sys.exit(f"{shard}: {k} did not run on 4 threads")
+                    old = new[fam].pop(k)
+                    ran = old["metadata"]["rerun"]
+                    if ran["campaign"] != "bounds_2026-12":
+                        sys.exit(f"{shard}: a second row for {k}")
+                    unused.append((ran["campaign"], ran["shard"], *k, "PDLP's 1-thread run; its 4-thread run is used"))
+                    one_thread.append(old)
                 if k in new[fam]:
                     sys.exit(f"{shard}: a second row for {k}")
                 r.setdefault("metadata", {})["rerun"] = {"campaign": campaign, "shard": shard}
                 new[fam][k] = r
-                used += 1
+            if (directory / "manifest.json").exists():
+                for s in json.loads((directory / "manifest.json").read_text())["config"]["solvers"]:
+                    settings[campaign, shard][s["id"]] = s["settings"]
 
             def first(pattern, needed=False):
                 found = re.findall(pattern, host, re.M)
                 if needed and host and not found:
                     sys.exit(f"{shard}: host.txt has no {pattern}")
                 return found[0] if found else ""
-            shards.append((campaign, shard, used, first(r"^harness (\S+)", True), " ".join(sorted(set(re.findall(r"host=(\S+)", host)))),
+            shards.append((campaign, shard, first(r"^harness (\S+)", True), " ".join(sorted(set(re.findall(r"host=(\S+)", host)))),
                            first(r"^gpu:? ?(NVIDIA[^,\n]*)") or first(r"(NVIDIA [^,\n]*)"),
                            first(r"^scs-python \S+ scs_source (\S+)", True) if "scs3" in shard else "",
                            first(r"^cpo3_build commit ([0-9a-f]{40})", True) if "cpo3" in shard else "",
                            first(r"container start (\S+)")))
+    used = collections.Counter((r["metadata"]["rerun"]["campaign"], r["metadata"]["rerun"]["shard"]) for f in new.values() for r in f.values())
+    shards = [(*s[:2], used[s[:2]], *s[2:]) for s in shards]
     records = HERE / "records"
     records.mkdir(exist_ok=True)
     replaced = []
@@ -117,6 +131,7 @@ def merge(rerun: Path) -> None:
         out = HERE / "merged" / folder
         out.mkdir(parents=True, exist_ok=True)
         counts = collections.Counter()
+        ran_with: dict = {}
         with open(out / "results.jsonl", "w", encoding="utf-8") as f:
             for r in rows_of(PUBLISHED / folder / "results.jsonl"):
                 k = key(r)
@@ -128,6 +143,9 @@ def merge(rerun: Path) -> None:
                                      n["status"], *(f"{x.get('run_time_seconds') or 0:.3f}" for x in (r, n))))
                     r = n
                     counts[k[2]] += 1
+                    s = settings[n["metadata"]["rerun"]["campaign"], n["metadata"]["rerun"]["shard"]].get(k[2])
+                    if ran_with.setdefault(k[2], s) != s:
+                        sys.exit(f"{folder}: {k[2]} ran with two settings: {ran_with[k[2]]} and {s}")
                 total = ((r.get("info") or {}).get("time") or {}).get("total") if k[2].startswith("sdpa_") else None
                 if total is not None:
                     r["metadata"]["run_time_seconds_recorded"] = r["run_time_seconds"]
@@ -137,6 +155,7 @@ def merge(rerun: Path) -> None:
             sys.exit(f"{fam}: re-run rows without a published row: {sorted(new[fam])[:5]}")
         manifest = json.loads((PUBLISHED / folder / "manifest.json").read_text())
         manifest["rerun"] = {"harness": "a443c924f9b93165eed81f6cfa07144eb4915852", "rows_replaced": dict(sorted(counts.items())),
+                             "settings": dict(sorted(ran_with.items())), "note": "config and derived describe the published campaign; settings are the replaced rows'",
                              "removed": "SCS 3.3.2 (scs332_*)", "published": "../scs340_2026-12"}
         (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
         print(folder, sum(counts.values()), "rows replaced")
@@ -149,6 +168,8 @@ def merge(rerun: Path) -> None:
     tsv("replaced_rows.tsv", ["family", "dataset", "problem", "solver_id", "campaign", "shard", "published_status", "new_status",
                               "published_seconds", "new_seconds"], replaced)
     tsv("unused_rows.tsv", ["campaign", "shard", "dataset", "problem", "solver_id", "why"], unused)
+    with open(records / "pdlp_1_thread_rows.jsonl", "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(r) + "\n" for r in one_thread)
     tsv("shards.tsv", ["campaign", "shard", "rows_used", "harness", "cpu_family/model", "gpu", "scs_core", "cpo3", "started"], shards)
 
 
@@ -192,6 +213,38 @@ def verify(names: list) -> None:
         per_problem(name, rows)
         print(name, len(rows), "rows verified;", len(carriers), "size carriers;", {k: sum(v.values()) for k, v in res.items()
                                                                                if k in ("demoted", "promoted", "over_time_limit")})
+
+
+def threads() -> None:
+    """records/pdlp_threads.csv: every PDLP problem on 1 and on 4 threads, both checked as in verify (which must have run)."""
+    from solver_benchmarks.analysis.derive import kkt_verify
+    work = Path(os.environ["WORK"]) / "threads"
+    one = list(rows_of(HERE / "records" / "pdlp_1_thread_rows.jsonl"))
+    lines = []
+    for fam in ("lp", "lpbig", "infeas"):
+        ran = {key(r): r for r in rows_of(HERE / "merged" / FAMILIES[fam] / "results.jsonl") if r["solver_id"].startswith("pdlp_")}
+        for tol in TARGETS[fam]:
+            name, sid = f"{fam}_{tol}", f"pdlp_{tol}"
+            d = work / name
+            d.mkdir(parents=True, exist_ok=True)
+            mine = {key(r): r for r in one if r["solver_id"] == sid and r["metadata"]["rerun"]["shard"].split("_")[0] == fam}
+            (d / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in mine.values()))
+            (d / "manifest.json").write_bytes((HERE / "merged" / FAMILIES[fam] / "manifest.json").read_bytes())
+            kkt_verify(d, work / "verified" / name, tol=10 * float(tol), promote=True, overwrite=True)
+            checked = {key(r): r["status"] for r in rows_of(work / "verified" / name / "results.jsonl")}
+            with open(HERE / "per_problem" / f"{name}.csv", encoding="utf-8", newline="") as f:
+                now = {(r["dataset"], r["problem"], sid): r[f"{sid}_status"] for r in csv.DictReader(f)}
+            for k in sorted(now):
+                lines.append([fam, tol, *k[:2]])
+                for r, status in ((mine[k], checked[k]), (ran[k], now[k])):
+                    seconds = r.get("run_time_seconds")
+                    lines[-1] += [r["status"], status, r.get("iterations"), "" if seconds is None else f"{seconds:.3f}"]
+    with open(HERE / "records" / "pdlp_threads.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["set", "target", "dataset", "problem", *(f"{c}_{t}" for t in ("1_thread", "4_threads")
+                                                                    for c in ("reported", "verified", "iterations", "time"))])
+        w.writerows(lines)
+    print(len(lines), "problems and targets")
 
 
 def per_problem(name: str, rows: list) -> None:
@@ -267,7 +320,7 @@ def figures(which: str, tol: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=("merge", "verify", "figures", "list"))
+    ap.add_argument("step", choices=("merge", "verify", "threads", "figures", "list"))
     ap.add_argument("names", nargs="*")
     ap.add_argument("--rerun", type=Path)
     a = ap.parse_args()
@@ -276,6 +329,8 @@ def main() -> None:
         merge(a.rerun)
     elif a.step == "verify":
         verify(a.names or every)
+    elif a.step == "threads":
+        threads()
     elif a.step == "figures":
         figures(*a.names)
     else:

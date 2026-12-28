@@ -7657,6 +7657,279 @@
    "scs333_cudss_1e-6": 1,
    "scs333_cudss_1e-8": 1
   },
+  "settings": {
+   "clarabel_1e-4": {
+    "threads": 4,
+    "time_limit": 300.0,
+    "tol_feas": 0.0001,
+    "tol_gap_abs": 0.0001,
+    "tol_gap_rel": 0.0001,
+    "tol_infeas_abs": 0.0001,
+    "tol_infeas_rel": 1e-08
+   },
+   "clarabel_1e-6": {
+    "threads": 4,
+    "time_limit": 300.0,
+    "tol_feas": 1e-06,
+    "tol_gap_abs": 1e-06,
+    "tol_gap_rel": 1e-06,
+    "tol_infeas_abs": 1e-06,
+    "tol_infeas_rel": 1e-08
+   },
+   "clarabel_1e-8": {
+    "threads": 4,
+    "time_limit": 300.0,
+    "tol_feas": 1e-08,
+    "tol_gap_abs": 1e-08,
+    "tol_gap_rel": 1e-08,
+    "tol_infeas_abs": 1e-08,
+    "tol_infeas_rel": 1e-08
+   },
+   "cpo3_1e-4": {
+    "max_iters": 200,
+    "threads": 1,
+    "time_limit": 300.0,
+    "tol_feas": 0.0001,
+    "tol_gap_abs": 0.0001,
+    "tol_gap_rel": 0.0001,
+    "tol_infeas_abs": 0.0001,
+    "tol_infeas_rel": 1e-08,
+    "verbose": false
+   },
+   "cpo3_1e-6": {
+    "max_iters": 200,
+    "threads": 1,
+    "time_limit": 300.0,
+    "tol_feas": 1e-06,
+    "tol_gap_abs": 1e-06,
+    "tol_gap_rel": 1e-06,
+    "tol_infeas_abs": 1e-06,
+    "tol_infeas_rel": 1e-08,
+    "verbose": false
+   },
+   "cpo3_1e-8": {
+    "max_iters": 200,
+    "threads": 1,
+    "time_limit": 300.0,
+    "tol_feas": 1e-08,
+    "tol_gap_abs": 1e-08,
+    "tol_gap_rel": 1e-08,
+    "tol_infeas_abs": 1e-08,
+    "tol_infeas_rel": 1e-08,
+    "verbose": false
+   },
+   "cpo3_inf4_1e-8": {
+    "max_iters": 200,
+    "threads": 1,
+    "time_limit": 300.0,
+    "tol_feas": 1e-08,
+    "tol_gap_abs": 1e-08,
+    "tol_gap_rel": 1e-08,
+    "tol_infeas_abs": 0.0001,
+    "tol_infeas_rel": 1e-08,
+    "verbose": false
+   },
+   "cpo3_inf6_1e-8": {
+    "max_iters": 200,
+    "threads": 1,
+    "time_limit": 300.0,
+    "tol_feas": 1e-08,
+    "tol_gap_abs": 1e-08,
+    "tol_gap_rel": 1e-08,
+    "tol_infeas_abs": 1e-06,
+    "tol_infeas_rel": 1e-08,
+    "verbose": false
+   },
+   "cuopt_1e-4": {
+    "dual_infeasible_tolerance": 1e-10,
+    "eps": 0.0001,
+    "infeasibility_detection": true,
+    "primal_infeasible_tolerance": 1e-10,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "cuopt_1e-6": {
+    "dual_infeasible_tolerance": 1e-10,
+    "eps": 1e-06,
+    "infeasibility_detection": true,
+    "primal_infeasible_tolerance": 1e-10,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "cuopt_1e-8": {
+    "dual_infeasible_tolerance": 1e-10,
+    "eps": 1e-08,
+    "infeasibility_detection": true,
+    "primal_infeasible_tolerance": 1e-10,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "highs_1e-4": {
+    "dual_feasibility_tolerance": 0.0001,
+    "primal_feasibility_tolerance": 0.0001,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "highs_1e-6": {
+    "dual_feasibility_tolerance": 1e-06,
+    "primal_feasibility_tolerance": 1e-06,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "highs_1e-7": {
+    "dual_feasibility_tolerance": 1e-07,
+    "primal_feasibility_tolerance": 1e-07,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "highs_1e-8": {
+    "dual_feasibility_tolerance": 1e-08,
+    "primal_feasibility_tolerance": 1e-08,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "osqp_1e-4": {
+    "eps_abs": 0.0001,
+    "eps_dual_inf": 0.0001,
+    "eps_prim_inf": 0.0001,
+    "eps_rel": 0.0001,
+    "max_iter": 1000000,
+    "time_limit": 300.0
+   },
+   "osqp_1e-6": {
+    "eps_abs": 1e-06,
+    "eps_dual_inf": 1e-06,
+    "eps_prim_inf": 1e-06,
+    "eps_rel": 1e-06,
+    "max_iter": 1000000,
+    "time_limit": 300.0
+   },
+   "osqp_1e-8": {
+    "eps_abs": 1e-08,
+    "eps_dual_inf": 1e-08,
+    "eps_prim_inf": 1e-08,
+    "eps_rel": 1e-08,
+    "max_iter": 1000000,
+    "time_limit": 300.0
+   },
+   "pdlp_1e-4": {
+    "eps_abs": 0.0001,
+    "eps_rel": 0.0001,
+    "parameters_text": "termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible: 1e-08 }",
+    "solver_time_limit_sec": 300.0,
+    "threads": 4
+   },
+   "pdlp_1e-5": {
+    "eps_abs": 1e-05,
+    "eps_rel": 1e-05,
+    "parameters_text": "termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible: 1e-08 }",
+    "solver_time_limit_sec": 300.0,
+    "threads": 4
+   },
+   "pdlp_1e-6": {
+    "eps_abs": 1e-06,
+    "eps_rel": 1e-06,
+    "parameters_text": "termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible: 1e-08 }",
+    "solver_time_limit_sec": 300.0,
+    "threads": 4
+   },
+   "pdlp_1e-8": {
+    "eps_abs": 1e-08,
+    "eps_rel": 1e-08,
+    "parameters_text": "termination_criteria { eps_primal_infeasible: 1e-08 eps_dual_infeasible: 1e-08 }",
+    "solver_time_limit_sec": 300.0,
+    "threads": 4
+   },
+   "piqp_1e-4": {
+    "eps_abs": 0.0001,
+    "eps_dual_inf": 0.0001,
+    "eps_primal_inf": 0.0001,
+    "eps_rel": 0.0001,
+    "max_iter": 1000000,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "piqp_1e-6": {
+    "eps_abs": 1e-06,
+    "eps_dual_inf": 1e-06,
+    "eps_primal_inf": 1e-06,
+    "eps_rel": 1e-06,
+    "max_iter": 1000000,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "piqp_1e-8": {
+    "eps_abs": 1e-08,
+    "eps_dual_inf": 1e-08,
+    "eps_primal_inf": 1e-08,
+    "eps_rel": 1e-08,
+    "max_iter": 1000000,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "piqp_dflt_1e-8": {
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "piqp_dflt_inf6_1e-8": {
+    "eps_dual_inf": 1e-06,
+    "eps_primal_inf": 1e-06,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "piqp_dflt_inf8_1e-8": {
+    "eps_dual_inf": 1e-08,
+    "eps_primal_inf": 1e-08,
+    "threads": 4,
+    "time_limit": 300.0
+   },
+   "scs333_cpu_1e-4": {
+    "eps_abs": 0.0001,
+    "eps_infeas": 1e-07,
+    "eps_rel": 0.0001,
+    "max_iters": 1000000,
+    "time_limit_secs": 300.0
+   },
+   "scs333_cpu_1e-6": {
+    "eps_abs": 1e-06,
+    "eps_infeas": 1e-07,
+    "eps_rel": 1e-06,
+    "max_iters": 1000000,
+    "time_limit_secs": 300.0
+   },
+   "scs333_cpu_1e-8": {
+    "eps_abs": 1e-08,
+    "eps_infeas": 1e-08,
+    "eps_rel": 1e-08,
+    "max_iters": 1000000,
+    "time_limit_secs": 300.0
+   },
+   "scs333_cudss_1e-4": {
+    "eps_abs": 0.0001,
+    "eps_infeas": 1e-07,
+    "eps_rel": 0.0001,
+    "linear_solver": "cudss",
+    "max_iters": 1000000,
+    "time_limit_secs": 300.0
+   },
+   "scs333_cudss_1e-6": {
+    "eps_abs": 1e-06,
+    "eps_infeas": 1e-07,
+    "eps_rel": 1e-06,
+    "linear_solver": "cudss",
+    "max_iters": 1000000,
+    "time_limit_secs": 300.0
+   },
+   "scs333_cudss_1e-8": {
+    "eps_abs": 1e-08,
+    "eps_infeas": 1e-08,
+    "eps_rel": 1e-08,
+    "linear_solver": "cudss",
+    "max_iters": 1000000,
+    "time_limit_secs": 300.0
+   }
+  },
+  "note": "config and derived describe the published campaign; settings are the replaced rows'",
   "removed": "SCS 3.3.2 (scs332_*)",
   "published": "../scs340_2026-12"
  }

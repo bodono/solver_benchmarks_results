@@ -8083,6 +8083,8 @@
  "rerun": {
   "harness": "a443c924f9b93165eed81f6cfa07144eb4915852",
   "rows_replaced": {},
+  "settings": {},
+  "note": "config and derived describe the published campaign; settings are the replaced rows'",
   "removed": "SCS 3.3.2 (scs332_*)",
   "published": "../scs340_2026-12"
  }
