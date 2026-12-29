@@ -305,6 +305,7 @@ def figures(which: str, tol: str) -> None:
         if len(fams) > 1 and tag != "1e-6":
             argv += ["--grid", str(out / ("landing_grid.png" if tag == "1e-4" else f"landing_grid_{tag}.png"))]
     if which == "docs":
+        mf.GRID_ROWS = (("lp", "largest"), ("lpbig", "all"), ("qp", "largest"))  # the order of the page's sections
         for base in ("cpo3", "cpo3_inf4", "cpo3_inf6"):
             argv += ["--exclude-solver", base]
     if which == "readme":
