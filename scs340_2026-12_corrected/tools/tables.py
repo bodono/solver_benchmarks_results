@@ -119,12 +119,6 @@ def docs_tables() -> dict:
     cols = [f(f"infeas_{t}", "infeas") for t in ("1e-4", "1e-6", "1e-8")]
     out["Netlib infeasible LPs"] = rst([[k, *(x for c in cols for x in (str(c[k][0]), f"{c[k][2]:.2f}"))] for k in cols[2]])
     out["SDPLIB infeasible SDPs"] = rst([[k, str(v[0]), f"{v[2]:.2f}"] for k, v in f("infsdp_1e-4", "infsdp").items()])
-    rows = []
-    for title, fam, s in (("Maros-Meszaros and QPLIB QPs, largest quartile (40)", "qp", "largest"),
-                          ("Kennington and MIPLIB-relaxation LPs, largest quartile (89)", "lp", "largest"), ("Mittelmann LP set (37)", "lpbig", "all")):
-        a, b = f("1e-4", fam, s), f("1e-5", fam, s)
-        rows += [[title if i == 0 else "", k, str(a[k][0]), f"{a[k][2]:.0f}", str(b[k][0]), f"{b[k][2]:.0f}"] for i, k in enumerate(b)]
-    out["Verified solves and shifted"] = rst(rows)
     return out
 
 
